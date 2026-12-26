@@ -21,4 +21,8 @@ blender -b --factory-startup -P tools/convert_models.py -- "<Unity>/Assets/Chara
 
 ## 라이선스
 
-아직 정하지 않았습니다. Noto 글꼴은 SIL Open Font License 1.1을 따릅니다(`addons/sd_character_builder/fonts`).
+[SD Character Builder License 1.0](LICENSE.md)을 따릅니다([한국어 번역](LICENSE_ko.md)). MIT나 GPL이 아닌 자체 라이선스입니다.
+
+- 만든 캐릭터와 내장 파츠는 상업적으로 써도 됩니다.
+- 기능을 수정한 툴은 상용으로 재배포하거나 판매할 수 없습니다.
+- Noto 글꼴은 SIL Open Font License 1.1을 따릅니다(`addons/sd_character_builder/fonts`).
