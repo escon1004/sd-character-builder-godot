@@ -747,4 +747,17 @@ FBX로 내보내기|Export as FBX|导出为FBX|FBXで書き出す
 근육량|Muscle definition|肌肉线条|筋肉量
 눈꺼풀 선|Eyelid crease|双眼皮线|まぶたの線
 스틸 회색|Steel grey|钢灰|スチールグレー
+바탕|Base|底色|地の色
+무늬 1|Pattern 1|花纹 1|模様 1
+무늬 2|Pattern 2|花纹 2|模様 2
+무늬 2와 버클|Pattern 2 and buckle|花纹 2 和带扣|模様 2 とバックル
+이름표와 안쪽 티셔츠|Name tag and undershirt|名牌和内搭T恤|名札とインナーシャツ
+방탄조끼|Ballistic vest|防弹背心|防弾ベスト
+금색 테두리|Gold trim|金色镶边|金の縁取り
+매듭과 꽃 자수|Knots and flower embroidery|盘扣和花卉刺绣|飾りボタンと花の刺繍
+안감|Lining|里衬|裏地
+군복 상의|Fatigue jacket|迷彩上衣|迷彩服の上着
+군복 바지|Fatigue pants|迷彩裤|迷彩服のズボン
+군복과 방탄조끼|Fatigues with vest|迷彩服和防弹背心|迷彩服と防弾ベスト
+치파오|Qipao|旗袍|チャイナドレス
 """

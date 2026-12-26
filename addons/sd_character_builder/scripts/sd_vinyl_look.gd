@@ -23,7 +23,7 @@ static func kind_of(material: String, module: String) -> Kind:
 	if material == "Sclera": return Kind.EYE_WHITE
 	if SDCharacter._is_iris(material): return Kind.IRIS
 	if material == SDCharacter.SKIN or material == "EarInner" or material.begins_with("Blush"): return Kind.SKIN
-	if material == SDCharacter.HAIR or material == "EarFur" or material.begins_with("Tail"): return Kind.HAIR
+	if material == SDCharacter.HAIR or material in SDCharacter.BEARD_SLOTS or material == "EarFur" or material.begins_with("Tail"): return Kind.HAIR
 	if material.begins_with("Mech") or material.begins_with("Gear") or material.begins_with("Horn") or material == "HatVisor": return Kind.GLOSSY
 	if "Plate" in module or "Armor" in module or module.begins_with("SF_") or module.begins_with("Hat_SF_") or "Robot" in module: return Kind.GLOSSY
 	return Kind.CLOTH

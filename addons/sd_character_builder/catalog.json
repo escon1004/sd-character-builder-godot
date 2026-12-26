@@ -4315,6 +4315,82 @@
      }
     },
     {
+     "id": "Modern_11_Fatigue_Upper",
+     "label": "군복 상의",
+     "model": "Modern_11_Fatigue_Upper",
+     "thumbnail": "thumbnails/Modern_11_Fatigue_Upper.png",
+     "hides": [
+      [
+       0.12,
+       0.283,
+       0.5,
+       9.0
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.0,
+       0.12,
+       0.41,
+       0.598
+      ],
+      [
+       0.052,
+       0.12,
+       0.598,
+       0.64
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바탕",
+      "ClothSub": "무늬 1",
+      "ClothAccent": "이름표와 안쪽 티셔츠",
+      "ClothExtra": "무늬 2"
+     }
+    },
+    {
+     "id": "Modern_13_FatigueVest_Upper",
+     "label": "군복과 방탄조끼",
+     "model": "Modern_13_FatigueVest_Upper",
+     "thumbnail": "thumbnails/Modern_13_FatigueVest_Upper.png",
+     "hides": [
+      [
+       0.12,
+       0.283,
+       0.5,
+       9.0
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.0,
+       0.12,
+       0.43,
+       0.598
+      ],
+      [
+       0.052,
+       0.12,
+       0.598,
+       0.64
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바탕",
+      "ClothSub": "무늬 1",
+      "ClothAccent": "방탄조끼",
+      "ClothExtra": "무늬 2"
+     }
+    },
+    {
      "id": "Modern_15_Dress_Upper",
      "label": "정복 재킷",
      "model": "Modern_15_Dress_Upper",
@@ -4552,6 +4628,51 @@
       "ClothSub": "깃과 소매 끝",
       "ClothAccent": "허리띠와 리본",
       "ClothExtra": "단추"
+     }
+    },
+    {
+     "id": "Modern_14_Qipao_Full",
+     "label": "치파오",
+     "model": "Modern_14_Qipao_Full",
+     "thumbnail": "thumbnails/Modern_14_Qipao_Full.png",
+     "full_body": true,
+     "hides": [
+      [
+       0.12,
+       0.14,
+       0.5,
+       9.0
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.0,
+       0.12,
+       0.4,
+       0.598
+      ],
+      [
+       0.052,
+       0.12,
+       0.598,
+       0.64
+      ],
+      [
+       0.0,
+       0.066,
+       0.3,
+       0.4
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치파오",
+      "ClothSub": "금색 테두리",
+      "ClothAccent": "매듭과 꽃 자수",
+      "ClothExtra": "안감"
      }
     },
     {
@@ -4865,6 +4986,27 @@
       "ClothMain": "펌프킨 팬츠",
       "ClothSub": "밑단",
       "ClothAccent": "끈"
+     }
+    },
+    {
+     "id": "Modern_12_Fatigue_Lower",
+     "label": "군복 바지",
+     "model": "Modern_12_Fatigue_Lower",
+     "thumbnail": "thumbnails/Modern_12_Fatigue_Lower.png",
+     "hem": 0.084,
+     "hides": [
+      [
+       0.0,
+       9.0,
+       0.092,
+       0.446
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바탕",
+      "ClothSub": "무늬 1",
+      "ClothAccent": "허리띠",
+      "ClothExtra": "무늬 2와 버클"
      }
     },
     {
