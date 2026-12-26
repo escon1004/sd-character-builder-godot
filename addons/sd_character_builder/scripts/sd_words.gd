@@ -466,6 +466,8 @@ GLB로 내보내기|Export as GLB|导出为GLB|GLBで書き出す
 실패했습니다: {0}|Failed: {0}|失败：{0}|失敗しました：{0}
 {0} (모자를 쓴 동안 숨김)|{0} (hidden under the hat)|{0}（戴帽时隐藏）|{0}（帽子の着用中は非表示）
 없음|None|无|なし
+눈동자 좌우|Look sideways|视线左右|視線 左右
+눈동자 위아래|Look up/down|视线上下|視線 上下
 눈동자 모양|Pupil shape|瞳孔形状|瞳の形
 눈동자 색|Iris color|瞳色|瞳の色
 {0} 색|{0} color|{0}颜色|{0}の色

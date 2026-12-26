@@ -71,6 +71,7 @@ static func merge(source: SDCharacter, name := "") -> SDMergedCharacter:
 	to.add_child(made.body)
 	made.body.skeleton = NodePath("..")
 	made.set_expression(source.expression)
+	made.look(source.get_look())
 
 	# Each item stays a node of its own, so it can be put away or thrown.
 	for slot: String in items:
@@ -110,7 +111,7 @@ static func draw_count(skeleton: Skeleton3D) -> int:
 
 func _join(parts: Array[MeshInstance3D], skeleton: Skeleton3D, name: String, skinned := true) -> MeshInstance3D:
 	_skeleton = skeleton
-	for x in SDCharacter.EXPRESSIONS:
+	for x in SDCharacter.EXPRESSIONS + SDIris.LOOKS:
 		if x != "" and parts.any(func(m: MeshInstance3D) -> bool: return m.find_blend_shape_by_name(x) >= 0):
 			_names.append(x)
 	for m in parts:
@@ -173,7 +174,7 @@ func _add(m: MeshInstance3D) -> void:
 		var base_n := n
 		for k in shapes.size():
 			var w := m.get_blend_shape_value(k)
-			if w == 0 or mesh.get_blend_shape_name(k) in SDCharacter.EXPRESSIONS:
+			if w == 0 or mesh.get_blend_shape_name(k) in _names:
 				continue
 			var sv: PackedVector3Array = shapes[k][Mesh.ARRAY_VERTEX]
 			var sn: PackedVector3Array = shapes[k][Mesh.ARRAY_NORMAL]
@@ -215,7 +216,7 @@ func _add(m: MeshInstance3D) -> void:
 
 
 func _batch_for(mat: ShaderMaterial, picture: Texture2D) -> Batch:
-	var plain := not picture and mat.shader != SDCharacter._toon_clear
+	var plain := not picture and mat.shader == SDCharacter._toon      # the white of the eye marks where the iris shows, so it stays apart
 	for b in _batches:
 		if plain and not b.material:
 			return b

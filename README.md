@@ -68,16 +68,24 @@ character.set_expression("Smile")
 character.play_motion("Walk")
 ```
 
-**Many characters on screen, or on phones.** A dressed character takes about 20 to 26 draw calls. `SDMerger.merge()` makes a copy of it as one mesh that takes about 2 to 5 and looks the same:
+**Where the eyes look.** The irises move freely; their shape stays the same. In the customizer it is **Look sideways** and **Look up/down** under Eyes, in code:
 
 ```gdscript
-var merged := SDMerger.merge(character)      # about 25 ms on a PC, best done while loading
+character.look(Vector2(1, 0.5))      # x: 1 = to the left of the character, y: 1 = up; (0, 0) = straight ahead
+```
+
+A GLB file always looks straight ahead.
+
+**Many characters on screen, or on phones.** A dressed character takes about 20 to 26 draw calls. `SDMerger.merge()` makes a copy of it as one mesh that takes about 3 to 6 and looks the same:
+
+```gdscript
+var merged := SDMerger.merge(character)      # about 35 ms on a PC, best done while loading
 character.queue_free()                       # or hide it, to change clothes later
 merged.play_motion("Walk")
 merged.set_expression("Smile")
 ```
 
-Motions and expressions work on the copy, but its parts, colors and sliders can no longer be changed. To change them, use the original character and merge again. Weapons and other gear stay separate nodes (`merged.gear`), one more draw call each, so they can be put away. With 20 walking characters on our test PC, the CPU time for drawing went from 5.0 ms to 0.7 ms. We have not measured it on a phone yet. In the customizer, **Merge into one** in the Save tab shows the effect.
+Motions, expressions and `look()` work on the copy, but its parts, colors and sliders can no longer be changed. To change them, use the original character and merge again. Weapons and other gear stay separate nodes (`merged.gear`), one more draw call each, so they can be put away. With 20 walking characters on our test PC, the CPU time for drawing went from 7.3 ms to 0.6 ms. We have not measured it on a phone yet. In the customizer, **Merge into one** in the Save tab shows the effect.
 
 **As a model.** Export as GLB in the Save tab. The model has the skeleton and the expressions as blend shapes. Motions are not in the GLB.
 

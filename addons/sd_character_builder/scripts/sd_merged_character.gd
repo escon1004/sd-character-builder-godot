@@ -12,8 +12,15 @@ var _poses: Array[Transform3D] = []      # the standing pose
 
 ## One of SDCharacter.EXPRESSIONS; an empty name is the default face.
 func set_expression(shape: String) -> void:
-	for i in body.get_blend_shape_count():
-		body.set_blend_shape_value(i, 1.0 if body.mesh.get_blend_shape_name(i) == shape else 0.0)
+	for x in SDCharacter.EXPRESSIONS:
+		var i := body.find_blend_shape_by_name(x) if x != "" else -1
+		if i >= 0:
+			body.set_blend_shape_value(i, 1.0 if x == shape else 0.0)
+
+
+## Moves the irises like SDCharacter.look(): x to the left of the character, y up, both from -1 to 1.
+func look(to: Vector2) -> void:
+	SDIris.look(body, to)
 
 
 ## The motion played now, "" while the character stands still.

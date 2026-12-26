@@ -76,6 +76,14 @@ class HeadSurface:
 		var r := _radius(angle, q.y) + q.z
 		return Vector3(sin(angle) * r, q.y, cos(angle) * r + center_z)
 
+	## The point of the face at this width and height, lifted above the skin.
+	func above(x: float, y: float, height: float) -> Vector3:
+		var z := scale
+		for i in 5:
+			var r := _radius(atan2(x, z), y) + height
+			z = sqrt(maxf(0, r * r - x * x))
+		return Vector3(x, y, z + center_z)
+
 
 class Half:
 	var center: Vector2
@@ -92,6 +100,7 @@ const LID_STEPS := 32
 var _source: SDMeshData
 var _head: HeadSurface
 var _line: bool
+var _whole := -1               # surface of a whole iris, see SDIris; -1 = it is cut off at the lids
 var _flat := PackedVector3Array()
 var _shapes: Array[PackedVector3Array] = []
 var _iris := PackedByteArray()
@@ -101,7 +110,10 @@ var _sides: Array[Half] = []
 
 ## line: true for eyebrows; thickness and arch then follow the middle line of the stroke.
 ## iris and white: surfaces of the iris, which stays round when the lash line tilts, and of the eye white, whose upper edge is the lid. -1 = none.
-func _init(source: ArrayMesh, head: HeadSurface, line: bool, iris := -1, white := -1) -> void:
+## whole: the irises are full discs that show only on the white; they get the shapes that move them.
+func _init(source: ArrayMesh, head: HeadSurface, line: bool, iris := -1, white := -1, whole := false) -> void:
+	if whole:
+		_whole = iris
 	_source = SDMeshData.read(source)
 	_head = head
 	_line = line
@@ -120,11 +132,16 @@ func _init(source: ArrayMesh, head: HeadSurface, line: bool, iris := -1, white :
 		_shapes.append(d)
 
 
+func is_whole() -> bool:
+	return _whole >= 0
+
+
 func _measure(right: bool) -> Half:
 	var low := Vector2.ONE * 9
 	var high := -low
-	for q in _flat:
-		if (q.x > 0) == right:
+	for i in _flat.size():
+		var q := _flat[i]
+		if (q.x > 0) == right and not _iris[i]:
 			low = low.min(Vector2(q.x, q.y)); high = high.max(Vector2(q.x, q.y))
 	var s := Half.new()
 	s.center = (low + high) / 2
@@ -210,6 +227,8 @@ func _move(q: Vector3, k: Dictionary, tilt: float, sine: float, cosine: float, r
 		var straight := s.curve[0] + s.slope * t
 		var bend := (s.curve[2] + s.curve[3] * t) * t * t
 		y = straight + bend * k.arch + (y - straight - bend) * k.thickness
+	elif round and _whole >= 0:
+		y *= k.thickness      # the white cuts it off
 	elif round and tilt != 0 and not s.lid_line.is_empty():
 		y = _iris_height(x, y, s, k, tilt)
 	else:
@@ -240,4 +259,8 @@ func create(k: Dictionary) -> ArrayMesh:
 			if tilt != k.lid or _shapes[s][i] != _flat[i]:
 				d[i] = _head.roll(_move(_shapes[s][i], k, tilt, sine, cosine, _iris[i] == 1)) - made.points[i]
 		made.shape_moves.append(d)
+	if _whole >= 0:
+		# The names are shared with the source, the shapes that move the iris are not.
+		made.shape_names = made.shape_names.duplicate(); made.shape_turns = made.shape_turns.duplicate()
+		SDIris.add_looks(made, _whole, _head)
 	return made.write()

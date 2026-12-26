@@ -38,7 +38,11 @@ static func write(character: SDCharacter, name: String, path: String) -> Error:
 	if motion != "":
 		character.play_motion("")
 	character.arms_down = 0      # rigs expect a T-pose
+	character._cut_irises = true
+	character._apply_shapes("Eyes")
 	var bytes := SDExporter.new()._make(character, name)
+	character._cut_irises = false
+	character._apply_shapes("Eyes")
 	character.arms_down = arms
 	if motion != "":
 		character.play_motion(motion)

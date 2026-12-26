@@ -20,6 +20,8 @@ const SHAPE_PAIRS := [
 ]
 ## Done by moving the part along the skin of the face, see SDFaceWarp.
 const EYE_WARPS := [["위아래", "Warp_Up"], ["좌우 간격", "Warp_Spacing"], ["눈 전체 각도", "Warp_Angle"], ["윗속눈썹 각도", "Warp_Lid"], ["너비", "Warp_Length"], ["세로 크기", "Warp_Thickness"]]
+## Moves the irises, see look().
+const GAZE := [["눈동자 좌우", "Gaze_X"], ["눈동자 위아래", "Gaze_Y"]]
 const BROW_WARPS := [["위아래", "Warp_Up"], ["좌우 간격", "Warp_Spacing"], ["각도", "Warp_Angle"], ["길이", "Warp_Length"], ["굵기", "Warp_Thickness"], ["휘어짐", "Warp_Arch"]]
 ## Done by turning bones.
 const TAIL_BENDS := [["위아래 각도", "Bend_Angle"], ["위아래 휘어짐", "Bend_Curve"]]
@@ -38,6 +40,7 @@ class Worn:
 	var fitted: SDBodyShape      # clothes that follow the build of the body
 	var full: Array[ArrayMesh] = []      # as in the file, before a hat or a slider changed them
 	var warp: SDFaceWarp
+	var eyes: Array[ArrayMesh] = []      # with whole irises: without and with the shapes that move them
 
 
 class Tinted:
@@ -72,10 +75,13 @@ var _shapes := {}          # key -> float
 var _tinted: Array[Tinted] = []
 var _body_colors := {}
 var _head: SDFaceWarp.HeadSurface
+var _cut_irises := false      # for files: other programs cannot hide the iris behind the lids
 var _hat: SDHatFit
 var _own_bones := 0        # bones of the body itself, wings and tails come after them
 var _player := SDMotionPlayer.new()
 static var _toon: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon.gdshader")
+static var _toon_white: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_white.gdshader")
+static var _toon_iris: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_iris.gdshader")
 static var _toon_clear: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_clear.gdshader")
 
 
@@ -587,7 +593,9 @@ func _set_up_materials(m: MeshInstance3D, slot: String) -> void:
 		if name == "HatVisor": c.a = 0.17
 		var mat := ShaderMaterial.new()
 		mat.resource_name = name
-		mat.shader = _toon_clear if clear else _toon
+		mat.shader = _toon_clear if clear else _toon_iris if _is_iris(name) else _toon_white if name == "Sclera" else _toon
+		if _is_iris(name):
+			mat.render_priority = -1      # under the blush and the glass of a helmet
 		mat.set_shader_parameter("unlit", 1.0 if unlit else 0.0)
 		if catalog.data.textures.has(name):
 			mat.set_shader_parameter("base_map", SDCatalog.texture(catalog.data.textures[name]))
@@ -734,7 +742,7 @@ func sliders_of(slot: String) -> Array:
 	var list := []
 	if slot == "HairTie" or not _worn.has(slot) or _worn[slot].meshes.is_empty():
 		return list      # ties follow the hair
-	if slot == "Eyes": list.append_array(EYE_WARPS)
+	if slot == "Eyes": list.append_array(GAZE + EYE_WARPS)
 	if slot == "EyeBrow": list.append_array(BROW_WARPS)
 	if slot == "Tail" and not _part_bones("Tail").is_empty(): list.append_array(TAIL_BENDS)
 	if slot == "Wing" and not _part_bones("Wing").is_empty(): list.append(WING_SWING)
@@ -752,9 +760,19 @@ func get_shape(slot: String, key: String) -> float:
 ## -1 to 1, 0 is the modelled shape. The key is the second entry of a slider.
 func set_shape(slot: String, key: String, value: float) -> void:
 	_shapes[slot + key] = clampf(value, -1, 1)
-	_apply_shapes(slot)
+	_apply_shapes(slot, not key.begins_with("Gaze_"))
 	if slot in HAIR_SLOTS and key == "VolumeUp":
 		_grow_hat()
+
+
+## Moves the irises: x from -1 (to the right of the character) to 1 (to its left), y from -1 (down) to 1 (up). Can be called every frame.
+func look(to: Vector2) -> void:
+	set_shape("Eyes", "Gaze_X", to.x)
+	set_shape("Eyes", "Gaze_Y", to.y)
+
+
+func get_look() -> Vector2:
+	return Vector2(get_shape("Eyes", "Gaze_X"), get_shape("Eyes", "Gaze_Y"))
 
 
 func clear_shapes(slot: String) -> void:
@@ -795,6 +813,8 @@ func _apply_shapes(slot: String, reshape := true) -> void:
 		for x in EXPRESSIONS:
 			if x != "":
 				_set_weight(m, x, 1.0 if x == expression else 0.0)
+		if slot == "Eyes":
+			SDIris.look(m, get_look())
 
 
 static func _set_weight(m: MeshInstance3D, shape: String, value: float) -> void:
@@ -811,17 +831,23 @@ func _apply_warp(slot: String) -> void:
 	var any := false
 	for p: Array in (BROW_WARPS if brow else EYE_WARPS):
 		any = any or get_shape(slot, p[1]) != 0
+	var iris_part := -1
+	var white := -1
+	for i in w.full[0].get_surface_count():
+		var n := w.full[0].surface_get_material(i).resource_name
+		if _is_iris(n): iris_part = i
+		elif n == "Sclera": white = i
+	var whole := iris_part >= 0 and white >= 0 and not _cut_irises
+	if whole and w.eyes.is_empty():
+		w.eyes.append(SDIris.whole(w.full[0], iris_part, _head))
+		var d := SDMeshData.read(w.eyes[0])
+		SDIris.add_looks(d, iris_part, _head)
+		w.eyes.append(d.write())
 	if not any:
-		w.meshes[0].mesh = w.full[0]
+		w.meshes[0].mesh = w.eyes[1] if whole else w.full[0]
 		return
-	if w.warp == null:
-		var iris_part := -1
-		var white := -1
-		for i in w.full[0].get_surface_count():
-			var n := w.full[0].surface_get_material(i).resource_name
-			if _is_iris(n): iris_part = i
-			elif n == "Sclera": white = i
-		w.warp = SDFaceWarp.new(w.full[0], _head, brow, iris_part, white)
+	if w.warp == null or w.warp.is_whole() != whole:
+		w.warp = SDFaceWarp.new(w.eyes[0] if whole else w.full[0], _head, brow, iris_part, white, whole)
 	var up := get_shape(slot, "Warp_Up")
 	w.meshes[0].mesh = w.warp.create({
 		"up": up * (0.02 if not brow else 0.035 if up > 0 else 0.015),
