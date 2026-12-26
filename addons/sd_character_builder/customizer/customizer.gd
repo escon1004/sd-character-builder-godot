@@ -4,7 +4,7 @@ extends Control
 ## Drawn for a height of 1080 and scaled to the window.
 
 ## The number of this tool, shown at the bottom left. Keep it the same as on the store page.
-const VERSION := "0.1.1"
+const VERSION := "0.1.2"
 
 enum Shot {BODY, FACE, FEET}
 enum {HEAD, BODY, CLOTHES, GEAR, ACT, NO_GROUP = -1}
