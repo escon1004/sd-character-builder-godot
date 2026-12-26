@@ -10,7 +10,7 @@ const IRIS := "Eye"
 const EXPRESSIONS: PackedStringArray = ["", "Smile", "Talk", "Sad", "Blink", "><", "O_O"]
 const GARMENTS: PackedStringArray = ["Inner", "Upper", "Lower", "Hands"]
 ## Build sliders and where male characters start.
-const BODY_SLIDERS := {"Body_Shoulders": 0.6, "Body_Chest": -0.8, "Body_Waist": 0.6, "Body_Hips": -0.7, "Body_Ankles": 0.7}
+const BODY_SLIDERS := {"Body_Shoulders": 0.6, "Body_Chest": -0.8, "Body_Waist": 0.6, "Body_Hips": -0.7, "Body_Ankles": 0.7, "Body_Muscle": 0.0}
 ## Sliders made of two opposite blend shapes: label, shape above 0, shape below 0.
 const SHAPE_PAIRS := [
 	["길이", "Ear_Longer", "Ear_Shorter"], ["위아래 각도", "Ear_Up", "Ear_Down"], ["뒤로 젖힘", "Ear_Back", "Ear_Forward"],
@@ -92,6 +92,7 @@ var expression := ""
 var _body: Node3D
 var _torso: SDBodyShape
 var _torso_numbers: PackedInt32Array
+var _torso_mat: ShaderMaterial
 var _worn := {}            # slot -> Worn
 var _colors := {}          # channel -> Color
 var _shapes := {}          # key -> float
@@ -113,6 +114,7 @@ static var VINYL: Array[Shader] = [preload("res://addons/sd_character_builder/sh
 var _soft: SDVinylLook           # only in the soft look
 var _soft_old := false           # shapes have changed since
 var _soft_box := Transform3D()
+static var _muscle_tex: Texture2D
 
 
 func _ready() -> void:
@@ -129,6 +131,7 @@ func build() -> void:
 	if _body:
 		_body.free()
 	_worn.clear(); _tinted.clear(); _body_colors.clear()
+	_torso_mat = null
 	_body = SDCatalog.model(catalog.data.body).instantiate()
 	add_child(_body)
 	skeleton = _body.find_children("*", "Skeleton3D", true, false)[0]
@@ -139,12 +142,15 @@ func build() -> void:
 	for m: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
 		if m.name == "RoundBody":
 			_torso = SDBodyShape.new(m.mesh)
+			_torso.muscle_uv = true
 			_torso_numbers = _torso.point_numbers()
 			m.mesh = _torso.mesh
 			_torso.apply(_current_build())
 		elif m.name == "Head_Base":
 			_head = SDFaceWarp.HeadSurface.new(m.mesh)
 		_set_up_materials(m, "")
+		if m.name == "RoundBody" and not _tinted.is_empty():
+			_torso_mat = _tinted[-1].material
 	for t in _tinted:
 		_body_colors[t.channel] = t.original
 	reset_all()
@@ -479,16 +485,24 @@ func clear_body() -> void:
 	changed.emit()
 
 
+func _muscle_value() -> float:
+	return clampf(_body_value("Body_Muscle"), 0.0, 1.0)
+
+
 func _current_build() -> Dictionary:
 	var chest := maxf(_body_value("Body_Chest"), -1.2)      # flatter than this caves in
 	return {
 		"shoulders": _body_value("Body_Shoulders") * SHOULDER_STEP, "chest": chest * (0.32 if chest < 0 else 0.022),
 		"waist": _body_value("Body_Waist") * 0.14, "hips": _body_value("Body_Hips") * 0.16,
+		"muscle": _muscle_value(),
 	}
 
 
 func _apply_body() -> void:
 	_apply_pose()
+	var muscle := _muscle_value()
+	if muscle > 0 and _muscle_tex == null: _muscle_tex = SDCatalog.texture("textures/body_muscle_shade.png")
+	_shade(_torso_mat, _muscle_tex, muscle)
 	if _torso == null:
 		return
 	var b := _current_build()
@@ -496,6 +510,13 @@ func _apply_body() -> void:
 	for w: Worn in _worn.values():
 		if w.fitted:
 			w.fitted.apply(b)
+
+
+# Without strength there is no picture at all: merged characters then need no draw call of their own for it.
+static func _shade(mat: ShaderMaterial, picture: Texture2D, strength: float) -> void:
+	if mat:
+		mat.set_shader_parameter("base_map", picture if strength > 0 else null)
+		mat.set_shader_parameter("map_strength", strength if strength > 0 else 1.0)
 
 
 # Always starts from the modelled T-pose, so it can be called any number of times.

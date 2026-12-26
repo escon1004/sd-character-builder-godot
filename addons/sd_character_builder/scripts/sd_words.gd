@@ -743,4 +743,8 @@ FBX로 내보내기|Export as FBX|导出为FBX|FBXで書き出す
 이마 판과 끈|Front plate and straps|额板和系带|額プレートとひも
 테두리와 레일|Trim and rails|镶边和导轨|縁取りとレール
 옆판과 턱끈|Side plates and chin strap|侧板和下巴带|サイドプレートとあごひも
+풀비어드|Full beard|络腮胡|フルビアード
+근육량|Muscle definition|肌肉线条|筋肉量
+눈꺼풀 선|Eyelid crease|双眼皮线|まぶたの線
+스틸 회색|Steel grey|钢灰|スチールグレー
 """

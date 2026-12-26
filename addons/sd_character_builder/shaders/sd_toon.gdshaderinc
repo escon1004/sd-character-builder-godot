@@ -6,6 +6,7 @@ uniform vec4 shade_tint : source_color = vec4(0.6038, 0.5071, 0.6739, 1.0);
 uniform float shade_step : hint_range(-1.0, 1.0) = -0.05;
 uniform float shade_soft : hint_range(0.001, 0.5) = 0.06;
 uniform float unlit : hint_range(0.0, 1.0) = 0.0;
+uniform float map_strength : hint_range(0.0, 1.0) = 1.0;
 
 void light() {
 	if (LIGHT_IS_DIRECTIONAL) {

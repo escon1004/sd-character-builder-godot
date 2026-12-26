@@ -54,12 +54,12 @@ func corners(slot: String) -> int:
 
 
 func checks(folder: String) -> void:
-	_check("14 moustaches, 11 beards", c.catalog.modules("Mustache").size() == 14 and c.catalog.modules("Beard").size() == 11)
+	_check("14 moustaches, 12 beards", c.catalog.modules("Mustache").size() == 14 and c.catalog.modules("Beard").size() == 12)
 	for slot: String in SDCharacter.BEARD_SLOTS:
 		for m: Dictionary in c.catalog.modules(slot):
 			dress({slot: m.id})
 			_check(m.id + " worn", c.worn_id(slot) == m.id and c._worn[slot].meshes.size() == 1)
-			var sliders := 0 if "Stubble" in m.id else 5      # stubble lies on the skin and has none
+			var sliders := 0 if "Stubble" in m.id or m.id == "Beard_14_Full" else 5      # stubble lies on the skin and has none, the full beard was made without
 			_check("%s has %d sliders" % [m.id, c.sliders_of(slot).size()], c.sliders_of(slot).size() == sliders)
 			_check(m.id + " channels " + str(c.channels_of(slot)), slot in c.channels_of(slot) and Array(c.channels_of(slot)).all(func(x: String) -> bool: return SDCustomizer.CHANNEL_LABELS.has(x)))
 			c.set_color("Hair", Color.RED)

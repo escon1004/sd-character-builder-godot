@@ -13,6 +13,7 @@ var normals := PackedVector3Array()
 var tuck_at := 0.0         ## Skin this high goes in a little to stay inside the shaft of a shoe. 0 = nothing.
 var waist_at := 0.0        ## Clothes this high go in a little to stay behind a waistband. 0 = nothing.
 var tucked_into := 0.0     ## Height of the waistband the hem is tucked into, 0 = worn outside.
+var muscle_uv := false     ## Projects front/back UV onto RoundBody for muscle shading map.
 
 var _sunk := PackedByteArray()
 var _arrays: Array[Array] = []
@@ -92,10 +93,11 @@ func tuck_into(top: float, skin: SDBodyShape) -> void:
 	hide(gone)
 
 
-## build: shoulders, chest, waist, hips; 0 = as modelled.
+## build: shoulders, chest, waist, hips, muscle; 0 = as modelled.
 func apply(build: Dictionary) -> void:
 	_build = build
-	var plain: bool = build.shoulders == 0 and build.chest == 0 and build.waist == 0 and build.hips == 0
+	var muscle: float = build.get("muscle", 0.0)
+	var plain: bool = build.shoulders == 0 and build.chest == 0 and build.waist == 0 and build.hips == 0 and muscle == 0
 	mesh.clear_surfaces()
 	for s in _arrays.size():
 		var a := _arrays[s].duplicate()
@@ -103,9 +105,17 @@ func apply(build: Dictionary) -> void:
 			continue
 		var v: PackedVector3Array = (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
 		var n: PackedVector3Array = (a[Mesh.ARRAY_NORMAL] as PackedVector3Array).duplicate()
+		var uv: PackedVector2Array = (a[Mesh.ARRAY_TEX_UV] as PackedVector2Array).duplicate() if a[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
+		if muscle_uv and uv.size() != v.size():
+			uv.resize(v.size())
 		for i in v.size():
 			var p := v[i]
 			var m := n[i]
+			if muscle_uv:
+				var u_norm := clampf(p.x / 0.86, -0.49, 0.49)
+				var uu := (0.25 + u_norm * 0.5) if p.z >= MIDDLE else (0.75 - u_norm * 0.5)
+				var vv := clampf(1.0 - (p.y - 0.35) / 0.36, 0.01, 0.99)
+				uv[i] = Vector2(uu, vv)
 			if tuck_at > 0:
 				p -= m * (0.006 * (1 - smoothstep(tuck_at + 0.012, tuck_at + 0.05, p.y)))
 			if not _sunk.is_empty() and _sunk[_first[s] + i]:
@@ -127,6 +137,8 @@ func apply(build: Dictionary) -> void:
 				n[i] = (y.cross(z) * m.x + z.cross(x) * m.y + x.cross(y) * m.z).normalized()
 		a[Mesh.ARRAY_VERTEX] = v
 		a[Mesh.ARRAY_NORMAL] = n
+		if muscle_uv:
+			a[Mesh.ARRAY_TEX_UV] = uv
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, _materials[s])
 
@@ -156,6 +168,45 @@ static func _move(p: Vector3, k: Dictionary) -> Vector3:
 		var a := (side - 0.036) / 0.032
 		var b := (p.y - 0.55) / 0.034
 		p.z += k.chest * exp(-a * a - b * b) * smoothstep(0, 1, depth / 0.05)
+	var mus: float = k.get("muscle", 0.0)
+	if mus > 0.0:
+		var front := smoothstep(0.015, 0.045, depth)
+		var back := smoothstep(-0.010, -0.040, depth)
+		# 1. Square chiseled pectorals (flat manly slab, not pointed) with central sternum cleft
+		var pec_x := smoothstep(0.007, 0.018, side) * (1.0 - smoothstep(0.078, 0.106, side))
+		var pec_y := smoothstep(0.540, 0.556, p.y) * (1.0 - smoothstep(0.605, 0.625, p.y))
+		var sternum := (1.0 - smoothstep(0.002, 0.014, side)) * pec_y
+		p.z += mus * front * (0.014 * pec_x * pec_y - 0.004 * sternum)
+		# 2. Six-pack abs (3 rows x 2 columns) + linea alba
+		var ab_x := smoothstep(0.005, 0.015, side) * (1.0 - smoothstep(0.036, 0.052, side))
+		var ab_wave := 0.0
+		for row_y: float in [0.525, 0.499, 0.473]:
+			var dy := (p.y - row_y) / 0.011
+			ab_wave += exp(-dy * dy)
+		var linea := (1.0 - smoothstep(0.002, 0.010, side)) * smoothstep(0.455, 0.470, p.y) * (1.0 - smoothstep(0.530, 0.545, p.y))
+		p.z += mus * front * (0.0075 * ab_x * ab_wave - 0.0035 * linea)
+		# 3. Trapezius (rising muscular slope from neck to shoulders)
+		var trap := smoothstep(0.018, 0.042, side) * (1.0 - smoothstep(0.095, 0.135, side)) * _bump(p.y, 0.598, 0.630, 0.665)
+		p.y += mus * 0.013 * trap
+		# Thicker muscular neck
+		var neck_zone := (1.0 - smoothstep(0.025, 0.048, side)) * smoothstep(0.622, 0.642, p.y) * (1.0 - smoothstep(0.675, 0.695, p.y))
+		p.x += signf(p.x) * mus * 0.007 * neck_zone
+		# 4. Lats V-taper (wide upper back)
+		var lats := smoothstep(0.052, 0.088, side) * (1.0 - smoothstep(0.118, 0.145, side)) * _bump(p.y, 0.505, 0.568, 0.618)
+		p.x += signf(p.x) * mus * 0.013 * lats
+		p.z -= mus * back * 0.011 * lats
+		# 5. Deltoids & Biceps/Triceps (smooth overlapping muscular arms)
+		if side > 0.105 and side < 0.320 and p.y > 0.545 and p.y < 0.665:
+			var arm_cy := 0.602
+			var arm_cz := 0.032
+			var r_vec := Vector2(p.y - arm_cy, p.z - arm_cz)
+			var r_dir := r_vec.normalized() if r_vec.length() > 1e-4 else Vector2(1, 0)
+			var delt := _bump(side, 0.105, 0.155, 0.215)
+			var bicep := _bump(side, 0.165, 0.218, 0.275)
+			var forearm := _bump(side, 0.245, 0.278, 0.315)
+			var grow := mus * (0.014 * delt + 0.010 * bicep + 0.005 * forearm)
+			p.y += r_dir.x * grow + mus * 0.004 * delt
+			p.z += r_dir.y * grow
 	return p
 
 

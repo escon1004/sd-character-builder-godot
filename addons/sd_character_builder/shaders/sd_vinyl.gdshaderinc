@@ -3,6 +3,7 @@
 // softness, sheen and rim; all of that is settled per point, not per pixel.
 uniform vec4 base_color : source_color = vec4(1.0);
 uniform sampler2D base_map : source_color, hint_default_white, filter_linear_mipmap, repeat_disable;
+uniform float map_strength : hint_range(0.0, 1.0) = 1.0;
 uniform float unlit : hint_range(0.0, 1.0) = 0.0;
 uniform float made_of = 0.0;
 // Merged characters: UV x = made of, y = how much of the light hair and chin take away.

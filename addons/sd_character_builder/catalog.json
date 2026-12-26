@@ -883,6 +883,12 @@
      "label": "마법사",
      "model": "Beard_13_Wizard",
      "thumbnail": "thumbnails/Beard_13_Wizard.png"
+    },
+    {
+     "id": "Beard_14_Full",
+     "label": "풀비어드",
+     "model": "Beard_14_Full",
+     "thumbnail": "thumbnails/Beard_14_Full.png"
     }
    ]
   },
@@ -9021,6 +9027,16 @@
     0.533333,
     1.0
    ]
+  },
+  {
+   "label": "스틸 회색",
+   "texture": "textures/iris_steel.png",
+   "swatch": [
+    0.32,
+    0.36,
+    0.42,
+    1.0
+   ]
   }
  ],
  "pupils": [
@@ -9039,6 +9055,7 @@
     "textures/iris_snake_black_red.png",
     "textures/iris_snake_black_pink.png",
     "textures/iris_snake_black_purple.png",
+    "textures/iris_snake_black_grey.png",
     "textures/iris_snake_black_grey.png"
    ]
   },
@@ -9057,6 +9074,7 @@
     "textures/iris_snake_gold_red.png",
     "textures/iris_snake_gold_pink.png",
     "textures/iris_snake_gold_purple.png",
+    "textures/iris_snake_gold_grey.png",
     "textures/iris_snake_gold_grey.png"
    ]
   },
@@ -9075,6 +9093,7 @@
     "textures/iris_snake_white_red.png",
     "textures/iris_snake_white_pink.png",
     "textures/iris_snake_white_purple.png",
+    "textures/iris_snake_white_grey.png",
     "textures/iris_snake_white_grey.png"
    ]
   }

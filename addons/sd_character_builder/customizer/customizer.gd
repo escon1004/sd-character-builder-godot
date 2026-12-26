@@ -27,13 +27,13 @@ const TABS := [      # group, label, camera, slots
 	[NO_GROUP, SAVE_TAB, Shot.BODY, []],
 ]
 const CHANNEL_LABELS := {
-	"Face": "피부", "Swimsuit": "기본 의상", "Hair": "머리카락", "HairTie": "머리끈", "EyeBrowAndlash": "속눈썹", "EyeBrow": "눈썹",
+	"Face": "피부", "Swimsuit": "기본 의상", "Hair": "머리카락", "HairTie": "머리끈", "EyeBrowAndlash": "속눈썹", "EyeBrow": "눈썹", "EyelidLine": "눈꺼풀 선",
 	"Sclera": "흰자", "Mustache": "콧수염", "Beard": "턱수염", "BeardTie": "수염 끈", "Blush": "홍조", "Horn": "뿔", "HornAccent": "뿔 포인트", "MechLight": "기계 밝은 부분", "MechDark": "기계 어두운 부분",
 	"MechLamp": "램프", "EarFur": "귀 털", "EarInner": "귀 안쪽", "EarAccent": "귀 포인트", "WingMain": "날개", "WingSub": "날개 보조",
 	"WingLine": "날개 선", "WingMembrane": "날개 막", "WingAccent": "날개 포인트", "TailMain": "꼬리", "TailSub": "꼬리 보조", "TailAccent": "꼬리 포인트",
 	"ShoeMain": "신발 색1", "ShoeSub": "신발 색2", "ShoeLace": "신발 끈색",
 }
-const BODY_LABELS := [["어깨 너비", "Body_Shoulders"], ["가슴 볼륨", "Body_Chest"], ["허리 너비", "Body_Waist"], ["골반 너비", "Body_Hips"], ["발목 바깥 각도", "Body_Ankles"]]
+const BODY_LABELS := [["어깨 너비", "Body_Shoulders"], ["가슴 볼륨", "Body_Chest"], ["허리 너비", "Body_Waist"], ["골반 너비", "Body_Hips"], ["발목 바깥 각도", "Body_Ankles"], ["근육량", "Body_Muscle"]]
 const SKIN_COLORS := ["FFE9DC", "FBD9C6", "F0C2A6", "DDA27F", "B97C5A", "8A573D", "C9D6F2", "BFE3C4"]
 const HAIR_COLORS := ["2B2630", "6B4433", "B97A45", "F7CD63", "F4EDE4", "A9B0C2", "E8587A", "FF9FC2", "8E6AD8", "4C7BE8", "55C7DE", "5DBB7A"]
 const ANY_COLORS := ["FFFFFF", "9AA0B0", "2B2A3A", "E5484D", "FF8A3D", "FFC93D", "5DBB7A", "3FC1C9", "4C7BE8", "8E6AD8", "FF8FB8", "7A4B35"]
@@ -396,7 +396,8 @@ func _parts(tab: Array) -> void:
 	if slots.is_empty():
 		_heading("체형")
 		for s: Array in BODY_LABELS:
-			_slider(s[0], -1, 1, character.get_body(s[1]), func(v: float) -> void: character.set_body(s[1], v))
+			var lo := 0.0 if s[1] == "Body_Muscle" else -1.0
+			_slider(s[0], lo, 1, character.get_body(s[1]), func(v: float) -> void: character.set_body(s[1], v))
 		_wide("체형 되돌리기", character.clear_body)
 		_heading("자세")
 		_slider("목 길이", 0, 1, character.neck, func(v: float) -> void: character.neck = v)

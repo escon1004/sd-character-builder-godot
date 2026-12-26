@@ -228,7 +228,11 @@ func _vectors(v: PackedVector3Array, bounds: bool) -> int:
 func _material(m: ShaderMaterial) -> int:
 	var c: Color = m.get_shader_parameter("base_color")
 	var picture: Texture2D = m.get_shader_parameter("base_map")
-	var key := [m.resource_name, c, picture]
+	var ms_var = m.get_shader_parameter("map_strength")
+	var map_strength: float = 1.0 if ms_var == null else float(ms_var)
+	if map_strength <= 0.001:
+		picture = null
+	var key := [m.resource_name, c, picture, map_strength]
 	if _known.has(key):
 		return _known[key]
 	var label := m.resource_name
@@ -244,10 +248,12 @@ func _material(m: ShaderMaterial) -> int:
 		if image.is_compressed(): image.decompress()
 		image.clear_mipmaps()
 		image.convert(Image.FORMAT_RGBA8)
-		if c != Color.WHITE:
+		if c != Color.WHITE or map_strength < 0.999:
 			for y in image.get_height():
 				for x in image.get_width():
-					image.set_pixel(x, y, image.get_pixel(x, y) * c)
+					var px := image.get_pixel(x, y)
+					var blended := Color(lerpf(1.0, px.r, map_strength), lerpf(1.0, px.g, map_strength), lerpf(1.0, px.b, map_strength), px.a)
+					image.set_pixel(x, y, blended * c)
 		_images.append({"name": label, "mimeType": "image/png", "bufferView": _view(image.save_png_to_buffer())})
 		_textures.append({"source": _images.size() - 1, "sampler": 0})
 		pbr.baseColorTexture = {"index": _textures.size() - 1}

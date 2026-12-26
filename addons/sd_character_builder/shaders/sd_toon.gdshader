@@ -4,7 +4,8 @@ stencil_mode write, 0;      // lids and hair in front of an eye hide the iris, s
 #include "sd_toon.gdshaderinc"
 
 void fragment() {
-	vec3 c = texture(base_map, UV).rgb * base_color.rgb;
+	vec3 tex = mix(vec3(1.0), texture(base_map, UV).rgb, map_strength);
+	vec3 c = tex * base_color.rgb;
 	ALBEDO = c * (1.0 - unlit);
 	EMISSION = c * unlit;
 }

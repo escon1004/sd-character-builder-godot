@@ -8,7 +8,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 map = texture(base_map, UV).rgb;
+	vec3 map = mix(vec3(1.0), texture(base_map, UV).rgb, map_strength);
 	made = vec2(shade_at(box, kind), (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y);
 	ALBEDO = map * (1.0 - tint.a);
 	EMISSION = output_of(tint.rgb, OUTPUT_IS_SRGB) * map * tint.a;
