@@ -11,10 +11,10 @@ By using, copying, changing or sharing SD Character Builder you accept these ter
 - **Tool**: the customizer. Its source code, editor scripts, shaders, scenes, user interface and catalog format.
 - **Built-in Parts**: the models, textures and thumbnails that come with the Tool.
 - **Characters**: what you make with the Tool, in any form, such as scene, FBX, GLB, picture or video.
-- **Modified Tool**: a changed version of the Tool, or a work that contains or is derived from the Tool's code.
-  Placing the unchanged Tool in a project, or calling it from your own separate code, does not make a Modified Tool.
+- **Modified Tool**: a version of the Tool, or a work that contains or is derived from its code, whose features were changed in any way so that it is no longer compatible with the original Tool as described in section 6.
+  Changes that keep this compatibility do not make a Modified Tool, also when they add or change features. Neither does placing the Tool in a project or calling it from your own separate code.
 - **UI Changes**: changes that only fit the Tool's user interface to your own game or app, without changing what the Tool does. Examples are layout, colors, fonts, images, wording, translations, and hiding or rearranging buttons and tabs, including the edits to UI scripts and scenes needed for this.
-  UI Changes alone do not make a Modified Tool. Adding or changing features, such as how parts are worn, fitted or exported, is not a UI Change.
+  UI Changes alone do not make a Modified Tool.
 - **Storage Changes**: simple changes to how or where characters made with the Tool are saved and loaded, without changing its other features. Examples are the save location, the file format, and saving to your own database, account system or game server.
   Storage Changes alone, or together with UI Changes, do not make a Modified Tool.
 - **New Parts**: models added for use in the Tool that are not Built-in Parts, and changed versions of Built-in Parts.
@@ -23,13 +23,15 @@ By using, copying, changing or sharing SD Character Builder you accept these ter
 
 You may freely use, change, share and sell Characters and Built-in Parts, for any purpose, including commercial use, as long as you follow section 7. This includes games, videos, printed goods and asset packs. You do not have to pay, ask, or give credit, and sections 4 and 5 do not apply to them. Only when you redistribute changed Built-in Parts as parts does section 5 apply.
 
-## 3. The unchanged Tool, UI Changes and Storage Changes
+## 3. The unchanged Tool and compatible changes
 
-You may use, copy and share the unchanged Tool if this license stays with it.
+You may use, copy and share the unchanged Tool if this license stays with it. You may also change it and do the same with the result, as long as it does not become a Modified Tool.
 
 You may also include the unchanged Tool in a commercial product or service if you give credit: show the name "SD Character Builder" where users can find it, such as the credits, an about screen or the product page.
 
-The same applies to the Tool with only UI Changes, Storage Changes or both: you may include it in a commercial product or service with this credit. You do not have to publish the source code of these changes.
+The same applies to the Tool with UI Changes, Storage Changes or other changes that do not make it a Modified Tool: you may include it in a commercial product or service with this credit. You do not have to publish the source code of these changes.
+
+The Tool itself is not for sale, changed or not: you may not sell or rent it as a product whose main purpose is the Tool, such as a character maker, an editor plugin or an asset for developers.
 
 Credit is not needed when you only use the Tool to make Characters and do not include the Tool itself.
 
@@ -37,19 +39,18 @@ Credit is not needed when you only use the Tool to make Characters and do not in
 
 We want an open source ecosystem to grow around the original Tool. That is why a Modified Tool may not be redistributed commercially: the Tool itself is not to be sold. This does not stop you from using it as a customization feature inside your game, see "In-game customization" below.
 
-You may change the Tool and use, copy and share the result under all of these conditions:
+You may make a Modified Tool and use, copy and share it under all of these conditions:
 
 1. **No commercial redistribution, sale or service.** You may not redistribute a Modified Tool commercially, sell or rent it, or offer it to others as part of a paid or otherwise commercial product or service. This includes services paid for by advertising, subscriptions or in-app purchases.
    Using a Modified Tool yourself to make Characters, also Characters that you sell, is allowed.
 2. **Open source code.** If you give a Modified Tool to others or let them use it over a network, you must make its complete source code publicly available, free of charge and under this license.
-3. **Compatible.** It must stay compatible with the original Tool as described in section 6.
-4. **Marked.** Keep the copyright and license notices, and state that you changed it.
+3. **Marked.** Keep the copyright and license notices, and state that you changed it and that it is not compatible with the original Tool.
 
 ### In-game customization
 
-You may include the Tool, also a Modified Tool, in your game or app as a feature that lets its users customize characters, and offer it to them. This includes commercial games and apps, with a price, advertising, subscriptions or in-app purchases. The four conditions above do not apply to this use, so you do not have to publish your source code. Give credit as described in section 3.
+You may include the Tool, also a Modified Tool, in your game or app as a feature that lets its users customize characters, and offer it to them. This includes commercial games and apps, with a price, advertising, subscriptions or in-app purchases. The three conditions above do not apply to this use, so you do not have to publish your source code. Give credit as described in section 3.
 
-This does not cover products whose main purpose is the Tool itself, such as selling or renting it as a character maker, an editor plugin or an asset for developers.
+This does not cover products whose main purpose is the Tool itself, see section 3.
 
 ## 5. New Parts
 
@@ -71,8 +72,8 @@ In this repository, "the original Tool" means the Godot version of SD Character 
 Compatible means that, with the original Tool of the version the work is based on:
 
 - New Parts can be imported and worn without changing the Tool's code, using its existing slots and skeleton;
-- characters saved by the original Tool can be loaded in the Modified Tool;
-- characters saved by the Modified Tool can be loaded in the original Tool. Parts that the original does not have may fall back to its default parts.
+- characters saved by the original Tool can be loaded in the changed Tool;
+- characters saved by the changed Tool can be loaded in the original Tool. Parts that the original does not have may fall back to its default parts.
 
 ## 7. Copyright and no exclusive claims
 
