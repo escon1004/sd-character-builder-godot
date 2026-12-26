@@ -111,6 +111,7 @@ func _make(character: SDCharacter, name: String) -> PackedByteArray:
 		"accessors": _accessors, "bufferViews": _views, "buffers": [{"byteLength": _bin.size()}]}
 	if _textures:
 		json.textures = _textures
+		json.samplers = [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}]      # smooth, not repeated
 		json.images = _images
 	var text := JSON.stringify(json, "", false, true).to_utf8_buffer()
 	while text.size() % 4: text.append(32)
@@ -248,7 +249,7 @@ func _material(m: ShaderMaterial) -> int:
 				for x in image.get_width():
 					image.set_pixel(x, y, image.get_pixel(x, y) * c)
 		_images.append({"name": label, "mimeType": "image/png", "bufferView": _view(image.save_png_to_buffer())})
-		_textures.append({"source": _images.size() - 1})
+		_textures.append({"source": _images.size() - 1, "sampler": 0})
 		pbr.baseColorTexture = {"index": _textures.size() - 1}
 		c = Color.WHITE
 	var l := c.srgb_to_linear()

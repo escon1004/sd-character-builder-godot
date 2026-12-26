@@ -1,6 +1,6 @@
 // Flat colour with one soft-edged step of shade from the directional light.
 uniform vec4 base_color : source_color = vec4(1.0);
-uniform sampler2D base_map : source_color, hint_default_white, filter_linear_mipmap;
+uniform sampler2D base_map : source_color, hint_default_white, filter_linear_mipmap, repeat_disable;      // blush lies on a larger piece of the face than its picture
 // Godot takes defaults as linear values: this is (0.80, 0.74, 0.84) in the colour picker.
 uniform vec4 shade_tint : source_color = vec4(0.6038, 0.5071, 0.6739, 1.0);
 uniform float shade_step : hint_range(-1.0, 1.0) = -0.05;
