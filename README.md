@@ -76,10 +76,10 @@ Made and tested with Godot 4.8 and the Compatibility renderer on Windows. Other 
 
 ## License
 
-[SD Character Builder License 1.0](LICENSE.md). This is a custom license, not MIT or GPL. In short:
+[SD Character Builder License 1.1](LICENSE.md). This is a custom license, not MIT or GPL. In short:
 
 - You may use the characters you make and the built-in parts commercially, without credit.
-- You may include the unchanged tool in a commercial product if you give credit.
-- A tool with changed features may not be sold or redistributed commercially.
+- You may put the tool in your game as a character customization feature and offer it to your players, also in commercial games and also with changed features. Just give credit; you do not have to publish your source code.
+- The tool itself is not for sale: a tool with changed features may not be sold or redistributed commercially. We want an open source ecosystem to grow around the original tool.
 
 The text of the license applies, not this summary. The Noto fonts are under the SIL Open Font License 1.1, see [Third-Party Notices](Third-Party%20Notices.txt).

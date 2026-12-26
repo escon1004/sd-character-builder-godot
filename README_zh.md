@@ -76,10 +76,10 @@ character.play_motion("Walk")
 
 ## 许可证
 
-采用 [SD Character Builder License 1.0](LICENSE.md)。这是自定义许可证，不是 MIT 或 GPL。概要如下：
+采用 [SD Character Builder License 1.1](LICENSE.md)。这是自定义许可证，不是 MIT 或 GPL。概要如下：
 
 - 您制作的角色和内置部件可用于商业用途，无需署名。
-- 未修改的工具在署名后可以包含在商业产品中。
-- 修改了功能的工具不得出售或进行商业再分发。
+- 可以把工具作为角色自定义功能放进游戏并提供给玩家，商业游戏和修改了功能的工具也可以。只需署名，无需公开源代码。
+- 工具本身不得出售：修改了功能的工具不得出售或进行商业再分发。这是因为我们希望围绕原版工具形成开源生态。
 
 以许可证原文为准，而非此概要。Noto 字体采用 SIL Open Font License 1.1，参见 [Third-Party Notices](Third-Party%20Notices.txt)。

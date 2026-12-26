@@ -1,4 +1,4 @@
-# SD Character Builder License 1.0
+# SD Character Builder License 1.1
 
 Copyright (c) 2026 the SD Character Builder authors
 
@@ -35,6 +35,8 @@ Credit is not needed when you only use the Tool to make Characters and do not in
 
 ## 4. The Modified Tool
 
+We want an open source ecosystem to grow around the original Tool. That is why a Modified Tool may not be redistributed commercially: the Tool itself is not to be sold. This does not stop you from using it as a customization feature inside your game, see "In-game customization" below.
+
 You may change the Tool and use, copy and share the result under all of these conditions:
 
 1. **No commercial redistribution, sale or service.** You may not redistribute a Modified Tool commercially, sell or rent it, or offer it to others as part of a paid or otherwise commercial product or service. This includes services paid for by advertising, subscriptions or in-app purchases.
@@ -42,6 +44,12 @@ You may change the Tool and use, copy and share the result under all of these co
 2. **Open source code.** If you give a Modified Tool to others or let them use it over a network, you must make its complete source code publicly available, free of charge and under this license.
 3. **Compatible.** It must stay compatible with the original Tool as described in section 6.
 4. **Marked.** Keep the copyright and license notices, and state that you changed it.
+
+### In-game customization
+
+You may include the Tool, also a Modified Tool, in your game or app as a feature that lets its users customize characters, and offer it to them. This includes commercial games and apps, with a price, advertising, subscriptions or in-app purchases. The four conditions above do not apply to this use, so you do not have to publish your source code. Give credit as described in section 3.
+
+This does not cover products whose main purpose is the Tool itself, such as selling or renting it as a character maker, an editor plugin or an asset for developers.
 
 ## 5. New Parts
 
