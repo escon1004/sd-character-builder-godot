@@ -1,0 +1,83 @@
+# SD Character Builder for Godot
+
+[English](README.md) | **한국어** | [中文](README_zh.md) | [日本語](README_ja.md)
+
+Godot 4.8용 무료 SD(치비) 캐릭터 제작 툴입니다. 파츠를 섞고, 색을 바꾸고, 체형을 조절하고, 동작을 재생해 게임에 쓸 수 있습니다. GDScript로 만들었습니다.
+
+**[최신 릴리즈 받기](https://github.com/escon1004/sd-character-builder-godot/releases/latest)**
+
+![](docs/ko_1_hair.webp)
+
+## 영상
+
+[![SD Character Builder](docs/video.webp)](https://youtu.be/KPIo9FDHXi4)
+
+그림을 누르면 유튜브에서 볼 수 있습니다(1분). 영상은 유니티판입니다. 고도판에는 장비 탭이 없고 내보내기는 GLB만 됩니다.
+
+## 기능
+
+- 머리 파츠 60개 이상, 눈, 눈썹, 입, 홍조, 귀, 뿔, 날개, 꼬리
+- 현대, 판타지, SF 의상과 모자, 장갑, 신발. 모자를 쓰면 머리카락이 안으로 정리됩니다
+- 머리카락, 눈, 피부, 옷의 색을 팔레트나 원하는 색으로 변경
+- 체형, 목, 팔, 눈, 눈썹, 귀, 뿔, 머리카락, 날개, 꼬리 슬라이더. 옷이 체형을 따라갑니다
+- 표정 7개, 동작 17개(무기는 들어 있지 않습니다)
+- 캐릭터 저장과 불러오기, GLB 내보내기
+- 한국어, 영어, 중국어, 일본어 화면
+- 로우폴리, 단색 툰 스타일, 공용 뼈대 하나
+
+## 스크린샷
+
+| | |
+|---|---|
+| ![](docs/ko_2_hats.webp) | ![](docs/ko_3_eyes.webp) |
+| ![](docs/ko_4_ears.webp) | ![](docs/ko_5_body.webp) |
+| ![](docs/ko_6_motions.webp) | ![](docs/ko_8_save.webp) |
+
+## 설치
+
+1. [Releases](https://github.com/escon1004/sd-character-builder-godot/releases/latest)에서 zip을 받습니다.
+2. 파일이 `addons/sd_character_builder`에 놓이도록 프로젝트에 압축을 풉니다.
+3. Godot 4.8에서 프로젝트를 열고 임포트가 끝날 때까지 기다립니다.
+4. `addons/sd_character_builder/customizer/customizer.tscn`을 열고 F6을 누릅니다.
+
+이 저장소를 복제해 `project.godot`을 열고 F5를 눌러도 됩니다. 드래그로 돌리고 휠로 확대합니다.
+
+## 게임에서 캐릭터 쓰기
+
+**저장한 캐릭터.** 저장한 캐릭터는 `user://Characters`의 JSON 파일입니다(프로젝트 > 사용자 데이터 폴더 열기). 파일을 프로젝트에 복사하고, `SDCharacter` 노드를 추가한 뒤 `preset`에 그 파일을 고릅니다.
+
+**코드로 만들기.** 파츠, 색, 동작의 id는 모두 `catalog.json`에 있습니다.
+
+```gdscript
+var character := SDCharacter.new()
+add_child(character)
+character.equip_id("HairFront", "HairFront_17_Blunt")
+character.equip_id("Upper", "Modern_02_Hoodie_Upper")
+character.equip_id("Lower", "Modern_04_Jeans_Lower")
+character.equip_id("Shoes", "Shoes_01_Sneaker")
+character.set_color("Hair", Color("8cc6e8"))
+character.set_expression("Smile")
+character.play_motion("Walk")
+```
+
+**모델 파일.** 저장 탭에서 GLB로 내보냅니다. 뼈대와 표정(블렌드 셰이프)이 들어 있습니다. 동작은 GLB에 들어 있지 않습니다.
+
+## 필요한 환경
+
+Windows의 Godot 4.8, Compatibility 렌더러에서 만들고 시험했습니다. 다른 버전, 렌더러, 운영체제에서는 시험하지 않았습니다.
+
+## 폴더
+
+- `addons/sd_character_builder`: 툴 본체. 프로젝트에는 이것만 있으면 됩니다
+- `demo`: 스크립트로 캐릭터에 옷을 입히는 작은 예제
+- `tools`: 파츠와 동작을 만든 스크립트, 확인과 그림용 스크립트
+
+## 라이선스
+
+[SD Character Builder License 1.0](LICENSE.md)([한국어 번역](LICENSE_ko.md))을 따릅니다. MIT나 GPL이 아닌 자체 라이선스입니다. 요약하면 다음과 같습니다.
+
+- 만든 캐릭터와 내장 파츠는 출처 표기 없이 상업적으로 써도 됩니다.
+- 수정하지 않은 툴은 출처를 표기하면 상용 제품에 넣어도 됩니다.
+- 기능을 수정한 툴은 판매하거나 상업적으로 재배포할 수 없습니다.
+
+이 요약이 아니라 라이선스 원문이 적용됩니다. Noto 글꼴은 SIL Open Font License 1.1을 따릅니다. [Third-Party Notices](Third-Party%20Notices.txt)를 참고하세요.

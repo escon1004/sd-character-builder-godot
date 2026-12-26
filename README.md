@@ -1,36 +1,83 @@
-# SD Character Builder (Godot)
+# SD Character Builder for Godot
 
-Unity용 SD Character Builder의 Godot 4.8판입니다. 코드는 GDScript입니다.
+**English** | [한국어](README_ko.md) | [中文](README_zh.md) | [日本語](README_ja.md)
 
-Godot 4.8에서 `project.godot`을 열고 실행하면 꾸미기 화면(`addons/sd_character_builder/customizer/customizer.tscn`)이 나옵니다. 드래그로 돌리고 휠로 확대합니다.
+A free chibi (super deformed) character maker for Godot 4.8. Mix parts, change colors, adjust the body, play motions, and use the character in your game. Written in GDScript.
 
-- 머리, 얼굴, 귀, 뿔, 날개, 꼬리, 의상 고르기와 색 바꾸기
-- 체형, 눈, 눈썹, 귀, 머리 길이 등 슬라이더 조절
-- 표정 7개, 동작 17개
-- 캐릭터 저장과 불러오기(`user://Characters`), GLB 내보내기
-- 한국어, 영어, 중국어, 일본어
+**[Download the latest release](https://github.com/escon1004/sd-character-builder-godot/releases/latest)**
 
-저장한 캐릭터를 게임에서 쓰려면 `SDCharacter` 노드를 만들고 `preset`에 저장한 파일을 넣습니다.
+![](docs/en_1_hair.webp)
 
-## 폴더
+## Video
 
-- `addons/sd_character_builder`: 모델, 텍스처, 부품 목록(`catalog.json`), 셰이더, 스크립트
-- `demo`: 스크립트로 부품을 입히는 간단한 예
-- `tools`: Unity 프로젝트에서 부품을 가져오는 스크립트, 동작 생성, 확인용 스크립트
+[![SD Character Builder](docs/video.webp)](https://youtu.be/KPIo9FDHXi4)
 
-## Unity에서 부품 다시 가져오기
+Click the picture to watch it on YouTube (1 minute). The video shows the Unity version. The Godot version has no Gear tab and exports GLB only.
 
-두 단계를 순서대로 실행합니다. Python(PyYAML)과 Blender 5.3이 필요합니다.
+## Features
 
+- Over 60 hair parts, plus eyes, eyebrows, mouths, blush, ears, horns, wings and tails
+- Modern, fantasy and sci-fi outfits with hats, gloves and shoes. Hair is tucked in under hats
+- Change the colors of hair, eyes, skin and clothes, with a palette or your own color
+- Sliders for body shape, neck, arms, eyes, eyebrows, ears, horns, hair, wings and tails. Clothes follow the body
+- 7 expressions and 17 motions (weapons are not included)
+- Save and load characters, and export them as GLB
+- Screen in English, Korean, Chinese and Japanese
+- Low poly, flat color toon look, one shared skeleton
+
+## Screenshots
+
+| | |
+|---|---|
+| ![](docs/en_2_hats.webp) | ![](docs/en_3_eyes.webp) |
+| ![](docs/en_4_ears.webp) | ![](docs/en_5_body.webp) |
+| ![](docs/en_6_motions.webp) | ![](docs/en_8_save.webp) |
+
+## Install
+
+1. Download the zip from [Releases](https://github.com/escon1004/sd-character-builder-godot/releases/latest).
+2. Unzip it into your project so that the files are in `addons/sd_character_builder`.
+3. Open the project in Godot 4.8 and wait for the import to finish.
+4. Open `addons/sd_character_builder/customizer/customizer.tscn` and press F6.
+
+You can also clone this repository, open `project.godot` and press F5. Drag turns the character, the wheel zooms.
+
+## Use a character in your game
+
+**A saved character.** Saved characters are JSON files in `user://Characters` (Project > Open User Data Folder). Copy the file into your project, add an `SDCharacter` node and choose the file as its `preset`.
+
+**From code.** The ids of all parts, colors and motions are in `catalog.json`.
+
+```gdscript
+var character := SDCharacter.new()
+add_child(character)
+character.equip_id("HairFront", "HairFront_17_Blunt")
+character.equip_id("Upper", "Modern_02_Hoodie_Upper")
+character.equip_id("Lower", "Modern_04_Jeans_Lower")
+character.equip_id("Shoes", "Shoes_01_Sneaker")
+character.set_color("Hair", Color("8cc6e8"))
+character.set_expression("Smile")
+character.play_motion("Walk")
 ```
-python tools/catalog_to_json.py "<Unity>/Assets/CharacterBuilder" addons/sd_character_builder
-blender -b --factory-startup -P tools/convert_models.py -- "<Unity>/Assets/CharacterBuilder/Modules" "<이 폴더>/addons/sd_character_builder"
-```
 
-## 라이선스
+**As a model.** Export as GLB in the Save tab. The model has the skeleton and the expressions as blend shapes. Motions are not in the GLB.
 
-[SD Character Builder License 1.0](LICENSE.md)을 따릅니다([한국어 번역](LICENSE_ko.md)). MIT나 GPL이 아닌 자체 라이선스입니다.
+## Requirements
 
-- 만든 캐릭터와 내장 파츠는 상업적으로 써도 됩니다.
-- 기능을 수정한 툴은 상용으로 재배포하거나 판매할 수 없습니다.
-- Noto 글꼴은 SIL Open Font License 1.1을 따릅니다(`addons/sd_character_builder/fonts`).
+Made and tested with Godot 4.8 and the Compatibility renderer on Windows. Other versions, renderers and systems are not tested.
+
+## Folders
+
+- `addons/sd_character_builder`: the tool, all you need in your project
+- `demo`: a small example that dresses a character from a script
+- `tools`: scripts that made the parts and motions, and scripts for checks and pictures
+
+## License
+
+[SD Character Builder License 1.0](LICENSE.md). This is a custom license, not MIT or GPL. In short:
+
+- You may use the characters you make and the built-in parts commercially, without credit.
+- You may include the unchanged tool in a commercial product if you give credit.
+- A tool with changed features may not be sold or redistributed commercially.
+
+The text of the license applies, not this summary. The Noto fonts are under the SIL Open Font License 1.1, see [Third-Party Notices](Third-Party%20Notices.txt).

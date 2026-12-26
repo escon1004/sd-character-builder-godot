@@ -1,0 +1,83 @@
+# SD Character Builder for Godot
+
+[English](README.md) | [한국어](README_ko.md) | [中文](README_zh.md) | **日本語**
+
+Godot 4.8 用の無料 SD(ちび)キャラクター作成ツールです。パーツを組み合わせ、色を変え、体型を調整し、動きを再生して、ゲームで使えます。GDScript で書かれています。
+
+**[最新リリースをダウンロード](https://github.com/escon1004/sd-character-builder-godot/releases/latest)**
+
+![](docs/ja_1_hair.webp)
+
+## 動画
+
+[![SD Character Builder](docs/video.webp)](https://youtu.be/KPIo9FDHXi4)
+
+画像をクリックすると YouTube で見られます(1 分)。動画は Unity 版です。Godot 版には装備タブがなく、書き出しは GLB のみです。
+
+## 機能
+
+- 60 種類以上の髪パーツと、目、眉、口、チーク、耳、角、翼、しっぽ
+- 現代、ファンタジー、SF の衣装と、帽子、手袋、靴。帽子をかぶると髪が中に収まります
+- 髪、目、肌、服の色をパレットや好きな色に変更
+- 体型、首、腕、目、眉、耳、角、髪、翼、しっぽのスライダー。服は体型に合わせて変わります
+- 表情 7 種類と動き 17 種類(武器は含まれません)
+- キャラクターの保存と読み込み、GLB の書き出し
+- 日本語、英語、韓国語、中国語の画面
+- ローポリ、単色のトゥーン調、共通のスケルトン
+
+## スクリーンショット
+
+| | |
+|---|---|
+| ![](docs/ja_2_hats.webp) | ![](docs/ja_3_eyes.webp) |
+| ![](docs/ja_4_ears.webp) | ![](docs/ja_5_body.webp) |
+| ![](docs/ja_6_motions.webp) | ![](docs/ja_8_save.webp) |
+
+## インストール
+
+1. [Releases](https://github.com/escon1004/sd-character-builder-godot/releases/latest) から zip をダウンロードします。
+2. ファイルが `addons/sd_character_builder` に入るように、プロジェクトに展開します。
+3. Godot 4.8 でプロジェクトを開き、インポートが終わるまで待ちます。
+4. `addons/sd_character_builder/customizer/customizer.tscn` を開いて F6 を押します。
+
+このリポジトリをクローンし、`project.godot` を開いて F5 を押しても動きます。ドラッグで回転、ホイールで拡大縮小します。
+
+## ゲームでキャラクターを使う
+
+**保存したキャラクター。** 保存したキャラクターは `user://Characters` にある JSON ファイルです(プロジェクト > ユーザーデータフォルダーを開く)。ファイルをプロジェクトにコピーし、`SDCharacter` ノードを追加して、`preset` にそのファイルを選びます。
+
+**コードから作る。** パーツ、色、動きの id はすべて `catalog.json` にあります。
+
+```gdscript
+var character := SDCharacter.new()
+add_child(character)
+character.equip_id("HairFront", "HairFront_17_Blunt")
+character.equip_id("Upper", "Modern_02_Hoodie_Upper")
+character.equip_id("Lower", "Modern_04_Jeans_Lower")
+character.equip_id("Shoes", "Shoes_01_Sneaker")
+character.set_color("Hair", Color("8cc6e8"))
+character.set_expression("Smile")
+character.play_motion("Walk")
+```
+
+**モデルとして使う。** 保存ページで GLB に書き出します。スケルトンと表情(ブレンドシェイプ)が入っています。動きは GLB に含まれません。
+
+## 動作環境
+
+Windows の Godot 4.8、Compatibility レンダラーで制作し、テストしました。ほかのバージョン、レンダラー、OS ではテストしていません。
+
+## フォルダー
+
+- `addons/sd_character_builder`：ツール本体。プロジェクトに必要なのはこれだけです
+- `demo`：スクリプトでキャラクターに服を着せる小さな例
+- `tools`：パーツと動きを作ったスクリプト、確認と画像用のスクリプト
+
+## ライセンス
+
+[SD Character Builder License 1.0](LICENSE.md) に従います。MIT や GPL ではない独自のライセンスです。要点は次のとおりです。
+
+- 作ったキャラクターと内蔵パーツは、クレジットなしで商用利用できます。
+- 変更していないツールは、クレジットを表示すれば商用製品に含められます。
+- 機能を変更したツールは、販売や商用の再配布ができません。
+
+この要約ではなく、ライセンスの原文が適用されます。Noto フォントは SIL Open Font License 1.1 に従います。[Third-Party Notices](Third-Party%20Notices.txt) をご覧ください。
