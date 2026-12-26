@@ -48,7 +48,7 @@ func _run() -> void:
 		c.set_process(s.size() < 4)
 		if s.size() > 3:
 			c.play_motion(s[3])
-			c.show_motion_at(c._clip.length * s[4])
+			c.show_motion_at(c.motion_length() * s[4])
 		app._height = SDCustomizer.SHOTS[app._shot][0]; app._distance = SDCustomizer.SHOTS[app._shot][1]
 		for i in 4: await process_frame
 		await RenderingServer.frame_post_draw

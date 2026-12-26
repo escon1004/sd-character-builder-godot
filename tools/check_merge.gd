@@ -1,5 +1,5 @@
 extends SceneTree
-## Compares characters before and after merge(), pixel by pixel, and measures what merging saves.
+## Compares characters with their merged copies, pixel by pixel, and measures what merging saves.
 ## godot --path . --disable-vsync --script tools/check_merge.gd -- <folder>
 
 const CELL := Vector2i(300, 380)
@@ -8,6 +8,7 @@ const CAST := preload("res://tools/store_characters.gd").CAST
 var view: SubViewport
 var camera: Camera3D
 var c: SDCharacter
+var joined: SDMergedCharacter
 var failed := 0
 var cells: Array[Image] = []
 
@@ -28,14 +29,25 @@ func shot() -> Image:
 	return view.get_texture().get_image()
 
 
+## Puts a merged copy in place of the character, in the same motion.
+func merge() -> void:
+	joined = SDMerger.merge(c)
+	c.visible = false
+	if c.get_motion() != "":
+		joined.play_motion(c.get_motion())
+		joined.set_process(false)
+		joined.show_motion_at(0.4)
+
+
 ## Takes the same picture of the parts and of the merged meshes.
 func compare(what: String, yaws: Array, keep := false) -> void:
 	for y: float in yaws:
 		c.rotation_degrees.y = y
-		c.unmerge()
 		var a := await shot()
-		c.merge()
+		merge()
 		var b := await shot()
+		joined.free()
+		c.visible = true
 		var off := 0
 		for py in a.get_height():
 			for px in a.get_width():
@@ -69,18 +81,23 @@ func measure() -> void:
 		d.play_motion("Walk")
 		crowd.append(d)
 	c.visible = false
-	for merged: bool in [false, true]:
-		if merged:
-			for d in crowd: d.merge()
+	var copies: Array[SDMergedCharacter] = []
+	for round in 2:
+		if round == 1:
+			for d in crowd:
+				copies.append(SDMerger.merge(d))
+				copies[-1].play_motion("Walk")
+				d.free()
 		for i in 10: await process_frame
 		var draw := 0.0
 		var start := Time.get_ticks_usec()
 		for i in 60:
 			await process_frame
 			draw += RenderingServer.viewport_get_measured_render_time_cpu(view.get_viewport_rid())
-		print("20 walking, ", "merged" if merged else "parts", ": draw calls ", crowd.reduce(func(n: int, d: SDCharacter) -> int: return n + d.draw_count(), 0),
-			", drawing on the CPU %.2f ms, whole frame %.2f ms" % [draw / 60, (Time.get_ticks_usec() - start) / 60000.0])
-	for d in crowd: d.free()
+		var calls := 0
+		for d in (copies if round else crowd): calls += d.draw_count()
+		print("20 walking, ", "merged" if round else "parts", ": draw calls ", calls, ", drawing on the CPU %.2f ms, whole frame %.2f ms" % [draw / 60, (Time.get_ticks_usec() - start) / 60000.0])
+	for d in copies: d.free()
 	c.visible = true
 
 
@@ -110,23 +127,35 @@ func _run() -> void:
 
 	for name: String in CAST:
 		dress(CAST[name])
-		c.unmerge()
 		var parts := c.draw_count()
-		var corners := c.triangle_count()
 		var start := Time.get_ticks_usec()
-		c.merge()
-		print(name, ": draw calls ", parts, " -> ", c.draw_count(), ", triangles ", corners, " -> ", c.triangle_count(), ", merging took ", (Time.get_ticks_usec() - start) / 1000, " ms")
-		_check(name + " needs few draw calls", c.draw_count() <= 5)
+		merge()
+		print(name, ": draw calls ", parts, " -> ", joined.draw_count(), ", merging took ", (Time.get_ticks_usec() - start) / 1000, " ms")
+		_check(name + " needs few draw calls", joined.draw_count() <= 5)
+		joined.free(); c.visible = true
 		await compare(name, [0, 90, 180], true)
 
 	dress(CAST.school)
 	for x in SDCharacter.EXPRESSIONS:
 		c.set_expression(x)
 		await compare("expression '%s'" % x, [0], true)
-	c.merge()
-	c.set_expression("Smile")
-	_check("an expression keeps it merged", c.is_merged())
 	c.set_expression("")
+	merge()
+	for x in ["Blink", "O_O", ""]:      # set on the copy itself
+		c.set_expression(x); joined.set_expression(x)
+		c.visible = true; joined.visible = false
+		var a := await shot()
+		c.visible = false; joined.visible = true
+		var b := await shot()
+		_check("expression set on the copy: " + x, a.compute_image_metrics(b, false).max < 200 and a.compute_image_metrics(b, false).mean < 0.05)
+	# The copy stands on its own.
+	var before := await shot()
+	c.set_color("Hair", Color.RED); c.equip("Shoes", 3); c.set_iris(5)
+	c.visible = false
+	_check("changes of the source leave the copy alone", before.get_data() == (await shot()).get_data())
+	joined.play_motion("Walk"); joined.play_motion("")
+	_check("stands again after a motion", before.get_data() == (await shot()).get_data())
+	joined.free(); c.visible = true
 
 	# Everything that changes shape: build, sliders, warped eyes, hats, wings, tail, male, gear, motions.
 	dress(CAST.elf)
@@ -144,6 +173,14 @@ func _run() -> void:
 		c.set_process(false)
 		c.show_motion_at(0.4)
 		await compare(m.id, [25], m.id in ["Walk", "Run"])
+	# Gear in every place, in either hand, moved and resized.
+	for item: Array in [["HandRight", 0], ["HandLeft", 0], ["HandRight", 2], ["HandLeft", 2], ["HandRight", 3], ["HandLeft", 3]]:
+		dress(CAST.hoodie)
+		c.equip(item[0], item[1]); c.set_shape(item[0], "Gear_Size", 0.3); c.set_shape(item[0], "Gear_Tilt", 0.1)
+		c.equip("Waist", 0)
+		for id in ["Sword_Slash", "Pistol_Aim", "Rifle_Aim"]:
+			c.play_motion(id); c.show_motion_at(0.4)
+			await compare("%s %s %s" % [c.worn_id(item[0]), item[0], id], [30], id == "Rifle_Aim")
 	c.play_motion(""); c.set_process(true)
 	for i in c.catalog.modules("Hat").size():
 		dress(CAST.hoodie)
@@ -159,38 +196,15 @@ func _run() -> void:
 				if t.material.shader == SDCharacter._toon_clear and not seen.has(t.material.resource_name):
 					seen[t.material.resource_name] = true
 					await compare("clear " + t.material.resource_name, [15, 200], true)
-					print("draw calls with ", t.material.resource_name, " ", c.draw_count())
+					merge(); print("draw calls with ", t.material.resource_name, " ", joined.draw_count()); joined.free(); c.visible = true
 	_check("all see-through materials seen", seen.has("HatVisor") and seen.has("WingMembrane") and seen.size() > 2)
 
-	# The exported file does not depend on merging.
-	dress(CAST.school)
-	c.unmerge()
-	var file := folder.path_join("merge_test.glb")
-	SDExporter.write(c, "x", file)
-	var plain := FileAccess.get_file_as_bytes(file)
-	c.merge()
-	SDExporter.write(c, "x", file)
-	_check("GLB is the same", plain == FileAccess.get_file_as_bytes(file) and plain.size() > 1000)
-	_check("still merged after the export", c.is_merged())
-	DirAccess.remove_absolute(file)
 	seed(7)
 	for i in 12:
 		c.randomize_look()
 		for slot: String in ["Upper", "Lower", "Shoes", "Hands"]:
 			c.equip(slot, randi() % c.catalog.modules(slot).size())
 		await compare("random %d" % i, [randf_range(-60, 60)], i < 3)
-
-	# Changes go back to the parts by themselves.
-	for change: Array in [["part", func() -> void: c.equip("Shoes", 3)], ["colour", func() -> void: c.set_color("Hair", Color.RED)], ["slider", func() -> void: c.set_shape("Eyes", "Warp_Up", 0.5)],
-			["build", func() -> void: c.set_body("Body_Chest", 0.5)], ["iris", func() -> void: c.set_iris(4)], ["male", func() -> void: c.male = not c.male], ["reset", func() -> void: c.reset_all()], ["load", func() -> void: c.apply_preset(c.to_preset())]]:
-		c.merge()
-		change[1].call()
-		_check(change[0] + " goes back to the parts", not c.is_merged() and c.draw_count() > 10)
-	c.merge()
-	var arms := c.arms_down
-	c.arms_down = 0.2; c.neck = 1.0
-	_check("arms and neck keep it merged", c.is_merged())
-	c.arms_down = arms
 
 	await measure()
 	var rows := ceili(cells.size() / 10.0)

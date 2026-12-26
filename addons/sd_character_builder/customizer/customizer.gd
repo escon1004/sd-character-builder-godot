@@ -54,6 +54,7 @@ const FONTS := "res://addons/sd_character_builder/fonts/"
 const SHOTS := {Shot.BODY: [0.50, 3.35], Shot.FACE: [0.80, 1.6], Shot.FEET: [0.15, 1.5]}
 
 var character: SDCharacter
+var merged: SDMergedCharacter      # shown in place of the character after "merge into one"
 var yaw := 0.0
 
 var _ui: Control
@@ -96,6 +97,7 @@ func _ready() -> void:
 	_make_frame()
 	resized.connect(_fit_window)
 	_fit_window()
+	character.changed.connect(_end_merged)
 	character.changed.connect(func() -> void: _dirty = _dirty or not _quiet)
 	open(0)
 
@@ -143,6 +145,7 @@ func _process(delta: float) -> void:
 	_height = lerpf(_height, SHOTS[_shot][0], k)
 	_distance = lerpf(_distance, SHOTS[_shot][1] * _zoom, k)
 	character.rotation_degrees.y = yaw
+	if merged: merged.rotation_degrees.y = yaw
 	# Keep the character in frame in narrow windows.
 	_camera.position = Vector3(0, _height, _distance * maxf(1, 0.85 * _view.size.y / _view.size.x))
 	if _dirty:
@@ -312,6 +315,7 @@ func open(index: int) -> void:
 	if TABS[index][0] != NO_GROUP:
 		_last[TABS[index][0]] = index
 	_open_picker = ""; _message = ""; _ask_delete = false
+	_end_merged()
 	look(TABS[index][2])
 	_dirty = false
 	_rebuild()
@@ -564,11 +568,15 @@ func _saves() -> void:
 	_wide("GLB로 내보내기", func() -> void:
 		var path := SDExporter.glb(character, _file_name)
 		_say("GLB: " + path if path else SDWords.t("실패했습니다: {0}", SDExporter.folder())))
-	_wide("합치기 풀기" if character.is_merged() else "하나로 합치기", func() -> void:
-		var before := character.draw_count()
-		if character.is_merged(): character.unmerge()
-		else: character.merge()
-		_say(SDWords.t("그리기 횟수: {0}", "%d → %d" % [before, character.draw_count()])))
+	_wide("합치기 풀기" if merged else "하나로 합치기", func() -> void:
+		var parts := character.draw_count()
+		if merged:
+			_say(SDWords.t("그리기 횟수: {0}", "%d → %d" % [merged.draw_count(), parts]))
+			_end_merged()
+		else:
+			merged = SDMerger.merge(character)
+			character.visible = false
+			_say(SDWords.t("그리기 횟수: {0}", "%d → %d" % [parts, merged.draw_count()])))
 	_wide("내보낸 폴더 열기", func() -> void:
 		DirAccess.make_dir_recursive_absolute(SDExporter.folder())
 		OS.shell_open(SDExporter.folder())
@@ -608,9 +616,19 @@ func _saves() -> void:
 
 ## Saves the character under the name in the box, with a picture.
 func save_character() -> void:
+	_end_merged()
 	var picture: Image = await snapshot()
 	var error := SDPreset.save(_file_name, character.to_preset(), picture)
 	_say(SDWords.t("저장했습니다: {0}", _file_name) if error == OK else SDWords.t("실패했습니다: {0}", error_string(error)))
+
+
+# Any change is made on the character itself.
+func _end_merged() -> void:
+	if merged:
+		merged.queue_free()
+		merged = null
+		character.visible = true
+		_dirty = true
 
 
 func _say(message: String) -> void:

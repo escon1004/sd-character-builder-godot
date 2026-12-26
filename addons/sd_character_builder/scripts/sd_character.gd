@@ -27,8 +27,6 @@ const WING_SWING := ["앞뒤 각도", "Wing_Angle"]
 const HAIR_SLOTS: PackedStringArray = ["HairBase", "HairFront", "HairSide", "HairBack", "HairTail", "HairTie", "HairExtra"]
 const TUCKED: PackedStringArray = ["HairBase", "HairFront", "HairSide", "HairBack"]
 const NEAR_HAT: PackedStringArray = ["HairBase", "HairFront", "HairSide", "HairBack", "HairTail", "HairTie", "HairExtra", "Horn", "EarSide", "EarTop"]
-const MOTIONS := "res://addons/sd_character_builder/animations/motions.res"
-const BREATH := 0.5               # seconds between two turns of a motion that does not loop
 const MAX_ARM_ANGLE := 78.0
 const MAX_NECK := 0.07
 const SHOULDER_STEP := 0.009      # skin and joint each move this far
@@ -51,8 +49,6 @@ class Tinted:
 
 ## A character saved in the customizer. It is put on when the scene starts.
 @export_file("*.json") var preset := ""
-## Joins the parts once the character stands: about 3 draw calls instead of about 25. For characters whose look stays the same, see merge().
-@export var merge_on_start := false
 ## 0 = chin on the shoulders, 1 = longest neck.
 @export_range(0, 1) var neck := 0.5:
 	set(v): neck = clampf(v, 0, 1); _apply_pose()
@@ -78,15 +74,7 @@ var _body_colors := {}
 var _head: SDFaceWarp.HeadSurface
 var _hat: SDHatFit
 var _own_bones := 0        # bones of the body itself, wings and tails come after them
-var _standing := {}        # bone -> how it is turned in the standing pose, for bones a motion has to start from
-var _wing_joints: Array = []
-var _motion := {}
-var _clip: Animation
-var _tracks: Array = []
-var _time := 0.0
-var _beat := 0.0
-var _merged: Array[MeshInstance3D] = []
-var _parts_off: Array[MeshInstance3D] = []      # what the merged meshes stand for
+var _player := SDMotionPlayer.new()
 static var _toon: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon.gdshader")
 static var _toon_clear: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_clear.gdshader")
 
@@ -99,12 +87,9 @@ func _ready() -> void:
 			push_warning("Cannot read the character " + preset)
 		else:
 			apply_preset(p)
-	if merge_on_start:
-		merge()
 
 
 func build() -> void:
-	unmerge()
 	if _body:
 		_body.free()
 	_worn.clear(); _tinted.clear(); _body_colors.clear()
@@ -112,6 +97,8 @@ func build() -> void:
 	add_child(_body)
 	skeleton = _body.find_children("*", "Skeleton3D", true, false)[0]
 	_own_bones = skeleton.get_bone_count()
+	_player.skeleton = skeleton
+	_player.own_bones = _own_bones
 	for m: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
 		if m.name == "RoundBody":
 			_torso = SDBodyShape.new(m.mesh)
@@ -128,7 +115,6 @@ func build() -> void:
 
 ## Default parts, original colours, neutral face. Male or female stays as chosen.
 func reset_all() -> void:
-	unmerge()
 	_colors.clear(); _shapes.clear()
 	iris = 0; pupil = -1; expression = ""
 	neck = 0.5; arms_down = 0.8
@@ -191,7 +177,6 @@ func _set_male(value: bool) -> void:
 
 
 func _attach(slot: String, index: int) -> void:
-	unmerge()
 	_detach(slot)
 	if slot == "Hat":
 		_hat = null
@@ -428,7 +413,6 @@ func get_body(key: String) -> float:
 
 ## -1 to 1, 0 is the usual build of the chosen sex. Keys: BODY_SLIDERS.
 func set_body(key: String, value: float) -> void:
-	unmerge()
 	_shapes[key] = clampf(value, -1, 1)
 	_apply_body()
 
@@ -449,7 +433,6 @@ func _current_build() -> Dictionary:
 
 
 func _apply_body() -> void:
-	unmerge()
 	_apply_pose()
 	if _torso == null:
 		return
@@ -477,16 +460,28 @@ func _apply_pose() -> void:
 		_turn(side + "Foot", Basis(Vector3.UP, x * deg_to_rad(_body_value("Body_Ankles") * 25)) * Basis(Vector3.RIGHT, deg_to_rad(shoes.get("foot_pitch", 0.0))), Vector3.ZERO)
 	_bend_wings()
 	_bend_tail()
-	_close_hands()
-	_standing.clear()
+	_player.held = _held()
+	_player.close_hands()
+	_player.standing.clear()
 	for n: String in ["Left_Foot", "Right_Foot"]:
-		_standing[n] = skeleton.get_bone_pose_rotation(skeleton.find_bone(n))
+		_player.standing[n] = skeleton.get_bone_pose_rotation(skeleton.find_bone(n))
 
 
-func _close_hands() -> void:
+# What the hands hold and how it lies there.
+func _held() -> Dictionary:
+	var list := {}
 	for slot: String in ["HandLeft", "HandRight"]:
 		if _worn.has(slot):
-			SDGear.grip(skeleton, slot)
+			list[slot] = [worn_id(slot), _worn[slot].meshes[0].skin.get_bind_pose(0)]
+	return list
+
+
+## The gear slot a mesh belongs to, "" for body, hair and clothes.
+func gear_slot(m: MeshInstance3D) -> String:
+	for slot in SDGear.SLOTS:
+		if _worn.has(slot) and m in _worn[slot].meshes:
+			return slot
+	return ""
 
 
 # Names of the bones a part brought along, in the order of the skeleton.
@@ -504,7 +499,7 @@ func _part_bones(slot: String) -> PackedStringArray:
 
 # Both wings swing to the front (-1) or the back (1), always mirrored. Further and they would meet or cut into the back.
 func _bend_wings() -> void:
-	_wing_joints.clear()
+	_player.wing_joints.clear()
 	var bones := _part_bones("Wing")
 	var value: float = _shapes.get("Wing" + WING_SWING[1], 0.0)
 	var degrees := value * (45.0 if value > 0 else 25.0)
@@ -518,7 +513,7 @@ func _bend_wings() -> void:
 			continue
 		var b := skeleton.find_bone(n)
 		var axis := skeleton.get_bone_global_pose(skeleton.get_bone_parent(b)).basis.inverse() * (Vector3.BACK if n.begins_with("Left") else Vector3.FORWARD)
-		_wing_joints.append([b, skeleton.get_bone_pose_rotation(b), axis.normalized(), 1.0 if part == 0 else 0.55, part * 0.8])
+		_player.wing_joints.append([b, skeleton.get_bone_pose_rotation(b), axis.normalized(), 1.0 if part == 0 else 0.55, part * 0.8])
 
 
 # The tail only moves up and down, never sideways.
@@ -536,74 +531,28 @@ func _bend_tail() -> void:
 
 ## The motion played now, "" while the character stands still.
 func get_motion() -> String:
-	return _motion.get("id", "")
+	return _player.current()
 
 
 ## Plays a motion of the catalog again and again; "" stops it.
 func play_motion(id: String) -> void:
-	_motion = {}; _clip = null; _tracks.clear(); _time = 0
 	_apply_pose()
-	for m: Dictionary in catalog.data.motions:
-		if m.id == id:
-			_motion = m
-			_clip = (load(MOTIONS) as AnimationLibrary).get_animation(id)
-	if _clip:
-		for t in _clip.get_track_count():
-			var n := _clip.track_get_path(t).get_concatenated_subnames()
-			var b := skeleton.find_bone(n)
-			_tracks.append([t, b, _clip.track_get_type(t) == Animation.TYPE_POSITION_3D, skeleton.get_bone_rest(b).basis.get_rotation_quaternion().inverse(), n])
-		show_motion_at(0)
-	elif id != "":
-		push_warning("No such motion: " + id)
+	_player.play(id)
 	changed.emit()
 
 
 ## Shows one moment of the motion played now, in seconds.
 func show_motion_at(seconds: float) -> void:
-	_time = seconds
-	_show_motion()
+	_player.show_at(seconds)
+
+
+## Length of the motion played now in seconds.
+func motion_length() -> float:
+	return _player.length()
 
 
 func _process(delta: float) -> void:
-	if _clip == null:
-		return
-	_time += delta
-	_beat += delta / maxf(0.1, _motion.flap_time)
-	if _clip.loop_mode != Animation.LOOP_NONE:
-		_time = fmod(_time, _clip.length)
-	elif _time > _clip.length + BREATH:
-		_time = 0      # motions that do not loop start again after a short rest
-	_show_motion()
-
-
-func _show_motion() -> void:
-	var at := minf(_time, _clip.length)
-	for t: Array in _tracks:
-		if t[2]:
-			skeleton.set_bone_pose_position(t[1], _clip.position_track_interpolate(t[0], at))
-		else:
-			var q := _clip.rotation_track_interpolate(t[0], at)
-			if _standing.has(t[4]):
-				q = q * t[3] * _standing[t[4]]      # heels and turned out ankles stay
-			skeleton.set_bone_pose_rotation(t[1], q)
-	var hand: String = _motion.hand
-	var other := "HandLeft" if hand == "HandRight" else "HandRight"
-	var flipped := not _holds(hand) and _holds(other)      # held in the other hand, the motion is mirrored
-	if flipped:
-		SDGear.mirror(skeleton, _own_bones)
-		hand = other
-		other = _motion.hand
-	_close_hands()
-	if _motion.has("support_move") and _holds(hand) and not _worn.has(other):
-		var gun: Transform3D = skeleton.get_bone_global_pose(skeleton.find_bone(SDGear.bone_of(hand))) * _worn[hand].meshes[0].skin.get_bind_pose(0)
-		SDGear.support(skeleton, gun, _motion, other, flipped)
-	for j: Array in _wing_joints:
-		skeleton.set_bone_pose_rotation(j[0], Quaternion(j[2], sin(_beat * TAU - j[4]) * deg_to_rad(_motion.flap_angle) * j[3]) * j[1])
-
-
-# The hand holds the item this motion is made for.
-func _holds(hand: String) -> bool:
-	return _motion.item != "" and worn_id(hand) == _motion.item
+	_player.step(delta)
 
 
 # Turns and moves a bone in the space of the character.
@@ -768,7 +717,6 @@ func _same(c: Color, channel: String) -> bool:
 
 
 func _apply_colors() -> void:
-	unmerge()
 	for t in _tinted:
 		t.material.set_shader_parameter("base_color", _resolve(t))
 		if _is_iris(t.channel):
@@ -822,13 +770,10 @@ func set_expression(shape: String) -> void:
 	expression = shape
 	for slot: String in ["Eyes", "EyeBrow", "Mouth"]:
 		_apply_shapes(slot, false)
-	_show_expression()
 	changed.emit()
 
 
 func _apply_shapes(slot: String, reshape := true) -> void:
-	if reshape:
-		unmerge()
 	if slot == "HairTail":
 		_apply_shapes("HairTie", reshape)
 	if reshape and slot in ["Eyes", "EyeBrow"]:
@@ -841,6 +786,7 @@ func _apply_shapes(slot: String, reshape := true) -> void:
 		var lies := SDGear.place(skeleton, slot, catalog.modules(slot)[_worn[slot].index], func(key: String) -> float: return get_shape(slot, key))
 		for m: MeshInstance3D in _worn[slot].meshes:
 			m.skin.set_bind_pose(0, lies)
+		_player.held = _held()
 	for m: MeshInstance3D in _worn[slot].meshes:
 		for p: Array in SHAPE_PAIRS:
 			var v := get_shape("HairTail" if slot == "HairTie" else slot, p[1])
@@ -886,61 +832,6 @@ func _apply_warp(slot: String) -> void:
 		"thickness": pow(3.0 if brow else 1.3, get_shape(slot, "Warp_Thickness")),
 		"arch": 1 + get_shape(slot, "Warp_Arch") * 2,
 	})
-
-
-# ---------------------------------------------------------------- merging
-
-## Joins all parts into a few meshes, so that many characters can be on screen. Motions, expressions, neck and arms go on working.
-## Any other change goes back to the parts by itself; merge again when it is done. Takes a moment, so do it while loading.
-func merge() -> void:
-	if is_merged() or skeleton == null:
-		return
-	for m: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
-		if m.visible and m.mesh and m.skin:
-			_parts_off.append(m)
-	_merged = SDMerger.merge(_parts_off, skeleton)
-	for m in _parts_off:
-		m.visible = false
-		m.skeleton = NodePath()      # else the skeleton would go on moving them
-	for m in _merged:
-		skeleton.add_child(m)
-		m.skeleton = NodePath("..")
-	_show_expression()
-	changed.emit()
-
-
-## Back to the single parts.
-func unmerge() -> void:
-	if not is_merged():
-		return
-	for m in _merged:
-		skeleton.remove_child(m)
-		m.queue_free()
-	_merged = []
-	for m in _parts_off:
-		m.skeleton = m.get_path_to(skeleton)
-		m.visible = true
-	_parts_off = []
-
-
-func is_merged() -> bool:
-	return not _merged.is_empty()
-
-
-## Draw calls this character takes now.
-func draw_count() -> int:
-	var count := 0
-	for m: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
-		if m.visible and m.mesh:
-			count += m.mesh.get_surface_count()
-	return count
-
-
-func _show_expression() -> void:
-	for m in _merged:
-		for x in EXPRESSIONS:
-			if x != "":
-				_set_weight(m, x, 1.0 if x == expression else 0.0)
 
 
 # ---------------------------------------------------------------- saving
@@ -1015,3 +906,8 @@ func triangle_count() -> int:
 		for s in m.mesh.get_surface_count():
 			corners += (m.mesh as ArrayMesh).surface_get_array_index_len(s)
 	return corners / 3
+
+
+## Draw calls this character takes now. SDMerger.merge() makes a copy that takes far fewer.
+func draw_count() -> int:
+	return SDMerger.draw_count(skeleton)

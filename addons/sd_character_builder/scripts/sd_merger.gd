@@ -1,14 +1,13 @@
 class_name SDMerger
 extends RefCounted
-## Joins the parts of a finished character so that it takes about 3 draw calls instead of about 25.
-## Colours go into the vertices. Slider shapes are baked in, expressions and all bones stay. Used by SDCharacter.merge().
+## Makes one mesh out of a finished character, so that it is drawn in a few steps instead of one for every part and colour.
+## Plain colours move into the points of the mesh and share one material; pictures and see-through parts keep their own.
+## Skeleton, skin weights and expressions stay, sliders and hidden skin are baked in. Works like CharacterMerger of the Unity version.
 
-const NO_PICTURE := Vector2(-9, -9)
-
-static var _shader: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_merged.gdshader")
+static var _flat: ShaderMaterial      # the same for every character
 
 
-## What goes into one surface of a new mesh.
+## What goes into one surface of the new mesh.
 class Batch:
 	var points := PackedVector3Array()
 	var normals := PackedVector3Array()
@@ -19,51 +18,122 @@ class Batch:
 	var faces := PackedInt32Array()
 	var moved: Array[PackedVector3Array] = []      # where the points are in each expression
 	var turned: Array[PackedVector3Array] = []
-	var picture: Texture2D
-	var clear: ShaderMaterial      # see-through parts keep their own material
+	var material: ShaderMaterial      # null = plain colours
 
 
 var _skeleton: Skeleton3D
 var _skin := Skin.new()
 var _binds := {}               # bone -> numbers in the new skin
 var _names := PackedStringArray()      # expressions of this face
-var _body := Batch.new()
-var _face: Array[Batch] = []   # one for each picture; those without one join the first
-var _plain := Batch.new()      # the face without a picture
-var _clear: Array = []         # [Batch, has expressions]
+var _batches: Array[Batch] = []
 
 
-## New meshes that look like the given parts. They share one skin and are not in the tree yet.
-static func merge(parts: Array[MeshInstance3D], skeleton: Skeleton3D) -> Array[MeshInstance3D]:
-	return SDMerger.new()._merge(parts, skeleton)
+## The character as it looks now, as a new node next to it. The source is not changed: hide or free it.
+## To change clothes later, use the source again and merge once more.
+static func merge(source: SDCharacter, name := "") -> SDMergedCharacter:
+	var motion := source.get_motion()
+	var at := source._player._time
+	if motion != "":
+		source.play_motion("")
+	var made := SDMergedCharacter.new()
+	made.name = name if name != "" else source.name + "_Merged"
+	made.transform = source.transform
 
+	var from := source.skeleton
+	var to := Skeleton3D.new()
+	to.name = "Skeleton3D"
+	var n: Node = from
+	while n != source:      # shoes lift the body, so take the whole way
+		if n is Node3D:
+			to.transform = n.transform * to.transform
+		n = n.get_parent()
+	for b in from.get_bone_count():
+		to.add_bone(from.get_bone_name(b))
+	for b in from.get_bone_count():
+		to.set_bone_parent(b, from.get_bone_parent(b))
+		to.set_bone_rest(b, from.get_bone_rest(b))
+		to.set_bone_pose(b, from.get_bone_pose(b))
+		made._poses.append(from.get_bone_pose(b))
+	made.skeleton = to
+	made.add_child(to)
 
-func _merge(parts: Array[MeshInstance3D], skeleton: Skeleton3D) -> Array[MeshInstance3D]:
-	_skeleton = skeleton
-	for m in parts:
-		for x in SDCharacter.EXPRESSIONS:
-			if x != "" and x not in _names and m.find_blend_shape_by_name(x) >= 0:
-				_names.append(x)
-	_start(_plain, true)
-	for m in parts:
-		_add(m)
-	if _face.is_empty():
-		_face.append(_plain)
-	else:
-		_join(_face[0], _plain)
-	var made: Array[MeshInstance3D] = []
-	_make(made, "MergedBody", [_body], false)
-	_make(made, "MergedFace", _face, true)
-	for c: Array in _clear:
-		_make(made, "MergedClear", [c[0]], c[1])      # on their own, so they are sorted as before
+	var parts: Array[MeshInstance3D] = []
+	var items := {}
+	for m: MeshInstance3D in from.find_children("*", "MeshInstance3D", true, false):
+		if not m.visible or not m.mesh or not m.skin:
+			continue
+		var slot := source.gear_slot(m)
+		if slot == "":
+			parts.append(m)
+		else:
+			items.get_or_add(slot, []).append(m)
+	made.body = SDMerger.new()._join(parts, from, "Merged")
+	to.add_child(made.body)
+	made.body.skeleton = NodePath("..")
+	made.set_expression(source.expression)
+
+	# Each item stays a node of its own, so it can be put away or thrown.
+	for slot: String in items:
+		var one: Array[MeshInstance3D] = []
+		one.assign(items[slot])
+		var held := SDMerger.new()._join(one, from, slot + "_Merged", false)
+		held.transform = one[0].skin.get_bind_pose(0)
+		var holder := BoneAttachment3D.new()
+		holder.name = slot
+		holder.bone_name = SDGear.bone_of(slot)
+		to.add_child(holder)
+		holder.add_child(held)
+		made.gear[slot] = holder
+
+	var p := made._player
+	p.skeleton = to
+	p.own_bones = source._player.own_bones
+	p.standing = source._player.standing.duplicate()
+	p.wing_joints = source._player.wing_joints.duplicate(true)
+	p.held = source._player.held.duplicate(true)
+	if motion != "":
+		source.play_motion(motion)
+		source.show_motion_at(at)
+	if source.get_parent():
+		source.get_parent().add_child(made)
 	return made
 
 
-func _start(b: Batch, moves: bool) -> void:
-	if moves:
-		for k in _names.size():
-			b.moved.append(PackedVector3Array())
-			b.turned.append(PackedVector3Array())
+## Draw calls of everything on a skeleton.
+static func draw_count(skeleton: Skeleton3D) -> int:
+	var count := 0
+	for m: MeshInstance3D in skeleton.find_children("*", "MeshInstance3D", true, false):
+		if m.visible and m.mesh:
+			count += m.mesh.get_surface_count()
+	return count
+
+
+func _join(parts: Array[MeshInstance3D], skeleton: Skeleton3D, name: String, skinned := true) -> MeshInstance3D:
+	_skeleton = skeleton
+	for x in SDCharacter.EXPRESSIONS:
+		if x != "" and parts.any(func(m: MeshInstance3D) -> bool: return m.find_blend_shape_by_name(x) >= 0):
+			_names.append(x)
+	for m in parts:
+		_add(m)
+	# Plain colours first, the glass of a helmet last.
+	_batches.sort_custom(func(a: Batch, b: Batch) -> bool: return _order(a) < _order(b))
+	var mesh := ArrayMesh.new()
+	mesh.blend_shape_mode = Mesh.BLEND_SHAPE_MODE_NORMALIZED
+	for x in _names:
+		mesh.add_blend_shape(x)
+	for b in _batches:
+		_write(mesh, b, skinned)
+	var m := MeshInstance3D.new()
+	m.name = name
+	m.mesh = mesh
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if skinned:
+		m.skin = _skin
+	return m
+
+
+static func _order(b: Batch) -> int:
+	return 0 if not b.material else 1 if b.material.shader != SDCharacter._toon_clear else 2 + b.material.render_priority
 
 
 func _add(m: MeshInstance3D) -> void:
@@ -73,10 +143,8 @@ func _add(m: MeshInstance3D) -> void:
 	for i in m.skin.get_bind_count():
 		number.append(_bind(m.skin, i))
 	var expression := PackedInt32Array()      # shape of this mesh for each name, -1 = none
-	var moves := false
 	for x in _names:
 		expression.append(m.find_blend_shape_by_name(x))
-		moves = moves or expression[-1] >= 0
 
 	for s in mesh.get_surface_count():
 		var a := mesh.surface_get_arrays(s)
@@ -117,25 +185,23 @@ func _add(m: MeshInstance3D) -> void:
 
 		var mat: ShaderMaterial = m.get_active_material(s)
 		var picture: Texture2D = mat.get_shader_parameter("base_map")
-		var b := _batch_for(mat, picture, moves)
+		var b := _batch_for(mat, picture)
 		var first := b.points.size()
 		var tone: Color = mat.get_shader_parameter("base_color")
-		tone.a = mat.get_shader_parameter("unlit")
+		tone.a = 1.0 - mat.get_shader_parameter("unlit")
 		var uv = a[Mesh.ARRAY_TEX_UV]
 		var bones: PackedInt32Array = a[Mesh.ARRAY_BONES]
 		var weights: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
 		for p in used:
 			b.points.append(v[p])
 			b.normals.append(n[p].normalized())
-			b.uvs.append(uv[p] if uv and picture else NO_PICTURE)
+			b.uvs.append(uv[p] if uv and picture else Vector2.ZERO)
 			b.colors.append(tone)
 			for j in range(p * 4, p * 4 + 4):
 				b.bones.append(number[bones[j]] if weights[j] > 0 else 0)
 				b.weights.append(weights[j])
 		for f in faces:
 			b.faces.append(first + f)
-		if not moves:
-			continue
 		for x in _names.size():
 			var k := expression[x]
 			for p in used:
@@ -148,25 +214,19 @@ func _add(m: MeshInstance3D) -> void:
 				b.turned[x].append((n[p] + turn).normalized())
 
 
-func _batch_for(mat: ShaderMaterial, picture: Texture2D, moves: bool) -> Batch:
-	if mat.shader == SDCharacter._toon_clear:
-		for c: Array in _clear:
-			if c[1] == moves and c[0].clear.resource_name == mat.resource_name and c[0].picture == picture and c[0].clear.get_shader_parameter("base_color") == mat.get_shader_parameter("base_color"):
-				return c[0]
-		var b := Batch.new()
-		_start(b, moves)
-		b.clear = mat; b.picture = picture
-		_clear.append([b, moves])
-		return b
-	if not picture:
-		return _plain if moves else _body
-	for b in _face:
-		if b.picture == picture:
+func _batch_for(mat: ShaderMaterial, picture: Texture2D) -> Batch:
+	var plain := not picture and mat.shader != SDCharacter._toon_clear
+	for b in _batches:
+		if plain and not b.material:
+			return b
+		if not plain and b.material and b.material.resource_name == mat.resource_name and b.material.get_shader_parameter("base_map") == picture and b.material.get_shader_parameter("base_color") == mat.get_shader_parameter("base_color"):
 			return b
 	var b := Batch.new()
-	_start(b, true)
-	b.picture = picture
-	_face.append(b)
+	b.material = null if plain else mat.duplicate()      # the source may change its own
+	for k in _names.size():
+		b.moved.append(PackedVector3Array())
+		b.turned.append(PackedVector3Array())
+	_batches.append(b)
 	return b
 
 
@@ -185,53 +245,25 @@ func _bind(skin: Skin, i: int) -> int:
 	return list[-1]
 
 
-static func _join(to: Batch, from: Batch) -> void:
-	var first := to.points.size()
-	to.points.append_array(from.points); to.normals.append_array(from.normals)
-	to.uvs.append_array(from.uvs); to.colors.append_array(from.colors)
-	to.bones.append_array(from.bones); to.weights.append_array(from.weights)
-	for f in from.faces:
-		to.faces.append(first + f)
-	for k in to.moved.size():
-		to.moved[k].append_array(from.moved[k])
-		to.turned[k].append_array(from.turned[k])
-
-
-func _make(made: Array[MeshInstance3D], name: String, batches: Array, moves: bool) -> void:
-	var mesh := ArrayMesh.new()
-	mesh.blend_shape_mode = Mesh.BLEND_SHAPE_MODE_NORMALIZED
-	if moves:
-		for x in _names:
-			mesh.add_blend_shape(x)
-	for b: Batch in batches:
-		if b.faces.is_empty():
-			continue
-		var a := []
-		a.resize(Mesh.ARRAY_MAX)
-		a[Mesh.ARRAY_VERTEX] = b.points; a[Mesh.ARRAY_NORMAL] = b.normals; a[Mesh.ARRAY_TEX_UV] = b.uvs
-		if not b.clear:
-			a[Mesh.ARRAY_COLOR] = b.colors
-		a[Mesh.ARRAY_BONES] = b.bones; a[Mesh.ARRAY_WEIGHTS] = b.weights; a[Mesh.ARRAY_INDEX] = b.faces
-		var shapes: Array[Array] = []
-		for k in b.moved.size():
-			var sa := []
-			sa.resize(Mesh.ARRAY_MAX)
-			sa[Mesh.ARRAY_VERTEX] = b.moved[k]; sa[Mesh.ARRAY_NORMAL] = b.turned[k]
-			shapes.append(sa)
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, shapes)
-		var mat := b.clear
-		if not mat:
-			mat = ShaderMaterial.new()
-			mat.resource_name = name
-			mat.shader = _shader
-			if b.picture:
-				mat.set_shader_parameter("base_map", b.picture)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, mat)
-	if mesh.get_surface_count() == 0:
-		return
-	var m := MeshInstance3D.new()
-	m.name = name
-	m.mesh = mesh
-	m.skin = _skin
-	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	made.append(m)
+static func _write(mesh: ArrayMesh, b: Batch, skinned: bool) -> void:
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = b.points; a[Mesh.ARRAY_NORMAL] = b.normals; a[Mesh.ARRAY_INDEX] = b.faces
+	if b.material:
+		a[Mesh.ARRAY_TEX_UV] = b.uvs
+	else:
+		a[Mesh.ARRAY_COLOR] = b.colors
+	if skinned:
+		a[Mesh.ARRAY_BONES] = b.bones; a[Mesh.ARRAY_WEIGHTS] = b.weights
+	var shapes: Array[Array] = []
+	for k in b.moved.size():
+		var sa := []
+		sa.resize(Mesh.ARRAY_MAX)
+		sa[Mesh.ARRAY_VERTEX] = b.moved[k]; sa[Mesh.ARRAY_NORMAL] = b.turned[k]
+		shapes.append(sa)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, shapes)
+	if not b.material and not _flat:
+		_flat = ShaderMaterial.new()
+		_flat.resource_name = "Merged"
+		_flat.shader = load("res://addons/sd_character_builder/shaders/sd_toon_merged.gdshader")
+	mesh.surface_set_material(mesh.get_surface_count() - 1, b.material if b.material else _flat)

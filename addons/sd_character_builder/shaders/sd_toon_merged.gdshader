@@ -2,8 +2,7 @@ shader_type spatial;
 render_mode cull_disabled, specular_disabled, ambient_light_disabled, shadows_disabled;
 #include "sd_toon.gdshaderinc"
 
-// The toon look for merged characters: the vertices carry the colour (rgb) and whether they are shaded (a = 0) or always bright (a = 1).
-// Points without a picture have UV.x below -8.
+// The toon look for merged characters. The points carry the colour as sRGB, and in alpha how much of the shade shows: 0 = always bright.
 varying vec4 tone;
 
 void vertex() {
@@ -14,7 +13,6 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 c = tone.rgb * mix(texture(base_map, UV).rgb, vec3(1.0), step(UV.x, -8.0));
-	ALBEDO = c * (1.0 - tone.a);
-	EMISSION = c * tone.a;
+	ALBEDO = tone.rgb * tone.a;
+	EMISSION = tone.rgb * (1.0 - tone.a);
 }

@@ -140,9 +140,9 @@ func gear(folder: String) -> void:
 			c.play_motion(m.id)
 			c.set_process(false)
 			for part: float in [0.0, 0.3, 0.45]:
-				c.show_motion_at(c._clip.length * part)
+				c.show_motion_at(c.motion_length() * part)
 				await shot([25 if hand == "HandRight" else -25])
-			c.show_motion_at(c._clip.length * 0.45)
+			c.show_motion_at(c.motion_length() * 0.45)
 			await shot([90])
 	c.play_motion("")
 	c.set_process(true)
@@ -156,9 +156,9 @@ func motions(folder: String) -> void:
 		c.play_motion(m.id)
 		c.set_process(false)
 		for part: float in [0.0, 0.25, 0.45]:
-			c.show_motion_at(c._clip.length * part)
+			c.show_motion_at(c.motion_length() * part)
 			await shot([25])
-		c.show_motion_at(c._clip.length * 0.45)
+		c.show_motion_at(c.motion_length() * 0.45)
 		await shot([90])
 	c.play_motion("")
 	c.set_process(true)

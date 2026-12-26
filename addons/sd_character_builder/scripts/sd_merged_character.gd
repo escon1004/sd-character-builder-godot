@@ -1,0 +1,42 @@
+class_name SDMergedCharacter
+extends Node3D
+## A finished character made by SDMerger. Its parts can no longer be changed; motions and expressions work.
+
+var skeleton: Skeleton3D
+var body: MeshInstance3D       ## Body, face, hair and clothes. Items in the hands, on the back and at the waist are extra.
+var gear := {}                 ## slot -> BoneAttachment3D with the item, so it can be put away or thrown.
+
+var _player := SDMotionPlayer.new()
+var _poses: Array[Transform3D] = []      # the standing pose
+
+
+## One of SDCharacter.EXPRESSIONS; an empty name is the default face.
+func set_expression(shape: String) -> void:
+	for i in body.get_blend_shape_count():
+		body.set_blend_shape_value(i, 1.0 if body.mesh.get_blend_shape_name(i) == shape else 0.0)
+
+
+## The motion played now, "" while the character stands still.
+func get_motion() -> String:
+	return _player.current()
+
+
+## Plays a motion of the catalog again and again; "" stops it.
+func play_motion(id: String) -> void:
+	for b in _poses.size():
+		skeleton.set_bone_pose(b, _poses[b])
+	_player.play(id)
+
+
+## Shows one moment of the motion played now, in seconds.
+func show_motion_at(seconds: float) -> void:
+	_player.show_at(seconds)
+
+
+## Draw calls this character takes.
+func draw_count() -> int:
+	return SDMerger.draw_count(skeleton)
+
+
+func _process(delta: float) -> void:
+	_player.step(delta)
