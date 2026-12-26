@@ -5562,6 +5562,311 @@
       "ClothSub": "파란 선",
       "ClothAccent": "밑창"
      }
+    },
+    {
+     "id": "PA_01_Nomad_Feet",
+     "label": "사막 유목민",
+     "model": "PA_01_Nomad_Feet",
+     "thumbnail": "thumbnails/PA_01_Nomad_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.168
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발",
+      "ClothSub": "감개 천",
+      "ClothAccent": "감개 줄"
+     }
+    },
+    {
+     "id": "PA_02_WaterKeeper_Feet",
+     "label": "물지기",
+     "model": "PA_02_WaterKeeper_Feet",
+     "thumbnail": "thumbnails/PA_02_WaterKeeper_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.182
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "감개 천",
+      "ClothSub": "신발",
+      "ClothAccent": "감개 줄"
+     }
+    },
+    {
+     "id": "PA_03_DustRider_Feet",
+     "label": "모래바람 라이더",
+     "model": "PA_03_DustRider_Feet",
+     "thumbnail": "thumbnails/PA_03_DustRider_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.192
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "정강이받이",
+      "ClothAccent": "징"
+     }
+    },
+    {
+     "id": "PA_04_RelicPriestess_Feet",
+     "label": "유물 사제",
+     "model": "PA_04_RelicPriestess_Feet",
+     "thumbnail": "thumbnails/PA_04_RelicPriestess_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.134
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창"
+     }
+    },
+    {
+     "id": "PA_05_Scout_Feet",
+     "label": "사막 정찰병",
+     "model": "PA_05_Scout_Feet",
+     "thumbnail": "thumbnails/PA_05_Scout_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.192
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "감개 천",
+      "ClothAccent": "감개 줄",
+      "ClothExtra": "밑창"
+     }
+    },
+    {
+     "id": "PA_06_SignalHunter_Feet",
+     "label": "신호 사냥꾼",
+     "model": "PA_06_SignalHunter_Feet",
+     "thumbnail": "thumbnails/PA_06_SignalHunter_Feet.png",
+     "glows": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.176
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창",
+      "ClothAccent": "빛나는 부분"
+     }
+    },
+    {
+     "id": "PA_07_Mercenary_Feet",
+     "label": "기계팔 용병",
+     "model": "PA_07_Mercenary_Feet",
+     "thumbnail": "thumbnails/PA_07_Mercenary_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.18
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "끈",
+      "ClothAccent": "버클",
+      "ClothExtra": "밑창"
+     }
+    },
+    {
+     "id": "PA_08_StreetMedic_Feet",
+     "label": "거리의 의무관",
+     "model": "PA_08_StreetMedic_Feet",
+     "thumbnail": "thumbnails/PA_08_StreetMedic_Feet.png",
+     "glows": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.186
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창",
+      "ClothAccent": "빛나는 부분"
+     }
+    },
+    {
+     "id": "PA_09_Courier_Feet",
+     "label": "폐허 배달꾼",
+     "model": "PA_09_Courier_Feet",
+     "thumbnail": "thumbnails/PA_09_Courier_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.164
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창",
+      "ClothAccent": "끈",
+      "ClothExtra": "버클"
+     }
+    },
+    {
+     "id": "PA_10_RuinHacker_Feet",
+     "label": "폐허 해커",
+     "model": "PA_10_RuinHacker_Feet",
+     "thumbnail": "thumbnails/PA_10_RuinHacker_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.172
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창",
+      "ClothAccent": "버클"
+     }
+    },
+    {
+     "id": "PA_11_Driver_Feet",
+     "label": "황무지 운전사",
+     "model": "PA_11_Driver_Feet",
+     "thumbnail": "thumbnails/PA_11_Driver_Feet.png",
+     "glows": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.178
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "쇠 앞코"
+     }
+    },
+    {
+     "id": "PA_12_Guard_Feet",
+     "label": "마을 경비",
+     "model": "PA_12_Guard_Feet",
+     "thumbnail": "thumbnails/PA_12_Guard_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.185
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창"
+     }
+    },
+    {
+     "id": "PA_13_Mechanic_Feet",
+     "label": "고철 정비사",
+     "model": "PA_13_Mechanic_Feet",
+     "thumbnail": "thumbnails/PA_13_Mechanic_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.146
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창",
+      "ClothAccent": "쇠 앞코"
+     }
+    },
+    {
+     "id": "PA_14_Biker_Feet",
+     "label": "황무지 바이커",
+     "model": "PA_14_Biker_Feet",
+     "thumbnail": "thumbnails/PA_14_Biker_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.185
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창",
+      "ClothAccent": "정강이받이",
+      "ClothExtra": "녹"
+     }
+    },
+    {
+     "id": "PA_15_Chief_Feet",
+     "label": "무리의 두목",
+     "model": "PA_15_Chief_Feet",
+     "thumbnail": "thumbnails/PA_15_Chief_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.122
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "밑창"
+     }
     }
    ]
   },
@@ -8560,6 +8865,573 @@
       "ClothSub": "파란 천과 망토",
       "ClothAccent": "금장식"
      }
+    },
+    {
+     "id": "PA_01_Nomad_Upper",
+     "label": "사막 유목민",
+     "model": "PA_01_Nomad_Upper",
+     "thumbnail": "thumbnails/PA_01_Nomad_Upper.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.625
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.2,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.2,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "망토",
+      "ClothSub": "안쪽 슈트",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "마스크와 누비 선"
+     }
+    },
+    {
+     "id": "PA_02_WaterKeeper_Upper",
+     "label": "물지기",
+     "model": "PA_02_WaterKeeper_Upper",
+     "thumbnail": "thumbnails/PA_02_WaterKeeper_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.25,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.25,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "속옷",
+      "ClothAccent": "물통과 선",
+      "ClothExtra": "목도리"
+     }
+    },
+    {
+     "id": "PA_03_DustRider_Upper",
+     "label": "모래바람 라이더",
+     "model": "PA_03_DustRider_Upper",
+     "thumbnail": "thumbnails/PA_03_DustRider_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.222,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.222,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "망토",
+      "ClothSub": "속옷",
+      "ClothAccent": "태양광 판 테두리",
+      "ClothExtra": "태양광 판"
+     }
+    },
+    {
+     "id": "PA_04_RelicPriestess_Upper",
+     "label": "유물 사제",
+     "model": "PA_04_RelicPriestess_Upper",
+     "thumbnail": "thumbnails/PA_04_RelicPriestess_Upper.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.258,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.258,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "안감",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "놋쇠 깃"
+     }
+    },
+    {
+     "id": "PA_05_Scout_Upper",
+     "label": "사막 정찰병",
+     "model": "PA_05_Scout_Upper",
+     "thumbnail": "thumbnails/PA_05_Scout_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.216,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.216,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "윗옷",
+      "ClothSub": "가죽 띠",
+      "ClothAccent": "목도리와 담요",
+      "ClothExtra": "배낭과 고리"
+     }
+    },
+    {
+     "id": "PA_06_SignalHunter_Upper",
+     "label": "신호 사냥꾼",
+     "model": "PA_06_SignalHunter_Upper",
+     "thumbnail": "thumbnails/PA_06_SignalHunter_Upper.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.222,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.222,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "재킷",
+      "ClothSub": "안쪽 슈트",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "목도리와 무전기 판"
+     }
+    },
+    {
+     "id": "PA_07_Mercenary_Upper",
+     "label": "기계팔 용병",
+     "model": "PA_07_Mercenary_Upper",
+     "thumbnail": "thumbnails/PA_07_Mercenary_Upper.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.262,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.262,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "코트",
+      "ClothSub": "속옷과 안감",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "기계팔"
+     }
+    },
+    {
+     "id": "PA_08_StreetMedic_Upper",
+     "label": "거리의 의무관",
+     "model": "PA_08_StreetMedic_Upper",
+     "thumbnail": "thumbnails/PA_08_StreetMedic_Upper.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.205,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.205,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "방호복",
+      "ClothSub": "마스크와 허리띠",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "약병"
+     }
+    },
+    {
+     "id": "PA_09_Courier_Upper",
+     "label": "폐허 배달꾼",
+     "model": "PA_09_Courier_Upper",
+     "thumbnail": "thumbnails/PA_09_Courier_Upper.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.258,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.258,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "재킷",
+      "ClothSub": "가방과 끈",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "버클과 이름표"
+     }
+    },
+    {
+     "id": "PA_10_RuinHacker_Upper",
+     "label": "폐허 해커",
+     "model": "PA_10_RuinHacker_Upper",
+     "thumbnail": "thumbnails/PA_10_RuinHacker_Upper.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.258,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.258,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "재킷",
+      "ClothSub": "가방과 끈",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "지퍼와 쇠 장식"
+     }
+    },
+    {
+     "id": "PA_11_Driver_Upper",
+     "label": "황무지 운전사",
+     "model": "PA_11_Driver_Upper",
+     "thumbnail": "thumbnails/PA_11_Driver_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽 재킷",
+      "ClothSub": "목도리",
+      "ClothAccent": "지퍼와 쇠 장식",
+      "ClothExtra": "어깨 가죽 띠"
+     }
+    },
+    {
+     "id": "PA_12_Guard_Upper",
+     "label": "마을 경비",
+     "model": "PA_12_Guard_Upper",
+     "thumbnail": "thumbnails/PA_12_Guard_Upper.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.218,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.218,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "윗옷",
+      "ClothSub": "등불과 징",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "표지판 갑옷"
+     }
+    },
+    {
+     "id": "PA_13_Mechanic_Upper",
+     "label": "고철 정비사",
+     "model": "PA_13_Mechanic_Upper",
+     "thumbnail": "thumbnails/PA_13_Mechanic_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.218,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.218,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "작업복",
+      "ClothSub": "끈과 선",
+      "ClothAccent": "쇠판",
+      "ClothExtra": "줄무늬"
+     }
+    },
+    {
+     "id": "PA_14_Biker_Upper",
+     "label": "황무지 바이커",
+     "model": "PA_14_Biker_Upper",
+     "thumbnail": "thumbnails/PA_14_Biker_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.218,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.218,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽 재킷",
+      "ClothSub": "안감과 지퍼",
+      "ClothAccent": "털 깃",
+      "ClothExtra": "쇠 장식"
+     }
+    },
+    {
+     "id": "PA_15_Chief_Upper",
+     "label": "무리의 두목",
+     "model": "PA_15_Chief_Upper",
+     "thumbnail": "thumbnails/PA_15_Chief_Upper.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.418,
+       0.63
+      ],
+      [
+       0.042,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.042,
+       0.205,
+       0.55,
+       9.0
+      ],
+      [
+       0.075,
+       0.205,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "코트",
+      "ClothSub": "속옷과 허리띠",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "털 깃과 톱니"
+     }
     }
    ]
   },
@@ -10515,6 +11387,309 @@
       "ClothMain": "바지와 옷자락",
       "ClothSub": "파란 선"
      }
+    },
+    {
+     "id": "PA_01_Nomad_Lower",
+     "label": "사막 유목민",
+     "model": "PA_01_Nomad_Lower",
+     "thumbnail": "thumbnails/PA_01_Nomad_Lower.png",
+     "tuck_top": 0.444,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.155,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "허리띠와 누비 선",
+      "ClothAccent": "버클"
+     }
+    },
+    {
+     "id": "PA_02_WaterKeeper_Lower",
+     "label": "물지기",
+     "model": "PA_02_WaterKeeper_Lower",
+     "thumbnail": "thumbnails/PA_02_WaterKeeper_Lower.png",
+     "glows": true,
+     "tuck_top": 0.444,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.152,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "겉옷 자락",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "허리띠와 계기"
+     }
+    },
+    {
+     "id": "PA_03_DustRider_Lower",
+     "label": "모래바람 라이더",
+     "model": "PA_03_DustRider_Lower",
+     "thumbnail": "thumbnails/PA_03_DustRider_Lower.png",
+     "glows": true,
+     "tuck_top": 0.444,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.163,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "허리띠와 가방",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "버클"
+     }
+    },
+    {
+     "id": "PA_04_RelicPriestess_Lower",
+     "label": "유물 사제",
+     "model": "PA_04_RelicPriestess_Lower",
+     "thumbnail": "thumbnails/PA_04_RelicPriestess_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.098,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지"
+     }
+    },
+    {
+     "id": "PA_05_Scout_Lower",
+     "label": "사막 정찰병",
+     "model": "PA_05_Scout_Lower",
+     "thumbnail": "thumbnails/PA_05_Scout_Lower.png",
+     "tuck_top": 0.444,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.163,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "옷자락",
+      "ClothAccent": "버클",
+      "ClothExtra": "허리띠"
+     }
+    },
+    {
+     "id": "PA_06_SignalHunter_Lower",
+     "label": "신호 사냥꾼",
+     "model": "PA_06_SignalHunter_Lower",
+     "thumbnail": "thumbnails/PA_06_SignalHunter_Lower.png",
+     "glows": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.142,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "안쪽 슈트",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "안감과 주름"
+     }
+    },
+    {
+     "id": "PA_07_Mercenary_Lower",
+     "label": "기계팔 용병",
+     "model": "PA_07_Mercenary_Lower",
+     "thumbnail": "thumbnails/PA_07_Mercenary_Lower.png",
+     "tuck_top": 0.444,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.155,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "허리띠와 선",
+      "ClothAccent": "버클"
+     }
+    },
+    {
+     "id": "PA_08_StreetMedic_Lower",
+     "label": "거리의 의무관",
+     "model": "PA_08_StreetMedic_Lower",
+     "thumbnail": "thumbnails/PA_08_StreetMedic_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.154,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "방호복",
+      "ClothSub": "얼룩",
+      "ClothAccent": "단과 주머니 선",
+      "ClothExtra": "바지"
+     }
+    },
+    {
+     "id": "PA_09_Courier_Lower",
+     "label": "폐허 배달꾼",
+     "model": "PA_09_Courier_Lower",
+     "thumbnail": "thumbnails/PA_09_Courier_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "무릎 보호대",
+      "ClothAccent": "징",
+      "ClothExtra": "주머니 덮개"
+     }
+    },
+    {
+     "id": "PA_10_RuinHacker_Lower",
+     "label": "폐허 해커",
+     "model": "PA_10_RuinHacker_Lower",
+     "thumbnail": "thumbnails/PA_10_RuinHacker_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.154,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "허벅지 띠",
+      "ClothAccent": "해진 자국",
+      "ClothExtra": "버클"
+     }
+    },
+    {
+     "id": "PA_11_Driver_Lower",
+     "label": "황무지 운전사",
+     "model": "PA_11_Driver_Lower",
+     "thumbnail": "thumbnails/PA_11_Driver_Lower.png",
+     "tuck_top": 0.444,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.155,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "허리띠와 선",
+      "ClothAccent": "사슬과 버클",
+      "ClothExtra": "무릎 가죽"
+     }
+    },
+    {
+     "id": "PA_12_Guard_Lower",
+     "label": "마을 경비",
+     "model": "PA_12_Guard_Lower",
+     "thumbnail": "thumbnails/PA_12_Guard_Lower.png",
+     "tuck_top": 0.444,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.155,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "겉옷 자락",
+      "ClothAccent": "밧줄",
+      "ClothExtra": "밧줄 꼬임"
+     }
+    },
+    {
+     "id": "PA_13_Mechanic_Lower",
+     "label": "고철 정비사",
+     "model": "PA_13_Mechanic_Lower",
+     "thumbnail": "thumbnails/PA_13_Mechanic_Lower.png",
+     "tuck_top": 0.444,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.141,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "작업복",
+      "ClothSub": "허리띠",
+      "ClothAccent": "공구와 덧댄 천",
+      "ClothExtra": "공구 주머니"
+     }
+    },
+    {
+     "id": "PA_14_Biker_Lower",
+     "label": "황무지 바이커",
+     "model": "PA_14_Biker_Lower",
+     "thumbnail": "thumbnails/PA_14_Biker_Lower.png",
+     "tuck_top": 0.444,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.155,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "허리띠",
+      "ClothAccent": "사슬과 버클"
+     }
+    },
+    {
+     "id": "PA_15_Chief_Lower",
+     "label": "무리의 두목",
+     "model": "PA_15_Chief_Lower",
+     "thumbnail": "thumbnails/PA_15_Chief_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.1,
+       0.445
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지"
+     }
     }
    ]
   },
@@ -10705,6 +11880,208 @@
      ],
      "color_names": {
       "ClothMain": "장갑"
+     }
+    },
+    {
+     "id": "PA_01_Nomad_Hands",
+     "label": "사막 유목민",
+     "model": "PA_01_Nomad_Hands",
+     "thumbnail": "thumbnails/PA_01_Nomad_Hands.png",
+     "hides": [
+      [
+       0.19,
+       0.3,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "팔에 감은 천",
+      "ClothSub": "장갑",
+      "ClothAccent": "감은 선"
+     }
+    },
+    {
+     "id": "PA_03_DustRider_Hands",
+     "label": "모래바람 라이더",
+     "model": "PA_03_DustRider_Hands",
+     "thumbnail": "thumbnails/PA_03_DustRider_Hands.png",
+     "hides": [
+      [
+       0.19,
+       0.3,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장갑",
+      "ClothSub": "가죽 판",
+      "ClothAccent": "팔 띠"
+     }
+    },
+    {
+     "id": "PA_05_Scout_Hands",
+     "label": "사막 정찰병",
+     "model": "PA_05_Scout_Hands",
+     "thumbnail": "thumbnails/PA_05_Scout_Hands.png",
+     "glows": true,
+     "hides": [
+      [
+       0.2,
+       9.0,
+       0.0,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장갑",
+      "ClothSub": "손목 장치",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "손목 끈"
+     }
+    },
+    {
+     "id": "PA_06_SignalHunter_Hands",
+     "label": "신호 사냥꾼",
+     "model": "PA_06_SignalHunter_Hands",
+     "thumbnail": "thumbnails/PA_06_SignalHunter_Hands.png",
+     "hides": [
+      [
+       0.2,
+       0.3,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장갑"
+     }
+    },
+    {
+     "id": "PA_07_Mercenary_Hands",
+     "label": "기계팔 용병",
+     "model": "PA_07_Mercenary_Hands",
+     "thumbnail": "thumbnails/PA_07_Mercenary_Hands.png",
+     "color_names": {
+      "ClothMain": "기계팔",
+      "ClothSub": "관절"
+     }
+    },
+    {
+     "id": "PA_08_StreetMedic_Hands",
+     "label": "거리의 의무관",
+     "model": "PA_08_StreetMedic_Hands",
+     "thumbnail": "thumbnails/PA_08_StreetMedic_Hands.png",
+     "glows": true,
+     "hides": [
+      [
+       0.19,
+       9.0,
+       0.0,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장갑",
+      "ClothSub": "안감",
+      "ClothAccent": "빛나는 부분"
+     }
+    },
+    {
+     "id": "PA_11_Driver_Hands",
+     "label": "황무지 운전사",
+     "model": "PA_11_Driver_Hands",
+     "thumbnail": "thumbnails/PA_11_Driver_Hands.png",
+     "hides": [
+      [
+       0.205,
+       0.3,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "팔 보호대",
+      "ClothSub": "장갑",
+      "ClothAccent": "바느질 선"
+     }
+    },
+    {
+     "id": "PA_12_Guard_Hands",
+     "label": "마을 경비",
+     "model": "PA_12_Guard_Hands",
+     "thumbnail": "thumbnails/PA_12_Guard_Hands.png",
+     "hides": [
+      [
+       0.207,
+       9.0,
+       0.0,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장갑",
+      "ClothSub": "안감"
+     }
+    },
+    {
+     "id": "PA_13_Mechanic_Hands",
+     "label": "고철 정비사",
+     "model": "PA_13_Mechanic_Hands",
+     "thumbnail": "thumbnails/PA_13_Mechanic_Hands.png",
+     "glows": true,
+     "hides": [
+      [
+       0.207,
+       9.0,
+       0.0,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장갑",
+      "ClothSub": "손목 장치",
+      "ClothAccent": "빛나는 부분",
+      "ClothExtra": "손목 끈"
+     }
+    },
+    {
+     "id": "PA_14_Biker_Hands",
+     "label": "황무지 바이커",
+     "model": "PA_14_Biker_Hands",
+     "thumbnail": "thumbnails/PA_14_Biker_Hands.png",
+     "hides": [
+      [
+       0.207,
+       9.0,
+       0.0,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장갑",
+      "ClothSub": "어두운 선"
+     }
+    },
+    {
+     "id": "PA_15_Chief_Hands",
+     "label": "무리의 두목",
+     "model": "PA_15_Chief_Hands",
+     "thumbnail": "thumbnails/PA_15_Chief_Hands.png",
+     "hides": [
+      [
+       0.192,
+       9.0,
+       0.0,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "팔과 어깨 보호대",
+      "ClothSub": "장갑",
+      "ClothAccent": "손등 쇠판",
+      "ClothExtra": "녹"
      }
     }
    ]
@@ -14590,6 +15967,866 @@
      "color_names": {
       "HatMain": "금 머리띠",
       "HatSub": "보석"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_PA_01_Nomad",
+     "label": "사막 유목민 두건",
+     "model": "Hat_PA_01_Nomad",
+     "thumbnail": "thumbnails/Hat_PA_01_Nomad.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "안감"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.2,
+      "front": 0.228,
+      "back": 0.227,
+      "top": 0.231,
+      "bottom": 0.17,
+      "n": 1.5,
+      "m": 2.84
+     },
+     "ear_room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.2,
+      "front": 0.228,
+      "back": 0.227,
+      "top": 0.231,
+      "bottom": 0.17,
+      "n": 1.5,
+      "m": 2.84
+     }
+    },
+    {
+     "id": "Hat_PA_02_WaterKeeper",
+     "label": "물지기 터번",
+     "model": "Hat_PA_02_WaterKeeper",
+     "thumbnail": "thumbnails/Hat_PA_02_WaterKeeper.png",
+     "color_names": {
+      "HatMain": "터번",
+      "HatSub": "천 주름"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      0.9637,
+      -0.2669,
+      0.7787
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "ear_room": {
+      "center": [
+       0,
+       0.6,
+       0.022
+      ],
+      "side": 0.9,
+      "front": 0.9,
+      "back": 0.9,
+      "top": 0.9,
+      "bottom": 2.0,
+      "n": 2.0,
+      "m": 2.0
+     }
+    },
+    {
+     "id": "Hat_PA_03_DustRider",
+     "label": "모래바람 라이더 머릿수건",
+     "model": "Hat_PA_03_DustRider",
+     "thumbnail": "thumbnails/Hat_PA_03_DustRider.png",
+     "glows": true,
+     "color_names": {
+      "HatMain": "머릿수건",
+      "HatSub": "고글",
+      "HatAccent": "빛나는 부분",
+      "HatVisor": "바이저 유리"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.198,
+      "front": 0.234,
+      "back": 0.232,
+      "top": 0.231,
+      "bottom": 0.15,
+      "n": 2.45,
+      "m": 1.71
+     },
+     "ear_room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.198,
+      "front": 0.234,
+      "back": 0.232,
+      "top": 0.231,
+      "bottom": 0.15,
+      "n": 2.45,
+      "m": 1.71
+     }
+    },
+    {
+     "id": "Hat_PA_04_RelicPriestess",
+     "label": "유물 사제 머리띠",
+     "model": "Hat_PA_04_RelicPriestess",
+     "thumbnail": "thumbnails/Hat_PA_04_RelicPriestess.png",
+     "color_names": {
+      "HatMain": "머리띠",
+      "HatSub": "선과 못",
+      "HatAccent": "쇠판"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_21_CatSide",
+      "Ears_25_CowSide"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_PA_05_Scout",
+     "label": "사막 정찰병 모자",
+     "model": "Hat_PA_05_Scout",
+     "thumbnail": "thumbnails/Hat_PA_05_Scout.png",
+     "color_names": {
+      "HatMain": "모자",
+      "HatSub": "안감과 주름",
+      "HatAccent": "덧댄 천"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.206,
+      "back": 0.19,
+      "top": 0.2,
+      "bottom": 0.17,
+      "n": 2.1,
+      "m": 2.1
+     },
+     "ear_room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.206,
+      "back": 0.19,
+      "top": 0.2,
+      "bottom": 0.17,
+      "n": 2.1,
+      "m": 2.1
+     }
+    },
+    {
+     "id": "Hat_PA_06_SignalHunter",
+     "label": "신호 사냥꾼 헤드셋",
+     "model": "Hat_PA_06_SignalHunter",
+     "thumbnail": "thumbnails/Hat_PA_06_SignalHunter.png",
+     "glows": true,
+     "color_names": {
+      "HatMain": "헤드셋",
+      "HatSub": "어두운 부분",
+      "HatAccent": "빛나는 부분"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_21_CatSide",
+      "Ears_25_CowSide"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_PA_07_Mercenary",
+     "label": "기계팔 용병 고글",
+     "model": "Hat_PA_07_Mercenary",
+     "thumbnail": "thumbnails/Hat_PA_07_Mercenary.png",
+     "color_names": {
+      "HatMain": "테두리",
+      "HatVisor": "바이저 유리"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_PA_08_StreetMedic",
+     "label": "거리의 의무관 두건",
+     "model": "Hat_PA_08_StreetMedic",
+     "thumbnail": "thumbnails/Hat_PA_08_StreetMedic.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "안감",
+      "HatAccent": "얼룩"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.198,
+      "front": 0.249,
+      "back": 0.243,
+      "top": 0.213,
+      "bottom": 0.17,
+      "n": 1.42,
+      "m": 1.85
+     },
+     "ear_room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.198,
+      "front": 0.249,
+      "back": 0.243,
+      "top": 0.213,
+      "bottom": 0.17,
+      "n": 1.42,
+      "m": 1.85
+     }
+    },
+    {
+     "id": "Hat_PA_09_Courier",
+     "label": "폐허 배달꾼 헬멧",
+     "model": "Hat_PA_09_Courier",
+     "thumbnail": "thumbnails/Hat_PA_09_Courier.png",
+     "glows": true,
+     "color_names": {
+      "HatMain": "헬멧 껍질",
+      "HatSub": "긁힌 자국",
+      "HatAccent": "빛나는 부분",
+      "HatVisor": "바이저 유리"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      0.9085,
+      -0.4179,
+      0.7377
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "ear_room": {
+      "center": [
+       0,
+       0.835,
+       0.012
+      ],
+      "side": 0.208,
+      "front": 0.214,
+      "back": 0.222,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.0,
+      "m": 2.0
+     }
+    },
+    {
+     "id": "Hat_PA_10_RuinHacker",
+     "label": "폐허 해커 후드",
+     "model": "Hat_PA_10_RuinHacker",
+     "thumbnail": "thumbnails/Hat_PA_10_RuinHacker.png",
+     "glows": true,
+     "color_names": {
+      "HatMain": "후드",
+      "HatSub": "마스크와 안감",
+      "HatAccent": "빛나는 부분"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.203,
+      "front": 0.24,
+      "back": 0.198,
+      "top": 0.2145,
+      "bottom": 0.15,
+      "n": 1.5,
+      "m": 1.7
+     },
+     "ear_room": {
+      "center": [
+       0,
+       0.8,
+       0.022
+      ],
+      "side": 0.203,
+      "front": 0.24,
+      "back": 0.198,
+      "top": 0.2145,
+      "bottom": 0.15,
+      "n": 1.5,
+      "m": 1.7
+     }
+    },
+    {
+     "id": "Hat_PA_11_Driver",
+     "label": "황무지 운전사 고글",
+     "model": "Hat_PA_11_Driver",
+     "thumbnail": "thumbnails/Hat_PA_11_Driver.png",
+     "color_names": {
+      "HatMain": "가죽 띠",
+      "HatSub": "렌즈",
+      "HatAccent": "고글 테"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_PA_12_Guard",
+     "label": "마을 경비 투구",
+     "model": "Hat_PA_12_Guard",
+     "thumbnail": "thumbnails/Hat_PA_12_Guard.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "녹",
+      "HatAccent": "어두운 선"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      0.9513,
+      -0.3082,
+      0.7544
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "ear_room": {
+      "center": [
+       0,
+       0.6,
+       0.022
+      ],
+      "side": 0.9,
+      "front": 0.9,
+      "back": 0.9,
+      "top": 0.9,
+      "bottom": 2.0,
+      "n": 2.0,
+      "m": 2.0
+     }
+    },
+    {
+     "id": "Hat_PA_13_Mechanic",
+     "label": "고철 정비사 용접 가면",
+     "model": "Hat_PA_13_Mechanic",
+     "thumbnail": "thumbnails/Hat_PA_13_Mechanic.png",
+     "color_names": {
+      "HatMain": "용접 가면",
+      "HatSub": "끈과 안쪽",
+      "HatAccent": "창 테두리"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairHighBunTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0,
+       0.83,
+       0.022
+      ],
+      "side": 0.204,
+      "front": 0.9,
+      "back": 0.9,
+      "top": 0.176,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.6
+     }
+    },
+    {
+     "id": "Hat_PA_14_Biker",
+     "label": "황무지 바이커 헬멧",
+     "model": "Hat_PA_14_Biker",
+     "thumbnail": "thumbnails/Hat_PA_14_Biker.png",
+     "color_names": {
+      "HatMain": "헬멧 껍질",
+      "HatSub": "안쪽과 녹",
+      "HatAccent": "볏과 등",
+      "HatVisor": "등 유리"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      0.9253,
+      -0.3794,
+      0.7384
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "ear_room": {
+      "center": [
+       0,
+       0.83,
+       0.03
+      ],
+      "side": 0.202,
+      "front": 0.224,
+      "back": 0.201,
+      "top": 0.186,
+      "bottom": 2.5,
+      "n": 2.0,
+      "m": 1.97
+     }
+    },
+    {
+     "id": "Hat_PA_15_Chief",
+     "label": "무리의 두목 왕관",
+     "model": "Hat_PA_15_Chief",
+     "thumbnail": "thumbnails/Hat_PA_15_Chief.png",
+     "color_names": {
+      "HatMain": "왕관",
+      "HatSub": "어두운 부분",
+      "HatAccent": "녹"
      },
      "hair_above": [
       0.0,
