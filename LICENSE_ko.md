@@ -1,8 +1,8 @@
-# SD Character Builder 라이선스 1.1
+# SD Character Builder 커뮤니티 라이선스 1.1
 
 Copyright (c) 2026 the SD Character Builder authors
 
-소스를 공개하는 자체 라이선스이며, MIT 라이선스나 GNU GPL이 아닙니다. 이 문서는 `LICENSE.md`의 한국어 번역이고, 내용이 다르면 영어 원문을 따릅니다.
+처음에는 "SD Character Builder License 1.1"이라는 이름으로 공개했고, 이름만 바뀌었습니다. 소스를 공개하는 자체 라이선스이며, MIT 라이선스나 GNU GPL이 아닙니다. 이 문서는 `LICENSE.md`의 한국어 번역이고, 내용이 다르면 영어 원문을 따릅니다.
 
 SD Character Builder를 쓰거나 복사, 수정, 공유하면 이 조건에 동의한 것으로 봅니다.
 

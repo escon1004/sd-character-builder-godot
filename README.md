@@ -82,7 +82,7 @@ Made and tested with Godot 4.8 and the Compatibility renderer on Windows. Other 
 
 ## License
 
-[SD Character Builder License 1.1](LICENSE.md). This is a custom license, not MIT or GPL. In short:
+[SD Character Builder Community License 1.1](LICENSE.md). This is a custom license, not MIT or GPL. In short:
 
 - You may use the characters you make and the built-in parts commercially, without credit.
 - You may put the tool in your game as a character customization feature and offer it to your players, also in commercial games and also with changed features. Just give credit; you do not have to publish your source code.

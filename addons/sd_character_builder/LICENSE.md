@@ -1,8 +1,8 @@
-# SD Character Builder License 1.1
+# SD Character Builder Community License 1.1
 
 Copyright (c) 2026 the SD Character Builder authors
 
-This is a custom source-available license. It is not the MIT License or the GNU GPL. A Korean translation is in `LICENSE_ko.md`; if the two differ, this English text applies.
+This license was first published as "SD Character Builder License 1.1"; only the name has changed. It is a custom source-available license. It is not the MIT License or the GNU GPL. A Korean translation is in `LICENSE_ko.md`; if the two differ, this English text applies.
 
 By using, copying, changing or sharing SD Character Builder you accept these terms.
 

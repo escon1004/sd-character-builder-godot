@@ -82,7 +82,7 @@ Windows의 Godot 4.8, Compatibility 렌더러에서 만들고 시험했습니다
 
 ## 라이선스
 
-[SD Character Builder License 1.1](LICENSE.md)([한국어 번역](LICENSE_ko.md))을 따릅니다. MIT나 GPL이 아닌 자체 라이선스입니다. 요약하면 다음과 같습니다.
+[SD Character Builder Community License 1.1](LICENSE.md)([한국어 번역](LICENSE_ko.md))을 따릅니다. MIT나 GPL이 아닌 자체 라이선스입니다. 요약하면 다음과 같습니다.
 
 - 만든 캐릭터와 내장 파츠는 출처 표기 없이 상업적으로 써도 됩니다.
 - 툴을 게임 내 커스터마이즈 기능으로 넣어 유저에게 제공하는 것은 아무 문제가 없습니다. 상업적인 게임도 되고, 기능을 수정한 툴도 됩니다. 출처만 표기하면 되고 소스 코드는 공개하지 않아도 됩니다.
