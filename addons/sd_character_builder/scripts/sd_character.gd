@@ -864,7 +864,7 @@ func _resolve(t: Tinted) -> Color:
 	# Parts modelled in the skin or hair colour (horn roots, animal fur) follow it.
 	elif _colors.has(SKIN) and _same(t.original, SKIN):
 		c = _colors[SKIN]
-	elif _colors.has(HAIR) and _same(t.original, HAIR):
+	elif not t.channel.contains("/") and _colors.has(HAIR) and _same(t.original, HAIR):    # not gold on hats, clothes and gear
 		c = _colors[HAIR]
 	c.a = t.original.a
 	return c
