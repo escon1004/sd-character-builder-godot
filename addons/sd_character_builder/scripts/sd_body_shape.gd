@@ -1,0 +1,156 @@
+class_name SDBodyShape
+extends RefCounted
+## Changes the build of the torso without touching the file: makes a mesh of its own from the skin or a garment.
+## Both move by the same rule, so clothes follow the body. Joints are moved by SDCharacter.
+
+const MIDDLE := 0.045      # depth of the spine
+const JOINT := 0.057       # upper arm, distance from the middle
+const E := 0.001
+
+var mesh := ArrayMesh.new()
+var points := PackedVector3Array()      # modelled pose, all surfaces in a row
+var normals := PackedVector3Array()
+var tuck_at := 0.0         ## Skin this high goes in a little to stay inside the shaft of a shoe. 0 = nothing.
+var waist_at := 0.0        ## Clothes this high go in a little to stay behind a waistband. 0 = nothing.
+var tucked_into := 0.0     ## Height of the waistband the hem is tucked into, 0 = worn outside.
+
+var _arrays: Array[Array] = []
+var _full: Array[PackedInt32Array] = []       # triangles before anything is left out
+var _first: PackedInt32Array = []             # number of the first point of each surface
+var _materials: Array[Material] = []
+var _tuck := PackedVector3Array()
+var _build := {}
+
+
+func _init(source: Mesh) -> void:
+	for s in source.get_surface_count():
+		var a := source.surface_get_arrays(s)
+		_arrays.append(a)
+		_full.append(a[Mesh.ARRAY_INDEX])
+		_first.append(points.size())
+		_materials.append(source.surface_get_material(s))
+		points.append_array(a[Mesh.ARRAY_VERTEX])
+		normals.append_array(a[Mesh.ARRAY_NORMAL])
+	mesh.resource_name = source.resource_name
+
+
+## Number each point had in the source file, see convert_models.py.
+func point_numbers() -> PackedInt32Array:
+	var list := PackedInt32Array()
+	for a in _arrays:
+		for uv: Vector2 in a[Mesh.ARRAY_TEX_UV2]:
+			list.append(roundi(uv.x))
+	return list
+
+
+## Leaves out every triangle whose corners are all marked. Call apply afterwards.
+func hide(covered: PackedByteArray) -> void:
+	for s in _arrays.size():
+		var t := _full[s]
+		var first := _first[s]
+		var kept := PackedInt32Array()
+		for i in range(0, t.size(), 3):
+			if not (covered[first + t[i]] and covered[first + t[i + 1]] and covered[first + t[i + 2]]):
+				kept.append(t[i]); kept.append(t[i + 1]); kept.append(t[i + 2])
+		_arrays[s][Mesh.ARRAY_INDEX] = kept
+
+
+## Puts the hem inside trousers or a skirt whose upper edge is this high, close to the skin. 0 = back outside.
+func tuck_into(top: float, skin: SDBodyShape) -> void:
+	tucked_into = top
+	_tuck = PackedVector3Array()
+	var gone := PackedByteArray()
+	gone.resize(points.size())
+	if top > 0:
+		_tuck.resize(points.size())
+		var torso := PackedInt32Array()      # not the hands
+		for j in skin.points.size():
+			var q := skin.points[j]
+			if q.y > top - 0.064 and q.y < top + 0.076 and absf(q.x) < 0.17:
+				torso.append(j)
+		for i in points.size():
+			var p := points[i]
+			gone[i] = 1 if p.y < top - 0.02 else 0
+			var k := 1.0 - smoothstep(top + 0.002, top + 0.032, p.y)
+			if k <= 0 or torso.is_empty():
+				continue
+			var near := torso[0]
+			var best := INF
+			for j in torso:
+				var d := skin.points[j].distance_squared_to(p)
+				if d < best:
+					best = d
+					near = j
+			var n := skin.normals[near]
+			_tuck[i] = -n * (maxf(0, (p - skin.points[near]).dot(n) - 0.003) * k)
+	hide(gone)
+
+
+## build: shoulders, chest, waist, hips; 0 = as modelled.
+func apply(build: Dictionary) -> void:
+	_build = build
+	var plain: bool = build.shoulders == 0 and build.chest == 0 and build.waist == 0 and build.hips == 0
+	mesh.clear_surfaces()
+	for s in _arrays.size():
+		var a := _arrays[s].duplicate()
+		if (a[Mesh.ARRAY_INDEX] as PackedInt32Array).is_empty():
+			continue
+		var v: PackedVector3Array = (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).duplicate()
+		var n: PackedVector3Array = (a[Mesh.ARRAY_NORMAL] as PackedVector3Array).duplicate()
+		for i in v.size():
+			var p := v[i]
+			var m := n[i]
+			if tuck_at > 0:
+				p -= m * (0.006 * (1 - smoothstep(tuck_at + 0.012, tuck_at + 0.05, p.y)))
+			if waist_at > 0:
+				p -= m * (0.005 * (1 - smoothstep(waist_at + 0.004, waist_at + 0.022, p.y)))
+			if not _tuck.is_empty():
+				p += _tuck[_first[s] + i]
+			v[i] = p
+			if plain or p.y <= 0.2 or p.y >= 0.72:
+				continue
+			var q := _move(p, build)
+			v[i] = q
+			if p.y < 0.70:
+				# The surface turns with the slope of the movement.
+				var x := (_move(p + Vector3(E, 0, 0), build) - q) / E
+				var y := (_move(p + Vector3(0, E, 0), build) - q) / E
+				var z := (_move(p + Vector3(0, 0, E), build) - q) / E
+				n[i] = (y.cross(z) * m.x + z.cross(x) * m.y + x.cross(y) * m.z).normalized()
+		a[Mesh.ARRAY_VERTEX] = v
+		a[Mesh.ARRAY_NORMAL] = n
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		mesh.surface_set_material(mesh.get_surface_count() - 1, _materials[s])
+
+
+## Stays with the surface also while all of it is hidden.
+func set_material(surface: int, material: Material) -> void:
+	_materials[surface] = material
+	mesh.surface_set_material(surface, material)
+
+
+func reapply() -> void:
+	if not _build.is_empty():
+		apply(_build)
+
+
+static func _move(p: Vector3, k: Dictionary) -> Vector3:
+	var side := absf(p.x)
+	var hips: float = k.hips * _bump(p.y, 0.21, 0.39, 0.50)
+	var waist: float = k.waist * _bump(p.y, 0.42, 0.505, 0.585) * (1 - smoothstep(0.085, 0.12, side))
+	var depth := p.z - MIDDLE
+	p.x = p.x * (1 + hips + waist) + signf(p.x) * k.shoulders * smoothstep(0, 1, side / JOINT) * _bump(p.y, 0.49, 0.60, 0.72)
+	var size := 1 + hips * 0.5 + waist * 0.4
+	if k.chest < 0 and depth > 0:
+		size += k.chest * _bump(p.y, 0.44, 0.565, 0.635) * (1 - smoothstep(0.06, 0.10, side))
+	p.z = MIDDLE + depth * size
+	if k.chest > 0 and depth > 0:
+		var a := (side - 0.036) / 0.032
+		var b := (p.y - 0.55) / 0.034
+		p.z += k.chest * exp(-a * a - b * b) * smoothstep(0, 1, depth / 0.05)
+	return p
+
+
+# 0 at both ends, 1 at the peak, no kinks.
+static func _bump(y: float, from: float, peak: float, to: float) -> float:
+	return smoothstep(from, peak, y) if y < peak else 1.0 - smoothstep(peak, to, y)

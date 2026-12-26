@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://demo/first_look.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sd_character_builder/scripts/sd_character.gd" id="2"]
+[ext_resource type="FontFile" path="res://addons/sd_character_builder/fonts/NotoSansKR-Medium.ttf" id="3"]
+
+[sub_resource type="Environment" id="1"]
+background_mode = 1
+background_color = Color(0.8627, 0.9059, 0.9647, 1)
+
+[node name="FirstLook" type="Node3D"]
+script = ExtResource("1")
+font = ExtResource("3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("1")
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-38, -25, 0)
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 0.5, 3.35)
+fov = 24.0
+near = 0.05
+far = 30.0
+
+[node name="Character" type="Node3D" parent="."]
+script = ExtResource("2")
