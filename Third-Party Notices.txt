@@ -1,0 +1,8 @@
+This package contains third-party components governed by the license(s) indicated below:
+
+---------
+
+Component Name: Noto Sans KR (NotoSansKR-Medium.ttf)
+License Type: SIL Open Font License 1.1
+Copyright (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+License file: addons/sd_character_builder/fonts/OFL.txt
