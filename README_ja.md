@@ -10,9 +10,7 @@ Godot 4.8 用の無料 SD(ちび)キャラクター作成ツールです。パ�
 
 ## 動画
 
-[![SD Character Builder](docs/video.webp)](https://youtu.be/KPIo9FDHXi4)
-
-画像をクリックすると YouTube で見られます(1 分)。動画は Unity 版です。Godot 版の書き出しは GLB のみです。
+https://github.com/user-attachments/assets/4a74d999-c7e1-43a3-81fc-a583f8a69865
 
 ## 機能
 
