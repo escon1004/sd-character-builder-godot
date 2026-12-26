@@ -1,5 +1,5 @@
 """Turns the FBX parts into GLB files for Godot, one Blender run for all.
-blender -b --factory-startup -P tools/convert_models.py -- <Unity Modules folder> <addon folder>
+blender -b --factory-startup -P tools/convert_models.py -- <Unity Modules folder> <addon folder> [start of the names to convert]
 Every part ends up skinned to the shared skeleton with its points in the modelled pose (T-pose, metres),
 also the ones that hung on the head bone. Eyes are split into eyes, eyes for males and eyebrows; tied hair into hair and tie.
 The skin gets its point numbers in UV2 (x), so "covers" in catalog.json survives the import."""
@@ -8,7 +8,9 @@ import numpy as np
 from pathlib import Path
 from mathutils import Vector
 
-src, addon = map(Path, sys.argv[sys.argv.index("--") + 1:][:2])
+args = sys.argv[sys.argv.index("--") + 1:]
+src, addon = map(Path, args[:2])
+only = args[2] if len(args) > 2 else ""
 out = addon / "models"; out.mkdir(exist_ok=True)
 cat = json.loads((addon / "catalog.json").read_text(encoding="utf-8"))
 LASH, BROW_HEIGHT, REACH, MARGIN = "EyeBrowAndlash", 0.79, 0.025, 0.007
@@ -17,7 +19,13 @@ report = {}
 def load(name):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.wm.fbx_import(filepath=str(src / (name + ".fbx")))
-    rig = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    rig = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
+    if rig is None:      # things to hold: one bone at the point that is held
+        rig = bpy.data.objects.new("Item", bpy.data.armatures.new("Item"))
+        bpy.context.collection.objects.link(rig); bpy.context.view_layer.objects.active = rig
+        bpy.ops.object.mode_set(mode="EDIT"); b = rig.data.edit_bones.new("Held"); b.tail = (0, 0.05, 0); bpy.ops.object.mode_set(mode="OBJECT")
+        for o in bpy.data.objects:
+            if o.type == "MESH": o.vertex_groups.new(name="Held").add(range(len(o.data.vertices)), 1.0, "REPLACE")
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     bpy.context.view_layer.update()
     for o in meshes:
@@ -126,7 +134,7 @@ for o in meshes:
     while len(o.data.uv_layers) < 1: o.data.uv_layers.new(name="UVMap")
 uv = torso.data.uv_layers.new(name="PointNumber")
 for l in torso.data.loops: uv.data[l.index].uv = (l.vertex_index, 0)
-save(cat["body"], rig, meshes)
+if not only: save(cat["body"], rig, meshes)
 bones = {b.name: np.array(b.matrix_local) for b in rig.data.bones}
 
 names = {cat["body"]}
@@ -134,13 +142,13 @@ for slot in cat["slots"]:
     for m in slot["modules"]:
         name = m["id"]
         if slot["id"] in ("EyeBrow", "HairTie"): continue
-        if name in names: continue
+        if name in names or not name.startswith(only): continue
         names.add(name)
         if slot["id"] == "Eyes": split_eyes(name); continue
         if slot["id"] == "HairTail": split_tie(name); continue
         rig, meshes = load(name)
         for b in rig.data.bones:
-            if b.name in bones and np.abs(np.array(b.matrix_local) - bones[b.name]).max() > 2e-3: print("WARNING other rest pose:", name, b.name)
+            if b.name != "Held" and b.name in bones and np.abs(np.array(b.matrix_local) - bones[b.name]).max() > 2e-3: print("WARNING other rest pose:", name, b.name)
         if slot["id"] == "Inner": m["covers"] = cover_find(skin, skin_n, points(meshes[0]), triangles(meshes[0]))
         if slot["id"] == "Shoes" and m.get("hide_below"): m["covers"] = cover_below(skin, skin_tris, m["hide_below"])
         if len(meshes) != 1: print("meshes:", name, [o.name for o in meshes])
@@ -149,6 +157,6 @@ for slot in cat["slots"]:
     for m in slot["modules"]:
         if m.pop("unity_covers", None) is not None or m.get("covers"): print("covers", m["id"], len(m.get("covers", [])))
 wanted = {n for s in cat["slots"] for m in s["modules"] for n in [m["model"], m.get("male_model", ""), *m.get("fits", {}).values()] if n}
-print("missing models:", sorted(wanted - set(report)))
+print("missing models:", sorted(wanted - set(report) - {f.stem for f in out.glob("*.glb")}))
 (addon / "catalog.json").write_text(json.dumps(cat, ensure_ascii=False, indent=1), encoding="utf-8")
 print("DONE", len(report), "models")

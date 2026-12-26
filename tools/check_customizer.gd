@@ -22,8 +22,7 @@ func _click(at: Vector2) -> void:
 		e.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
 		e.pressed = down
 		e.position = at; e.global_position = at
-		root.push_input(e, true)
-		await process_frame
+		root.push_input(e, true)      # both in one frame: in between, Godot may notice that the real mouse is elsewhere
 	await _frames()
 
 
@@ -62,6 +61,7 @@ func _run() -> void:
 	root.borderless = true
 	root.size = Vector2i(1920, 1080)
 	root.position = Vector2i(-4000, 0)
+	DisplayServer.window_set_input_event_callback(func(_e: InputEvent) -> void: pass)      # the real mouse must not mix with the presses made here
 	root.add_child(app)
 	await _frames(5)
 	var c := app.character
@@ -85,6 +85,12 @@ func _run() -> void:
 	await _press("의상"); _check("turned back", app.yaw == 0)
 	await _press("모자")
 	await _press("베레모"); _check("beret", c.get_equipped("Hat") >= 0)
+	await _press("장비")
+	await _press("방패"); _check("shield in the left hand", c.worn_id("HandLeft") == "Gear_02_Shield")
+	await _press("오른손")
+	await _press("검"); _check("sword in the right hand", c.worn_id("HandRight") == "Gear_01_Sword")
+	_check("gear sliders and colours", c.sliders_of("HandRight").size() == 7 and c.has_method("channels_of") and "HandRight/GearMain" in c.channels_of("HandRight"))
+	await _shot("gear")
 	await _press("동작")
 	await _press("걷기"); _check("walk", c.get_motion() != "")
 	await _press("정지"); _check("stop", c.get_motion() == "")
@@ -92,8 +98,8 @@ func _run() -> void:
 	var top := c.get_equipped("Upper")
 	for i in 8:
 		await _press("랜덤")
-		await _press(["머리", "바디", "의상", "동작"][i % 4])
-	_check("random leaves the clothes", c.get_equipped("Upper") == top)
+		await _press(["머리", "바디", "의상", "장비", "동작"][i % 5])
+	_check("random leaves clothes and gear", c.get_equipped("Upper") == top and c.worn_id("HandRight") == "Gear_01_Sword")
 	for i in SDCustomizer.TABS.size():
 		app.open(i)
 		await _frames(1)

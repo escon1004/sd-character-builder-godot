@@ -7,7 +7,7 @@ import yaml
 
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
 SLOTS = "HairBase HairFront HairBack HairTail Eyes Mouth Blush EarSide EarTop Horn Wing EyeBrow Tail HairTie Inner Shoes HairSide HairExtra Upper Lower Hands Hat HandLeft HandRight Back Waist".split()
-LEAVE_OUT = ("Gear_", "Modern_21_", "Modern_22_", "Modern_23_", "Ears_13_Headset", "HairTie_02")          # not for release
+LEAVE_OUT = ("Modern_21_", "Modern_22_", "Modern_23_", "Ears_13_Headset", "HairTie_02")          # not for release
 
 files = {}
 for m in src.rglob("*.meta"):
@@ -44,13 +44,20 @@ def module(m, slot):
         if num(m[k]): o[n] = num(m[k])
     if m["hides"]: o["hides"] = [[num(z[k]) for k in ("sideMin", "sideMax", "bottom", "top")] for z in m["hides"]]
     if m["colorNames"]: o["color_names"] = {c["material"]: c["label"] for c in m["colorNames"]}
-    if m["hideModules"]: o["hide_modules"] = m["hideModules"]
+    if m["hideModules"]: o["hide_modules"] = [n for n in m["hideModules"] if not n.startswith(LEAVE_OUT)]
     if slot == "Hat":
         o["hair_above"] = vec(m["hairAbove"]); o["pivot"] = vec(m["pivot"])
         r = m["room"]
         if num(r["side"]): o["room"] = {k: vec(v) if k == "center" else num(v) for k, v in r.items()}
+    if slot in SLOTS[22:]:
+        t = m["gearTurn"]
+        o["gear_move"] = vec(m["gearMove"]); o["gear_turn"] = [num(t["x"]), -num(t["y"]) + 0.0, -num(t["z"]) + 0.0]
     if m["covers"].strip(): o["unity_covers"] = len(m["covers"].strip()) // 8      # only a check for the converter
     return o
+
+def support(m):      # where the free hand goes on a gun
+    t = m["supportTurn"]
+    return {"support_move": vec(m["supportMove"]), "support_turn": [num(t["x"]), -num(t["y"]) + 0.0, -num(t["z"]) + 0.0]} if m["twoHands"] == "1" else {}
 
 slots = []
 for s in cat["slots"]:
@@ -68,8 +75,16 @@ result = {
     "irises": [{"label": i["label"], "texture": texture(i["texture"]), "swatch": color(i["swatch"])} for i in cat["irises"]],
     "pupils": [{"id": p["id"], "label": p["label"], "textures": [texture(t) for t in p["textures"]]} for p in cat["pupils"]],
     "textures": {t["material"]: texture(t["texture"]) for t in cat["textures"]},
-    "motions": [{"id": m["id"], "label": m["label"], "clip": asset(m["clip"]).stem, "fight": m["fight"] == "1", "item": "", "flap_time": num(m["flapTime"]), "flap_angle": num(m["flapAngle"])} for m in cat["motions"]],
+    "motions": [{"id": m["id"], "label": m["label"], "clip": asset(m["clip"]).stem, "fight": m["fight"] == "1", "item": m["item"] or "", "hand": SLOTS[int(m["hand"])], **support(m), "flap_time": num(m["flapTime"]), "flap_angle": num(m["flapAngle"])} for m in cat["motions"]],
 }
+# What convert_models.py found out stays, so that only new parts need converting.
+if (out / "catalog.json").exists():
+    old = {m["id"]: m for s in json.loads((out / "catalog.json").read_text(encoding="utf-8"))["slots"] for m in s["modules"]}
+    for s in slots:
+        for m in s["modules"]:
+            if m["id"] in old and "unity_covers" not in old[m["id"]]:
+                m.pop("unity_covers", None)
+                if "covers" in old[m["id"]]: m["covers"] = old[m["id"]]["covers"]
 (out / "catalog.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
 print(result["body"], {s["id"]: len(s["modules"]) for s in slots}, sum(len(s["modules"]) for s in slots), result["textures"])
 print("defaults", {s["id"]: s["modules"][s["default"]]["id"] if s["default"] >= 0 else None for s in slots})

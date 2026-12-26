@@ -5400,6 +5400,328 @@
      }
     }
    ]
+  },
+  {
+   "id": "HandLeft",
+   "label": "왼손",
+   "optional": true,
+   "default": -1,
+   "male_default": -1,
+   "modules": [
+    {
+     "id": "Gear_01_Sword",
+     "label": "검",
+     "model": "Gear_01_Sword",
+     "thumbnail": "thumbnails/Gear_01_Sword.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_02_Shield",
+     "label": "방패",
+     "model": "Gear_02_Shield",
+     "thumbnail": "thumbnails/Gear_02_Shield.png",
+     "color_names": {
+      "GearMain": "앞면",
+      "GearSub": "테두리",
+      "GearAccent": "장식",
+      "GearExtra": "뒷면"
+     },
+     "gear_move": [
+      0.024,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      0.0,
+      -270.0,
+      -290.0
+     ]
+    },
+    {
+     "id": "Gear_03_Pistol",
+     "label": "권총",
+     "model": "Gear_03_Pistol",
+     "thumbnail": "thumbnails/Gear_03_Pistol.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "금속 부분",
+      "GearExtra": "손잡이"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      80.000015,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_04_Rifle",
+     "label": "소총",
+     "model": "Gear_04_Rifle",
+     "thumbnail": "thumbnails/Gear_04_Rifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "렌즈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HandRight",
+   "label": "오른손",
+   "optional": true,
+   "default": -1,
+   "male_default": -1,
+   "modules": [
+    {
+     "id": "Gear_01_Sword",
+     "label": "검",
+     "model": "Gear_01_Sword",
+     "thumbnail": "thumbnails/Gear_01_Sword.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_02_Shield",
+     "label": "방패",
+     "model": "Gear_02_Shield",
+     "thumbnail": "thumbnails/Gear_02_Shield.png",
+     "color_names": {
+      "GearMain": "앞면",
+      "GearSub": "테두리",
+      "GearAccent": "장식",
+      "GearExtra": "뒷면"
+     },
+     "gear_move": [
+      -0.024,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      0.0,
+      -90.0,
+      -70.000015
+     ]
+    },
+    {
+     "id": "Gear_03_Pistol",
+     "label": "권총",
+     "model": "Gear_03_Pistol",
+     "thumbnail": "thumbnails/Gear_03_Pistol.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "금속 부분",
+      "GearExtra": "손잡이"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      80.000015,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_04_Rifle",
+     "label": "소총",
+     "model": "Gear_04_Rifle",
+     "thumbnail": "thumbnails/Gear_04_Rifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "렌즈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Back",
+   "label": "등",
+   "optional": true,
+   "default": -1,
+   "male_default": -1,
+   "modules": [
+    {
+     "id": "Gear_01_Sword",
+     "label": "검",
+     "model": "Gear_01_Sword",
+     "thumbnail": "thumbnails/Gear_01_Sword.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      -0.13,
+      0.06,
+      -0.05
+     ],
+     "gear_turn": [
+      310.0,
+      -270.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_02_Shield",
+     "label": "방패",
+     "model": "Gear_02_Shield",
+     "thumbnail": "thumbnails/Gear_02_Shield.png",
+     "color_names": {
+      "GearMain": "앞면",
+      "GearSub": "테두리",
+      "GearAccent": "장식",
+      "GearExtra": "뒷면"
+     },
+     "gear_move": [
+      0.0,
+      -0.02,
+      -0.045
+     ],
+     "gear_turn": [
+      0.0,
+      -180.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_04_Rifle",
+     "label": "소총",
+     "model": "Gear_04_Rifle",
+     "thumbnail": "thumbnails/Gear_04_Rifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "렌즈"
+     },
+     "gear_move": [
+      -0.05,
+      0.0,
+      -0.06
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Waist",
+   "label": "허리",
+   "optional": true,
+   "default": -1,
+   "male_default": -1,
+   "modules": [
+    {
+     "id": "Gear_01_Sword",
+     "label": "검",
+     "model": "Gear_01_Sword",
+     "thumbnail": "thumbnails/Gear_01_Sword.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "gear_turn": [
+      305.0,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_03_Pistol",
+     "label": "권총",
+     "model": "Gear_03_Pistol",
+     "thumbnail": "thumbnails/Gear_03_Pistol.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "금속 부분",
+      "GearExtra": "손잡이"
+     },
+     "gear_move": [
+      0.02,
+      0.02,
+      0.0
+     ],
+     "gear_turn": [
+      80.000015,
+      0.0,
+      0.0
+     ]
+    }
+   ]
   }
  ],
  "irises": [
@@ -5596,6 +5918,7 @@
    "clip": "SD_Idle",
    "fight": false,
    "item": "",
+   "hand": "HandRight",
    "flap_time": 1.6,
    "flap_angle": 12.0
   },
@@ -5605,6 +5928,7 @@
    "clip": "SD_Walk",
    "fight": false,
    "item": "",
+   "hand": "HandRight",
    "flap_time": 0.8,
    "flap_angle": 16.0
   },
@@ -5614,6 +5938,7 @@
    "clip": "SD_Run",
    "fight": false,
    "item": "",
+   "hand": "HandRight",
    "flap_time": 0.55,
    "flap_angle": 26.0
   },
@@ -5623,6 +5948,7 @@
    "clip": "SD_Jump",
    "fight": false,
    "item": "",
+   "hand": "HandRight",
    "flap_time": 0.4,
    "flap_angle": 38.0
   },
@@ -5632,6 +5958,7 @@
    "clip": "SD_Dance_01",
    "fight": false,
    "item": "",
+   "hand": "HandRight",
    "flap_time": 1.0,
    "flap_angle": 24.0
   },
@@ -5641,6 +5968,7 @@
    "clip": "SD_Dance_02",
    "fight": false,
    "item": "",
+   "hand": "HandRight",
    "flap_time": 0.9,
    "flap_angle": 24.0
   },
@@ -5650,6 +5978,7 @@
    "clip": "SD_Wave",
    "fight": false,
    "item": "",
+   "hand": "HandRight",
    "flap_time": 1.6,
    "flap_angle": 12.0
   },
@@ -5658,7 +5987,8 @@
    "label": "검 자세",
    "clip": "SD_Sword_Idle",
    "fight": true,
-   "item": "",
+   "item": "Gear_01_Sword",
+   "hand": "HandRight",
    "flap_time": 1.6,
    "flap_angle": 12.0
   },
@@ -5667,7 +5997,8 @@
    "label": "베기",
    "clip": "SD_Sword_Slash",
    "fight": true,
-   "item": "",
+   "item": "Gear_01_Sword",
+   "hand": "HandRight",
    "flap_time": 0.6,
    "flap_angle": 26.0
   },
@@ -5676,7 +6007,8 @@
    "label": "찌르기",
    "clip": "SD_Sword_Thrust",
    "fight": true,
-   "item": "",
+   "item": "Gear_01_Sword",
+   "hand": "HandRight",
    "flap_time": 0.6,
    "flap_angle": 26.0
   },
@@ -5685,7 +6017,8 @@
    "label": "방패 막기",
    "clip": "SD_Shield_Block",
    "fight": true,
-   "item": "",
+   "item": "Gear_02_Shield",
+   "hand": "HandLeft",
    "flap_time": 1.6,
    "flap_angle": 12.0
   },
@@ -5694,7 +6027,8 @@
    "label": "막다가 맞기",
    "clip": "SD_Shield_BlockHit",
    "fight": true,
-   "item": "",
+   "item": "Gear_02_Shield",
+   "hand": "HandLeft",
    "flap_time": 0.6,
    "flap_angle": 26.0
   },
@@ -5704,6 +6038,7 @@
    "clip": "SD_Damage",
    "fight": true,
    "item": "",
+   "hand": "HandRight",
    "flap_time": 0.6,
    "flap_angle": 26.0
   },
@@ -5712,7 +6047,18 @@
    "label": "권총 조준",
    "clip": "SD_Pistol_Aim",
    "fight": true,
-   "item": "",
+   "item": "Gear_03_Pistol",
+   "hand": "HandRight",
+   "support_move": [
+    0.016,
+    -0.022,
+    0.012
+   ],
+   "support_turn": [
+    270.0,
+    -90.0,
+    0.0
+   ],
    "flap_time": 1.6,
    "flap_angle": 12.0
   },
@@ -5721,7 +6067,18 @@
    "label": "권총 쏘기",
    "clip": "SD_Pistol_Shoot",
    "fight": true,
-   "item": "",
+   "item": "Gear_03_Pistol",
+   "hand": "HandRight",
+   "support_move": [
+    0.016,
+    -0.022,
+    0.012
+   ],
+   "support_turn": [
+    270.0,
+    -90.0,
+    0.0
+   ],
    "flap_time": 1.6,
    "flap_angle": 12.0
   },
@@ -5730,7 +6087,18 @@
    "label": "소총 조준",
    "clip": "SD_Rifle_Aim",
    "fight": true,
-   "item": "",
+   "item": "Gear_04_Rifle",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.028,
+    0.124
+   ],
+   "support_turn": [
+    0.0,
+    -298.0,
+    -160.00002
+   ],
    "flap_time": 1.6,
    "flap_angle": 12.0
   },
@@ -5739,7 +6107,18 @@
    "label": "소총 쏘기",
    "clip": "SD_Rifle_Shoot",
    "fight": true,
-   "item": "",
+   "item": "Gear_04_Rifle",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.028,
+    0.124
+   ],
+   "support_turn": [
+    0.0,
+    -298.0,
+    -160.00002
+   ],
    "flap_time": 1.6,
    "flap_angle": 12.0
   }

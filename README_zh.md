@@ -12,7 +12,7 @@
 
 [![SD Character Builder](docs/video.webp)](https://youtu.be/KPIo9FDHXi4)
 
-点击图片即可在 YouTube 上观看(1 分钟)。视频展示的是 Unity 版。Godot 版没有装备标签页，且只能导出 GLB。
+点击图片即可在 YouTube 上观看(1 分钟)。视频展示的是 Unity 版。Godot 版只能导出 GLB。
 
 ## 功能
 
@@ -20,7 +20,8 @@
 - 现代、奇幻和科幻服装，以及帽子、手套和鞋子。戴帽时头发会自动收进帽内
 - 用调色板或自定义颜色更改头发、眼睛、皮肤和服装的颜色
 - 可用滑块调整体型、脖子、手臂、眼睛、眉毛、耳朵、角、头发、翅膀和尾巴。服装会随体型变化
-- 7 种表情和 17 种动作(不含武器)
+- 可装备在双手、背部和腰部的剑、盾牌、手枪和步枪，可调整位置、角度和大小
+- 7 种表情和 17 种动作。战斗动作会随持武器的手变化
 - 保存和读取角色，导出为 GLB
 - 界面支持中文、英语、韩语和日语
 - 低多边形、纯色卡通风格，共用一套骨骼
@@ -31,6 +32,7 @@
 |---|---|
 | ![](docs/zh_2_hats.webp) | ![](docs/zh_3_eyes.webp) |
 | ![](docs/zh_4_ears.webp) | ![](docs/zh_5_body.webp) |
+| ![](docs/zh_9_gear.webp) | ![](docs/zh_7_combat.webp) |
 | ![](docs/zh_6_motions.webp) | ![](docs/zh_8_save.webp) |
 
 ## 安装

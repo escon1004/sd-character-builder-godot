@@ -4,12 +4,12 @@ extends Control
 ## Drawn for a height of 1080 and scaled to the window.
 
 ## The number of this tool, shown at the bottom left. Keep it the same as on the store page.
-const VERSION := "0.1.0"
+const VERSION := "0.1.1"
 
 enum Shot {BODY, FACE, FEET}
-enum {HEAD, BODY, CLOTHES, ACT, NO_GROUP = -1}
+enum {HEAD, BODY, CLOTHES, GEAR, ACT, NO_GROUP = -1}
 
-const GROUPS: PackedStringArray = ["머리", "바디", "의상", "동작"]
+const GROUPS: PackedStringArray = ["머리", "바디", "의상", "장비", "동작"]
 const SAVE_TAB := "저장"
 const FIGHT_TAB := "전투"
 const TAIL_YAW := 125.0        # tails are hidden behind the body from the front
@@ -20,6 +20,8 @@ const TABS := [      # group, label, camera, slots
 	[BODY, "몸", Shot.BODY, []], [BODY, "날개", Shot.BODY, ["Wing"]], [BODY, "꼬리", Shot.BODY, ["Tail"]],
 	[CLOTHES, "모자", Shot.BODY, ["Hat"]], [CLOTHES, "상의", Shot.BODY, ["Upper"]], [CLOTHES, "하의", Shot.BODY, ["Lower"]], [CLOTHES, "장갑", Shot.BODY, ["Hands"]],
 	[CLOTHES, "신발", Shot.FEET, ["Shoes"]], [CLOTHES, "기본", Shot.BODY, ["Inner"]],
+	# These stay in sight while they have no parts yet.
+	[GEAR, "왼손", Shot.BODY, ["HandLeft"]], [GEAR, "오른손", Shot.BODY, ["HandRight"]], [GEAR, "등", Shot.BODY, ["Back"]], [GEAR, "허리", Shot.BODY, ["Waist"]],
 	[ACT, "일상", Shot.BODY, []], [ACT, FIGHT_TAB, Shot.BODY, []],
 	[NO_GROUP, SAVE_TAB, Shot.BODY, []],
 ]

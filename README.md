@@ -12,7 +12,7 @@ A free chibi (super deformed) character maker for Godot 4.8. Mix parts, change c
 
 [![SD Character Builder](docs/video.webp)](https://youtu.be/KPIo9FDHXi4)
 
-Click the picture to watch it on YouTube (1 minute). The video shows the Unity version. The Godot version has no Gear tab and exports GLB only.
+Click the picture to watch it on YouTube (1 minute). The video shows the Unity version. The Godot version exports GLB only.
 
 ## Features
 
@@ -20,7 +20,8 @@ Click the picture to watch it on YouTube (1 minute). The video shows the Unity v
 - Modern, fantasy and sci-fi outfits with hats, gloves and shoes. Hair is tucked in under hats
 - Change the colors of hair, eyes, skin and clothes, with a palette or your own color
 - Sliders for body shape, neck, arms, eyes, eyebrows, ears, horns, hair, wings and tails. Clothes follow the body
-- 7 expressions and 17 motions (weapons are not included)
+- Gear for both hands, the back and the waist: a sword, a shield, a pistol and a rifle, with sliders for place, angle and size
+- 7 expressions and 17 motions. Fight motions follow the hand that holds the weapon
 - Save and load characters, and export them as GLB
 - Screen in English, Korean, Chinese and Japanese
 - Low poly, flat color toon look, one shared skeleton
@@ -31,6 +32,7 @@ Click the picture to watch it on YouTube (1 minute). The video shows the Unity v
 |---|---|
 | ![](docs/en_2_hats.webp) | ![](docs/en_3_eyes.webp) |
 | ![](docs/en_4_ears.webp) | ![](docs/en_5_body.webp) |
+| ![](docs/en_9_gear.webp) | ![](docs/en_7_combat.webp) |
 | ![](docs/en_6_motions.webp) | ![](docs/en_8_save.webp) |
 
 ## Install

@@ -193,7 +193,7 @@ func _attach(slot: String, index: int) -> void:
 		_wear(slot, index, list[index])
 	if slot in GARMENTS or slot == "Shoes":
 		_hide_skin()
-	if slot == "Shoes":
+	if slot == "Shoes" or slot in SDGear.SLOTS:
 		_apply_pose()
 	_apply_shapes(slot)
 	_fit_hat(slot)
@@ -213,7 +213,8 @@ func _wear(slot: String, index: int, module: Dictionary) -> void:
 		return
 	var source: Node = SDCatalog.model(model).instantiate()
 	var from: Skeleton3D = source.find_children("*", "Skeleton3D", true, false)[0]
-	_adopt_bones(from)
+	if slot not in SDGear.SLOTS:
+		_adopt_bones(from)
 	for m: MeshInstance3D in source.find_children("*", "MeshInstance3D", true, false):
 		m.owner = null
 		m.get_parent().remove_child(m)
@@ -221,6 +222,9 @@ func _wear(slot: String, index: int, module: Dictionary) -> void:
 		skeleton.add_child(m)
 		m.name = slot
 		m.skeleton = NodePath("..")
+		if slot in SDGear.SLOTS:      # hangs on one bone, _place_gear says how
+			m.skin = Skin.new()
+			m.skin.add_named_bind(SDGear.bone_of(slot), Transform3D.IDENTITY)
 		w.meshes.append(m)
 		w.full.append(m.mesh)
 		if slot in GARMENTS or slot == "Shoes":
@@ -462,9 +466,16 @@ func _apply_pose() -> void:
 		_turn(side + "Foot", Basis(Vector3.UP, x * deg_to_rad(_body_value("Body_Ankles") * 25)) * Basis(Vector3.RIGHT, deg_to_rad(shoes.get("foot_pitch", 0.0))), Vector3.ZERO)
 	_bend_wings()
 	_bend_tail()
+	_close_hands()
 	_standing.clear()
 	for n: String in ["Left_Foot", "Right_Foot"]:
 		_standing[n] = skeleton.get_bone_pose_rotation(skeleton.find_bone(n))
+
+
+func _close_hands() -> void:
+	for slot: String in ["HandLeft", "HandRight"]:
+		if _worn.has(slot):
+			SDGear.grip(skeleton, slot)
 
 
 # Names of the bones a part brought along, in the order of the skeleton.
@@ -564,8 +575,24 @@ func _show_motion() -> void:
 			if _standing.has(t[4]):
 				q = q * t[3] * _standing[t[4]]      # heels and turned out ankles stay
 			skeleton.set_bone_pose_rotation(t[1], q)
+	var hand: String = _motion.hand
+	var other := "HandLeft" if hand == "HandRight" else "HandRight"
+	var flipped := not _holds(hand) and _holds(other)      # held in the other hand, the motion is mirrored
+	if flipped:
+		SDGear.mirror(skeleton, _own_bones)
+		hand = other
+		other = _motion.hand
+	_close_hands()
+	if _motion.has("support_move") and _holds(hand) and not _worn.has(other):
+		var gun: Transform3D = skeleton.get_bone_global_pose(skeleton.find_bone(SDGear.bone_of(hand))) * _worn[hand].meshes[0].skin.get_bind_pose(0)
+		SDGear.support(skeleton, gun, _motion, other, flipped)
 	for j: Array in _wing_joints:
 		skeleton.set_bone_pose_rotation(j[0], Quaternion(j[2], sin(_beat * TAU - j[4]) * deg_to_rad(_motion.flap_angle) * j[3]) * j[1])
+
+
+# The hand holds the item this motion is made for.
+func _holds(hand: String) -> bool:
+	return _motion.item != "" and worn_id(hand) == _motion.item
 
 
 # Turns and moves a bone in the space of the character.
@@ -582,7 +609,7 @@ func _turn(bone: String, turn: Basis, move: Vector3) -> void:
 static func _channel_of(material: String, slot: String) -> String:
 	if material.begins_with("Blush"):
 		return "Blush"
-	return slot + "/" + material if slot != "" and (material.begins_with("Cloth") or slot == "Hat") else material
+	return slot + "/" + material if slot != "" and (material.begins_with("Cloth") or material.begins_with("Gear") or slot == "Hat") else material
 
 
 func _set_up_materials(m: MeshInstance3D, slot: String) -> void:
@@ -751,6 +778,7 @@ func sliders_of(slot: String) -> Array:
 	if slot == "EyeBrow": list.append_array(BROW_WARPS)
 	if slot == "Tail" and not _part_bones("Tail").is_empty(): list.append_array(TAIL_BENDS)
 	if slot == "Wing" and not _part_bones("Wing").is_empty(): list.append(WING_SWING)
+	if slot in SDGear.SLOTS: list.append_array(SDGear.SLIDERS)
 	for p: Array in SHAPE_PAIRS:
 		if _worn[slot].meshes.any(func(m: MeshInstance3D) -> bool: return m.find_blend_shape_by_name(p[1]) >= 0):
 			list.append(p)
@@ -794,6 +822,10 @@ func _apply_shapes(slot: String, reshape := true) -> void:
 		_apply_pose()
 	if not _worn.has(slot):
 		return
+	if reshape and slot in SDGear.SLOTS:
+		var lies := SDGear.place(skeleton, slot, catalog.modules(slot)[_worn[slot].index], func(key: String) -> float: return get_shape(slot, key))
+		for m: MeshInstance3D in _worn[slot].meshes:
+			m.skin.set_bind_pose(0, lies)
 	for m: MeshInstance3D in _worn[slot].meshes:
 		for p: Array in SHAPE_PAIRS:
 			var v := get_shape("HairTail" if slot == "HairTie" else slot, p[1])
@@ -890,11 +922,11 @@ func apply_preset(p: Dictionary) -> void:
 	changed.emit()
 
 
-## Another face and hairstyle; clothes stay.
+## Another face and hairstyle; clothes and gear stay.
 func randomize_look() -> void:
 	for slot: String in catalog.slots:
 		var count := catalog.modules(slot).size()
-		if count == 0 or slot in ["HairBase", "Hat"] or slot in GARMENTS:
+		if count == 0 or slot in ["HairBase", "Hat"] or slot in GARMENTS or slot in SDGear.SLOTS:
 			continue
 		var none: bool = catalog.slots[slot].optional and slot not in ["EarSide", "EyeBrow", "HairTie"] and randf() < 0.5
 		_attach(slot, -1 if none else randi() % count)

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Picture sheets of sliders, hats and motions, to look at after a change.
-## godot --path . --script tools/check_features.gd -- <folder> [sliders|hats|motions|files]
+## godot --path . --script tools/check_features.gd -- <folder> [sliders|hats|motions|gear|files]
 
 const CELL := Vector2i(300, 380)
 const BASE := {"HairFront": "HairFront_02_Straight", "HairBack": "HairBack_06_LongStraight", "Eyes": "Eyes_01_Lively", "EyeBrow": "Brows_01_Lively", "Mouth": "Mouth_01_Lively",
@@ -72,6 +72,7 @@ func _run() -> void:
 	if what in ["", "sliders"]: await sliders(folder)
 	if what in ["", "hats"]: await hats(folder)
 	if what in ["", "motions"]: await motions(folder)
+	if what in ["", "gear"]: await gear(folder)
 	if what in ["", "files"]: files(folder)
 	quit()
 
@@ -122,6 +123,30 @@ func hats(folder: String) -> void:
 			print(hat.id, " ", hair, " ", spent, " ms, triangles ", c.triangle_count())
 			await shot([0, 90, 180])
 	await sheet(folder.path_join("hats.png"), 9)
+
+
+func gear(folder: String) -> void:
+	look(0.5, 3.3)
+	for slot: String in SDGear.SLOTS:
+		for m: Dictionary in c.catalog.modules(slot):
+			dress({slot: m.id})
+			await shot([0, 90, 180])
+	await sheet(folder.path_join("gear.png"), 6)
+	for m: Dictionary in c.catalog.data.motions:
+		if m.item == "":
+			continue
+		for hand: String in ["HandRight", "HandLeft"]:
+			dress({hand: m.item})
+			c.play_motion(m.id)
+			c.set_process(false)
+			for part: float in [0.0, 0.3, 0.45]:
+				c.show_motion_at(c._clip.length * part)
+				await shot([25 if hand == "HandRight" else -25])
+			c.show_motion_at(c._clip.length * 0.45)
+			await shot([90])
+	c.play_motion("")
+	c.set_process(true)
+	await sheet(folder.path_join("gear_motions.png"), 8)
 
 
 func motions(folder: String) -> void:
