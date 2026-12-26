@@ -4,7 +4,7 @@
 
 Godot 4.8 用の無料 SD(ちび)キャラクター作成ツールです。パーツを組み合わせ、色を変え、体型を調整し、動きを再生して、ゲームで使えます。GDScript で書かれています。
 
-**[最新リリースをダウンロード](https://github.com/escon1004/sd-character-builder-godot/releases/latest)**
+**[AI にインストールを任せる](#インストール)**
 
 ![](docs/ja_1_hair.webp)
 
@@ -37,12 +37,18 @@ Godot 4.8 用の無料 SD(ちび)キャラクター作成ツールです。パ�
 
 ## インストール
 
-1. [Releases](https://github.com/escon1004/sd-character-builder-godot/releases/latest) から zip をダウンロードします。
-2. ファイルが `addons/sd_character_builder` に入るように、プロジェクトに展開します。
-3. Godot 4.8 でプロジェクトを開き、インポートが終わるまで待ちます。
-4. `addons/sd_character_builder/customizer/customizer.tscn` を開いて F6 を押します。
+自分でダウンロードする必要はありません。Claude Code、Codex(GPT)、Gemini CLI のようにファイルを扱える AI コーディングツールで自分の Godot プロジェクトを開き、次の文を貼り付けてください。
 
-このリポジトリをクローンし、`project.godot` を開いて F5 を押しても動きます。ドラッグで回転、ホイールで拡大縮小します。
+```text
+この Godot プロジェクトに SD Character Builder を追加して: https://github.com/escon1004/sd-character-builder-godot
+
+1. リポジトリの README_ja.md、LICENSE.md、"Third-Party Notices.txt" を読んで。スクリプトに危険な部分がないか、私のプロジェクトと衝突しないかを調べて。Godot のバージョン(4.8 用)、レンダラー(Compatibility でテスト済み)、"SD" で始まるクラス名を確認して。何かを変更する前に、結果を教えて。
+2. 私のプロジェクトの外の一時フォルダーにリポジトリをクローンして。addons/sd_character_builder だけを私のプロジェクトの同じパスにコピーして。リポジトリの project.godot はコピーせず、私のファイルと設定は確認なしに変更しないで。古いバージョンがすでにある場合は、置き換える前に私が変更した部分があるか教えて。
+3. Godot にファイルをインポートさせてから addons/sd_character_builder/customizer/customizer.tscn を実行し、エラーがないか確認して。
+4. 何を追加したかと、ライセンスで私が守るべきことを教えて。そのあと、キャラクターを作るだけか、ゲーム内のカスタマイズ機能として使うかを聞いて。
+```
+
+プロジェクトフォルダーを開けないチャット画面ではできません。後で更新するときも、同じ方法で頼めます。
 
 ## ゲームでキャラクターを使う
 

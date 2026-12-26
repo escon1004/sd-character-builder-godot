@@ -4,7 +4,7 @@
 
 适用于 Godot 4.8 的免费 Q 版(SD)角色制作工具。可以组合部件、更换颜色、调整体型、播放动作，并在游戏中使用角色。使用 GDScript 编写。
 
-**[下载最新版本](https://github.com/escon1004/sd-character-builder-godot/releases/latest)**
+**[让 AI 来安装](#安装)**
 
 ![](docs/zh_1_hair.webp)
 
@@ -37,12 +37,18 @@
 
 ## 安装
 
-1. 从 [Releases](https://github.com/escon1004/sd-character-builder-godot/releases/latest) 下载 zip。
-2. 解压到项目中，使文件位于 `addons/sd_character_builder`。
-3. 用 Godot 4.8 打开项目，等待导入完成。
-4. 打开 `addons/sd_character_builder/customizer/customizer.tscn`，按 F6。
+无需自己下载。请在能够处理文件的 AI 编程工具(如 Claude Code、Codex(GPT)或 Gemini CLI)中打开您的 Godot 项目，然后粘贴以下内容：
 
-也可以克隆本仓库，打开 `project.godot` 后按 F5。拖动可旋转角色，滚轮可缩放。
+```text
+请把 SD Character Builder 添加到这个 Godot 项目中：https://github.com/escon1004/sd-character-builder-godot
+
+1. 阅读该仓库的 README_zh.md、LICENSE.md 和 "Third-Party Notices.txt"。检查脚本是否有不安全的内容，以及是否与我的项目冲突：Godot 版本(为 4.8 制作)、渲染器(在 Compatibility 下测试)、以 "SD" 开头的类名。在做任何更改之前，先告诉我检查结果。
+2. 把仓库克隆到我的项目之外的临时文件夹。只把 addons/sd_character_builder 复制到我的项目的相同路径。不要复制仓库的 project.godot，未经询问不要更改我的文件和设置。如果已有旧版本，替换之前先告诉我其中是否有我改过的地方。
+3. 让 Godot 导入文件，然后运行 addons/sd_character_builder/customizer/customizer.tscn，确认没有错误。
+4. 告诉我添加了什么，以及许可证要求我遵守什么。然后问我想怎么用：只制作角色，还是作为游戏内的自定义功能。
+```
+
+无法打开项目文件夹的聊天窗口不能完成这项工作。以后更新时也可以用同样的方法。
 
 ## 在游戏中使用角色
 

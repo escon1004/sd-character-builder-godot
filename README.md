@@ -4,7 +4,7 @@
 
 A free chibi (super deformed) character maker for Godot 4.8. Mix parts, change colors, adjust the body, play motions, and use the character in your game. Written in GDScript.
 
-**[Download the latest release](https://github.com/escon1004/sd-character-builder-godot/releases/latest)**
+**[Let your AI install it](#install)**
 
 ![](docs/en_1_hair.webp)
 
@@ -37,12 +37,18 @@ Click the picture to watch it on YouTube (1 minute). The video shows the Unity v
 
 ## Install
 
-1. Download the zip from [Releases](https://github.com/escon1004/sd-character-builder-godot/releases/latest).
-2. Unzip it into your project so that the files are in `addons/sd_character_builder`.
-3. Open the project in Godot 4.8 and wait for the import to finish.
-4. Open `addons/sd_character_builder/customizer/customizer.tscn` and press F6.
+You do not need to download anything yourself. Open your Godot project in an AI coding tool that can work with your files, such as Claude Code, Codex (GPT) or Gemini CLI, and paste this:
 
-You can also clone this repository, open `project.godot` and press F5. Drag turns the character, the wheel zooms.
+```text
+Add SD Character Builder to this Godot project: https://github.com/escon1004/sd-character-builder-godot
+
+1. Read README.md, LICENSE.md and "Third-Party Notices.txt" in that repository. Check its scripts for anything unsafe and for conflicts with my project: Godot version (made for 4.8), renderer (tested with Compatibility), and class names starting with "SD". Tell me what you find before you change anything.
+2. Clone it into a temporary folder outside my project. Copy only addons/sd_character_builder into my project at the same path. Do not copy its project.godot, and do not change my own files or settings without asking. If an older version is already there, tell me about changes I made to it before you replace it.
+3. Let Godot import the files, then run addons/sd_character_builder/customizer/customizer.tscn and check that there are no errors.
+4. Tell me what you added and what the license asks of me, then ask how I want to use it: only to make characters, or as a customization feature in my game.
+```
+
+A chat window that cannot open your project folder is not enough for this. To update later, ask the same way.
 
 ## Use a character in your game
 

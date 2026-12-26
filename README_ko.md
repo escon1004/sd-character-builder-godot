@@ -4,7 +4,7 @@
 
 Godot 4.8용 무료 SD(치비) 캐릭터 제작 툴입니다. 파츠를 섞고, 색을 바꾸고, 체형을 조절하고, 동작을 재생해 게임에 쓸 수 있습니다. GDScript로 만들었습니다.
 
-**[최신 릴리즈 받기](https://github.com/escon1004/sd-character-builder-godot/releases/latest)**
+**[AI에게 설치 맡기기](#설치)**
 
 ![](docs/ko_1_hair.webp)
 
@@ -37,12 +37,18 @@ Godot 4.8용 무료 SD(치비) 캐릭터 제작 툴입니다. 파츠를 섞고, 
 
 ## 설치
 
-1. [Releases](https://github.com/escon1004/sd-character-builder-godot/releases/latest)에서 zip을 받습니다.
-2. 파일이 `addons/sd_character_builder`에 놓이도록 프로젝트에 압축을 풉니다.
-3. Godot 4.8에서 프로젝트를 열고 임포트가 끝날 때까지 기다립니다.
-4. `addons/sd_character_builder/customizer/customizer.tscn`을 열고 F6을 누릅니다.
+직접 내려받을 필요가 없습니다. Claude Code, Codex(GPT), Gemini CLI처럼 파일을 다룰 수 있는 AI 코딩 도구에서 자신의 Godot 프로젝트를 열고 아래 글을 붙여 넣으세요.
 
-이 저장소를 복제해 `project.godot`을 열고 F5를 눌러도 됩니다. 드래그로 돌리고 휠로 확대합니다.
+```text
+이 Godot 프로젝트에 SD Character Builder를 넣어 줘: https://github.com/escon1004/sd-character-builder-godot
+
+1. 저장소의 README_ko.md, LICENSE_ko.md, "Third-Party Notices.txt"를 읽어. 스크립트에 위험한 부분이 없는지, 내 프로젝트와 충돌하지 않는지 검사해. Godot 버전(4.8용), 렌더러(Compatibility에서 시험함), "SD"로 시작하는 클래스 이름을 확인해. 무엇이든 바꾸기 전에 결과를 먼저 알려 줘.
+2. 내 프로젝트 밖의 임시 폴더에 저장소를 클론해. addons/sd_character_builder만 내 프로젝트의 같은 경로로 복사해. 저장소의 project.godot은 복사하지 말고, 내 파일과 설정은 묻지 않고 바꾸지 마. 이전 버전이 이미 있으면 바꾸기 전에 내가 고친 부분이 있는지 알려 줘.
+3. Godot이 파일을 가져오게 한 뒤 addons/sd_character_builder/customizer/customizer.tscn을 실행해서 오류가 없는지 확인해.
+4. 무엇을 추가했는지와 라이선스에서 내가 지켜야 할 것을 알려 줘. 그다음 캐릭터만 만들지, 게임 내 커스터마이즈 기능으로 넣을지 물어봐.
+```
+
+프로젝트 폴더를 열 수 없는 채팅창에서는 할 수 없습니다. 나중에 업데이트할 때도 같은 방법으로 부탁하면 됩니다.
 
 ## 게임에서 캐릭터 쓰기
 
