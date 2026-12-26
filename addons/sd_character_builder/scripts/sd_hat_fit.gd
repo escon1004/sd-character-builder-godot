@@ -16,6 +16,7 @@ var _right: Vector3
 var _front: Vector3
 var _middle: Vector3
 var _rim := PackedFloat32Array()
+var _lips := PackedFloat32Array()      # how far the hat reaches below its edge plane, all the way round; empty = LIP
 var _d: SDMeshData
 var _way := PackedVector3Array()
 var _halves := {}            # new point -> [a, b, straight]
@@ -23,8 +24,8 @@ var _between := {}
 var _taut := {}
 
 
-## The inside of the hat all the way round, from its shape before it grew. plane: edge of the hat, middle: a point inside.
-func _init(hat: ArrayMesh, plane: Vector4, middle: Vector3) -> void:
+## The inside of the hat all the way round, from its shape before it grew. plane: edge of the hat, middle: a point inside, deep: it comes down over the ears.
+func _init(hat: ArrayMesh, plane: Vector4, middle: Vector3, deep := false) -> void:
 	_up = Vector3(plane.x, plane.y, plane.z)
 	_middle = middle + _up * (plane.w - _up.dot(middle))
 	_right = Vector3.BACK.cross(_up).normalized()
@@ -49,6 +50,24 @@ func _init(hat: ArrayMesh, plane: Vector4, middle: Vector3) -> void:
 					var p := _flat(hits[0].lerp(hits[1], k / 40.0))
 					var at := mini(STEPS - 1, int(_turn(p) * STEPS))
 					_rim[at] = minf(_rim[at], p.length())
+	if deep:
+		_find_lips(d)
+
+
+# Only what lies as far out as the rim counts, because straps and buckles hang down further inside.
+func _find_lips(d: SDMeshData) -> void:
+	_lips.resize(STEPS); _lips.fill(LIP)
+	for f in d.faces:
+		for i in range(0, f.size(), 3):
+			for k in 3:
+				var a := d.points[f[i + k]]
+				var b := d.points[f[i + (k + 1) % 3]]
+				for t in 41:
+					var p := a.lerp(b, t / 40.0)
+					var flat := _flat(p)
+					var at := mini(STEPS - 1, int(_turn(flat) * STEPS))
+					if flat.length() >= _rim[at] * 0.98:
+						_lips[at] = maxf(_lips[at], ROOM - _height(p))
 
 
 func _height(p: Vector3) -> float: return (p - _middle).dot(_up)
@@ -59,13 +78,17 @@ func _turn(flat: Vector3) -> float: return fposmod(atan2(flat.dot(_front), flat.
 # How far a point sticks out beyond the inside of the hat.
 func _beyond(p: Vector3) -> float:
 	var flat := _flat(p)
+	return flat.length() + ROOM + LEAN * maxf(0, _height(p)) - _around(_rim, flat)
+
+
+func _around(all: PackedFloat32Array, flat: Vector3) -> float:
 	var turn := _turn(flat) * STEPS - 0.5
 	var d := floori(turn)
-	return flat.length() + ROOM + LEAN * maxf(0, _height(p)) - lerpf(_rim[posmod(d, STEPS)], _rim[posmod(d + 1, STEPS)], turn - d)
+	return lerpf(all[posmod(d, STEPS)], all[posmod(d + 1, STEPS)], turn - d)
 
 
 # How much of its own shape and of its sliders the hair keeps: nothing at the rim, everything further down.
-func _own(p: Vector3, beyond: float) -> float: return smoothstep(0, 1, (-_height(p) - LIP) / maxf(FALL, beyond * REACH))
+func _own(p: Vector3, beyond: float) -> float: return smoothstep(0, 1, (-_height(p) - (LIP if _lips.is_empty() else _around(_lips, _flat(p)))) / maxf(FALL, beyond * REACH))
 
 
 # How a point beyond the rim comes in: all the way at the rim and less and less below it.

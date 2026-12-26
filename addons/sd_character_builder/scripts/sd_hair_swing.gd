@@ -1,6 +1,6 @@
 class_name SDHairSwing
 extends RefCounted
-## Lets hair, ears and tails swing after the movements of the body, after whatever motion plays. Used by SDCharacter and SDMergedCharacter.
+## Lets hair, beards, ears and tails swing after the movements of the body, after whatever motion plays. Used by SDCharacter and SDMergedCharacter.
 ## Standing upright and still, everything has exactly its modelled shape. Works like HairSwing of the Unity version.
 
 const STEP := 1 / 90.0
@@ -51,8 +51,8 @@ func _set_skeleton(s: Skeleton3D) -> void:
 		_ball_centers.append(s.get_bone_global_rest(i).affine_inverse() * b[1])
 
 
-## feel = [spring, damping, weight, limit in degrees]. Chains on bones that swing already are left out: a ribbon follows its hair.
-func add(slot: String, bones: PackedInt32Array, tip: Vector3, feel: Array) -> void:
+## feel = [spring, damping, weight, limit in degrees], thick = how much further away from the body the part has to stay, in metres. Chains on bones that swing already are left out: a ribbon follows its hair.
+func add(slot: String, bones: PackedInt32Array, tip: Vector3, feel: Array, thick := 0.0) -> void:
 	for c in chains:
 		if bones[0] in c.bones:
 			return
@@ -64,7 +64,7 @@ func add(slot: String, bones: PackedInt32Array, tip: Vector3, feel: Array) -> vo
 	for i in bones.size():
 		var end := skeleton.get_bone_global_rest(bones[i + 1]).origin if i + 1 < bones.size() else skeleton.get_bone_global_rest(bones[i]) * tip
 		for b: Array in BALLS:
-			c.room.append(minf(b[2], end.distance_to(b[1]) - 0.001))      # never pushes the modelled shape
+			c.room.append(minf(b[2] + thick, end.distance_to(b[1]) - 0.001))      # never pushes the modelled shape
 	chains.append(c)
 
 

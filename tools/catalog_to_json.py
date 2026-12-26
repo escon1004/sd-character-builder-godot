@@ -6,9 +6,9 @@ from pathlib import Path
 import yaml
 
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
-SLOTS = "HairBase HairFront HairBack HairTail Eyes Mouth Blush EarSide EarTop Horn Wing EyeBrow Tail HairTie Inner Shoes HairSide HairExtra Upper Lower Hands Hat HandLeft HandRight Back Waist".split()
-NOT_YET = ("Hat_10_Ballistic", "Hat_11_Ballistic")      # come down over the ears, which this version cannot cut off yet
-LEAVE_OUT = ("Modern_21_", "Modern_22_", "Modern_23_", "Ears_13_Headset", "HairTie_02", *NOT_YET)          # not for release
+SLOTS = "HairBase HairFront HairBack HairTail Eyes Mouth Blush EarSide EarTop Horn Wing EyeBrow Tail HairTie Inner Shoes HairSide HairExtra Upper Lower Hands Hat HandLeft HandRight Back Waist Mustache Beard".split()
+GEAR = SLOTS[22:26]
+LEAVE_OUT = ("Modern_21_", "Modern_22_", "Modern_23_", "Ears_13_Headset", "HairTie_02")          # not for release
 
 files = {}
 for m in src.rglob("*.meta"):
@@ -48,9 +48,9 @@ def module(m, slot):
     if m["hideModules"]: o["hide_modules"] = [n for n in m["hideModules"] if not n.startswith(LEAVE_OUT)]
     if slot == "Hat":
         o["hair_above"] = vec(m["hairAbove"]); o["pivot"] = vec(m["pivot"])
-        r = m["room"]
-        if num(r["side"]): o["room"] = {k: vec(v) if k == "center" else num(v) for k, v in r.items()}
-    if slot in SLOTS[22:]:
+        for k, n in (("room", "room"), ("earRoom", "ear_room")):
+            if num(m[k]["side"]): o[n] = {a: vec(v) if a == "center" else num(v) for a, v in m[k].items()}
+    if slot in GEAR:
         t = m["gearTurn"]
         o["gear_move"] = vec(m["gearMove"]); o["gear_turn"] = [num(t["x"]), -num(t["y"]) + 0.0, -num(t["z"]) + 0.0]
         if m["motionsOf"]: o["motions_of"] = m["motionsOf"]
@@ -84,7 +84,7 @@ result = {
 if (out / "catalog.json").exists():
     before = json.loads((out / "catalog.json").read_text(encoding="utf-8"))
     old = {m["id"]: m for s in before["slots"] for m in s["modules"]}
-    items = {m["id"] for s in slots if s["id"] in SLOTS[22:] for m in s["modules"]}
+    items = {m["id"] for s in slots if s["id"] in GEAR for m in s["modules"]}
     result["item_parts"] = {k: v for k, v in before.get("item_parts", {}).items() if k in items}
     for s in slots:
         for m in s["modules"]:

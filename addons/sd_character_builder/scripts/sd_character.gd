@@ -17,6 +17,9 @@ const SHAPE_PAIRS := [
 	["간격", "SpacingWide", "SpacingNarrow"], ["높이", "HeightUp", "HeightDown"], ["앞뒤", "DepthBack", "DepthFront"],
 	["두께", "ThicknessUp", "ThicknessDown"], ["최대 두께", "MaxThicknessUp", "MaxThicknessDown"],
 	["길이", "LengthUp", "LengthDown"], ["풍성함", "VolumeUp", "VolumeDown"],
+	# Beards and moustaches; their files hold them as shapes that follow the skin.
+	["위아래 위치", "MoveUp", "MoveDown"], ["앞뒤 위치", "MoveFront", "MoveBack"],
+	["가로 크기", "WidthUp", "WidthDown"], ["세로 크기", "TallUp", "TallDown"], ["두께", "ThickUp", "ThickDown"],
 ]
 ## Done by moving the part along the skin of the face, see SDFaceWarp.
 const EYE_WARPS := [["위아래", "Warp_Up"], ["좌우 간격", "Warp_Spacing"], ["눈 전체 각도", "Warp_Angle"], ["윗속눈썹 각도", "Warp_Lid"], ["너비", "Warp_Length"], ["세로 크기", "Warp_Thickness"]]
@@ -28,7 +31,8 @@ const TAIL_BENDS := [["위아래 각도", "Bend_Angle"], ["위아래 휘어짐",
 const WING_SWING := ["앞뒤 각도", "Wing_Angle"]
 const HAIR_SLOTS: PackedStringArray = ["HairBase", "HairFront", "HairSide", "HairBack", "HairTail", "HairTie", "HairExtra"]
 const TUCKED: PackedStringArray = ["HairBase", "HairFront", "HairSide", "HairBack"]
-const NEAR_HAT: PackedStringArray = ["HairBase", "HairFront", "HairSide", "HairBack", "HairTail", "HairTie", "HairExtra", "Horn", "EarSide", "EarTop"]
+const BEARD_SLOTS: PackedStringArray = ["Mustache", "Beard"]
+const NEAR_HAT: PackedStringArray = ["HairBase", "HairFront", "HairSide", "HairBack", "HairTail", "HairTie", "HairExtra", "Horn", "EarSide", "EarTop", "Mustache", "Beard"]
 const MAX_ARM_ANGLE := 78.0
 const MAX_NECK := 0.07
 const SHOULDER_STEP := 0.009      # skin and joint each move this far
@@ -63,7 +67,7 @@ class Tinted:
 @export_range(0, 1) var arms_down := 0.8:
 	set(v): arms_down = clampf(v, 0, 1); _apply_pose()
 
-## Hair, animal ears and tails swing after the movements of the body.
+## Hair, long beards, animal ears and tails swing after the movements of the body.
 @export var hair_swing := true:
 	set(v):
 		hair_swing = v
@@ -398,10 +402,13 @@ func _fit_hat(slot: String) -> void:
 		return
 	var hat := _worn_hat()
 	var room: SDHairRoom = null
+	var ear_room: SDHairRoom = null
+	if hat.has("ear_room"):
+		ear_room = SDHairRoom.new(hat.ear_room)      # comes down over the ears, so tied hair is tucked in too
 	if hat.get("room", {}).get("side", 0.0) > 0:
 		room = SDHairRoom.new(hat.room)      # a closed helmet cuts all hair to its room, other hats tuck the loose hair in
 	elif hat and _hat == null:
-		_hat = SDHatFit.new(_worn.Hat.full[0], Vector4(hat.hair_above[0], hat.hair_above[1], hat.hair_above[2], hat.hair_above[3]), _vector(hat.pivot))
+		_hat = SDHatFit.new(_worn.Hat.full[0], Vector4(hat.hair_above[0], hat.hair_above[1], hat.hair_above[2], hat.hair_above[3]), _vector(hat.pivot), ear_room != null)
 	for near: String in _worn:
 		if near not in NEAR_HAT or (slot != "Hat" and near != slot):
 			continue
@@ -410,12 +417,14 @@ func _fit_hat(slot: String) -> void:
 		swing.hold(near, hidden or room != null)
 		for i in w.meshes.size():
 			w.meshes[i].visible = not hidden
-			if near in HAIR_SLOTS:
-				var mesh := w.full[i]
-				if not hidden and room: mesh = room.cut(mesh)
-				elif not hidden and hat and near in TUCKED: mesh = _hat.tuck(mesh)
-				w.meshes[i].mesh = mesh
-		if near in HAIR_SLOTS:
+			var mesh := w.full[i]
+			if not hidden and near == "EarSide":
+				if ear_room: mesh = ear_room.cut(mesh)
+			elif not hidden and (near in HAIR_SLOTS or near in BEARD_SLOTS):
+				if room: mesh = room.cut(mesh)
+				elif hat and near in HAIR_SLOTS and (ear_room or near in TUCKED): mesh = _hat.tuck(mesh)      # only a closed helmet cuts beards
+			w.meshes[i].mesh = mesh
+		if near in HAIR_SLOTS or near in BEARD_SLOTS or near == "EarSide":
 			_apply_shapes(near, false)
 	_grow_hat()
 
@@ -822,6 +831,8 @@ func _resolve(t: Tinted) -> Color:
 	var c := t.original
 	if _colors.has(t.channel):
 		c = _colors[t.channel]
+	elif t.channel in BEARD_SLOTS and _colors.has(HAIR):
+		c = _colors[HAIR]
 	# Parts modelled in the skin or hair colour (horn roots, animal fur) follow it.
 	elif _colors.has(SKIN) and _same(t.original, SKIN):
 		c = _colors[SKIN]
@@ -1033,6 +1044,9 @@ func randomize_look() -> void:
 	for slot: String in catalog.slots:
 		var count := catalog.modules(slot).size()
 		if count == 0 or slot in ["HairBase", "Hat"] or slot in GARMENTS or slot in SDGear.SLOTS:
+			continue
+		if slot in BEARD_SLOTS and not male:
+			_attach(slot, -1)      # still there to choose by hand
 			continue
 		var none: bool = catalog.slots[slot].optional and slot not in ["EarSide", "EyeBrow", "HairTie"] and randf() < 0.5
 		_attach(slot, -1 if none else randi() % count)

@@ -6,10 +6,13 @@ extends RefCounted
 # spring, damping, weight, limit in degrees: see SDHairSwing.Chain
 const TIED := [130.0, 0.35, 0.6, 32.0]      # the same for hair and tie, so that a ribbon stays on its hair
 const EAR := [450.0, 0.25, 0.1, 10.0]
+const BEARD := [170.0, 0.45, 0.4, 16.0]     # only long ones bring bones
 const FEELS := {
 	"HairFront": [420.0, 0.4, 0.15, 7.0], "HairSide": [200.0, 0.3, 0.5, 22.0], "HairBack": [150.0, 0.35, 0.5, 24.0],
 	"HairTail": TIED, "HairTie": TIED, "HairExtra": [300.0, 0.22, 0.2, 18.0], "EarSide": EAR, "EarTop": EAR, "Tail": [110.0, 0.6, 0.15, 20.0],
+	"Mustache": BEARD, "Beard": BEARD,
 }
+const THICK := {"Mustache": 0.035, "Beard": 0.035}      # a beard is thick and hangs over clothes
 const HEAD := Vector3(0, 0.805, 0.033)
 # From one ear over the face to the other.
 const FRINGE := [[-110, -65], [-65, -35], [-35, -12], [-12, 12], [12, 35], [35, 65], [65, 110]]
@@ -85,7 +88,7 @@ static func _own_chains(slot: String, m: MeshInstance3D, skeleton: Skeleton3D, o
 		var last := skeleton.get_bone_global_rest(bones[-1])
 		var tip := last.affine_inverse() * (last.origin * 2 - skeleton.get_bone_global_rest(bones[-2]).origin) if bones.size() > 1 else _far_end(m, own[bones[0]])
 		if tip.length() > 1e-4:
-			swing.add(slot, bones, tip, FEELS[slot])
+			swing.add(slot, bones, tip, FEELS[slot], THICK.get(slot, 0.0))
 
 
 # For a part with a single bone: the middle of what it moves lies half way.

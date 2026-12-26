@@ -16,6 +16,7 @@ const TAIL_YAW := 125.0        # tails are hidden behind the body from the front
 const TABS := [      # group, label, camera, slots
 	[HEAD, "헤어", Shot.BODY, ["HairFront", "HairSide", "HairBack", "HairTail", "HairTie", "HairExtra", "HairBase"]],
 	[HEAD, "눈", Shot.FACE, ["Eyes"]], [HEAD, "눈썹", Shot.FACE, ["EyeBrow"]], [HEAD, "입", Shot.FACE, ["Mouth"]], [HEAD, "홍조", Shot.FACE, ["Blush"]],
+	[HEAD, "수염", Shot.FACE, ["Mustache", "Beard"]],
 	[HEAD, "귀", Shot.BODY, ["EarSide", "EarTop"]], [HEAD, "뿔", Shot.BODY, ["Horn"]],
 	[BODY, "몸", Shot.BODY, []], [BODY, "날개", Shot.BODY, ["Wing"]], [BODY, "꼬리", Shot.BODY, ["Tail"]],
 	[CLOTHES, "모자", Shot.BODY, ["Hat"]], [CLOTHES, "상의", Shot.BODY, ["Upper"]], [CLOTHES, "하의", Shot.BODY, ["Lower"]], [CLOTHES, "장갑", Shot.BODY, ["Hands"]],
@@ -27,7 +28,7 @@ const TABS := [      # group, label, camera, slots
 ]
 const CHANNEL_LABELS := {
 	"Face": "피부", "Swimsuit": "기본 의상", "Hair": "머리카락", "HairTie": "머리끈", "EyeBrowAndlash": "속눈썹", "EyeBrow": "눈썹",
-	"Sclera": "흰자", "Blush": "홍조", "Horn": "뿔", "HornAccent": "뿔 포인트", "MechLight": "기계 밝은 부분", "MechDark": "기계 어두운 부분",
+	"Sclera": "흰자", "Mustache": "콧수염", "Beard": "턱수염", "BeardTie": "수염 끈", "Blush": "홍조", "Horn": "뿔", "HornAccent": "뿔 포인트", "MechLight": "기계 밝은 부분", "MechDark": "기계 어두운 부분",
 	"MechLamp": "램프", "EarFur": "귀 털", "EarInner": "귀 안쪽", "EarAccent": "귀 포인트", "WingMain": "날개", "WingSub": "날개 보조",
 	"WingLine": "날개 선", "WingMembrane": "날개 막", "WingAccent": "날개 포인트", "TailMain": "꼬리", "TailSub": "꼬리 보조", "TailAccent": "꼬리 포인트",
 	"ShoeMain": "신발 색1", "ShoeSub": "신발 색2", "ShoeLace": "신발 끈색",
@@ -470,7 +471,7 @@ func _colors(channel: String) -> void:
 		character.clear_color(channel))
 	if channel == "Sclera":
 		_swatch(row, DEMON_WHITE, "마족", custom and _near(now, DEMON_WHITE), character.set_color.bind(channel, DEMON_WHITE))
-	var colors: Array = [] if channel == "Sclera" else SKIN_COLORS if channel == "Face" else HAIR_COLORS if channel in ["Hair", "EyeBrow", "EarFur"] else BLUSH_COLORS if channel == "Blush" else ANY_COLORS
+	var colors: Array = [] if channel == "Sclera" else SKIN_COLORS if channel == "Face" else HAIR_COLORS if channel in ["Hair", "EyeBrow", "Mustache", "Beard", "EarFur"] else BLUSH_COLORS if channel == "Blush" else ANY_COLORS
 	for hex: String in colors:
 		var c := Color(hex)
 		_swatch(row, c, "", custom and _near(now, c), character.set_color.bind(channel, c))

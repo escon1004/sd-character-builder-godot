@@ -719,6 +719,174 @@
    ]
   },
   {
+   "id": "Mustache",
+   "label": "콧수염",
+   "optional": true,
+   "default": -1,
+   "male_default": -1,
+   "modules": [
+    {
+     "id": "Mustache_01_Noble",
+     "label": "귀족",
+     "model": "Mustache_01_Noble",
+     "thumbnail": "thumbnails/Mustache_01_Noble.png"
+    },
+    {
+     "id": "Mustache_02_Gentleman",
+     "label": "신사",
+     "model": "Mustache_02_Gentleman",
+     "thumbnail": "thumbnails/Mustache_02_Gentleman.png"
+    },
+    {
+     "id": "Mustache_03_Dwarf",
+     "label": "드워프",
+     "model": "Mustache_03_Dwarf",
+     "thumbnail": "thumbnails/Mustache_03_Dwarf.png"
+    },
+    {
+     "id": "Mustache_04_ZhangFei",
+     "label": "장비 수염",
+     "model": "Mustache_04_ZhangFei",
+     "thumbnail": "thumbnails/Mustache_04_ZhangFei.png"
+    },
+    {
+     "id": "Mustache_05_ImKkeokjeong",
+     "label": "임꺽정",
+     "model": "Mustache_05_ImKkeokjeong",
+     "thumbnail": "thumbnails/Mustache_05_ImKkeokjeong.png"
+    },
+    {
+     "id": "Mustache_06_LiuBei",
+     "label": "유비",
+     "model": "Mustache_06_LiuBei",
+     "thumbnail": "thumbnails/Mustache_06_LiuBei.png"
+    },
+    {
+     "id": "Mustache_07_GuanYu",
+     "label": "관우",
+     "model": "Mustache_07_GuanYu",
+     "thumbnail": "thumbnails/Mustache_07_GuanYu.png"
+    },
+    {
+     "id": "Mustache_08_Mesopotamian",
+     "label": "메소포타미아",
+     "model": "Mustache_08_Mesopotamian",
+     "thumbnail": "thumbnails/Mustache_08_Mesopotamian.png"
+    },
+    {
+     "id": "Mustache_09_Stubble",
+     "label": "까칠한 수염",
+     "model": "Mustache_09_Stubble",
+     "thumbnail": "thumbnails/Mustache_09_Stubble.png"
+    },
+    {
+     "id": "Mustache_10_Short",
+     "label": "짧은 수염",
+     "model": "Mustache_10_Short",
+     "thumbnail": "thumbnails/Mustache_10_Short.png"
+    },
+    {
+     "id": "Mustache_12_FuManchu",
+     "label": "푸만추",
+     "model": "Mustache_12_FuManchu",
+     "thumbnail": "thumbnails/Mustache_12_FuManchu.png"
+    },
+    {
+     "id": "Mustache_13_Wizard",
+     "label": "마법사",
+     "model": "Mustache_13_Wizard",
+     "thumbnail": "thumbnails/Mustache_13_Wizard.png"
+    },
+    {
+     "id": "Mustache_14_Walrus",
+     "label": "팔자수염",
+     "model": "Mustache_14_Walrus",
+     "thumbnail": "thumbnails/Mustache_14_Walrus.png"
+    },
+    {
+     "id": "Mustache_15_Chaplin",
+     "label": "채플린",
+     "model": "Mustache_15_Chaplin",
+     "thumbnail": "thumbnails/Mustache_15_Chaplin.png"
+    }
+   ]
+  },
+  {
+   "id": "Beard",
+   "label": "턱수염",
+   "optional": true,
+   "default": -1,
+   "male_default": -1,
+   "modules": [
+    {
+     "id": "Beard_01_Noble",
+     "label": "귀족",
+     "model": "Beard_01_Noble",
+     "thumbnail": "thumbnails/Beard_01_Noble.png"
+    },
+    {
+     "id": "Beard_03_Dwarf",
+     "label": "드워프",
+     "model": "Beard_03_Dwarf",
+     "thumbnail": "thumbnails/Beard_03_Dwarf.png"
+    },
+    {
+     "id": "Beard_04_ZhangFei",
+     "label": "장비 수염",
+     "model": "Beard_04_ZhangFei",
+     "thumbnail": "thumbnails/Beard_04_ZhangFei.png"
+    },
+    {
+     "id": "Beard_05_ImKkeokjeong",
+     "label": "임꺽정",
+     "model": "Beard_05_ImKkeokjeong",
+     "thumbnail": "thumbnails/Beard_05_ImKkeokjeong.png"
+    },
+    {
+     "id": "Beard_06_LiuBei",
+     "label": "유비",
+     "model": "Beard_06_LiuBei",
+     "thumbnail": "thumbnails/Beard_06_LiuBei.png"
+    },
+    {
+     "id": "Beard_07_GuanYu",
+     "label": "관우",
+     "model": "Beard_07_GuanYu",
+     "thumbnail": "thumbnails/Beard_07_GuanYu.png"
+    },
+    {
+     "id": "Beard_08_Mesopotamian",
+     "label": "메소포타미아",
+     "model": "Beard_08_Mesopotamian",
+     "thumbnail": "thumbnails/Beard_08_Mesopotamian.png"
+    },
+    {
+     "id": "Beard_09_Stubble",
+     "label": "까칠한 수염",
+     "model": "Beard_09_Stubble",
+     "thumbnail": "thumbnails/Beard_09_Stubble.png"
+    },
+    {
+     "id": "Beard_10_Short",
+     "label": "짧은 수염",
+     "model": "Beard_10_Short",
+     "thumbnail": "thumbnails/Beard_10_Short.png"
+    },
+    {
+     "id": "Beard_11_ChinTuft",
+     "label": "턱 끝 수염",
+     "model": "Beard_11_ChinTuft",
+     "thumbnail": "thumbnails/Beard_11_ChinTuft.png"
+    },
+    {
+     "id": "Beard_13_Wizard",
+     "label": "마법사",
+     "model": "Beard_13_Wizard",
+     "thumbnail": "thumbnails/Beard_13_Wizard.png"
+    }
+   ]
+  },
+  {
    "id": "EarSide",
    "label": "옆 귀",
    "optional": true,
@@ -5397,6 +5565,216 @@
       "bottom": 0.152,
       "n": 2.28,
       "m": 2.38
+     }
+    },
+    {
+     "id": "Hat_10_Ballistic",
+     "label": "방탄 헬멧",
+     "model": "Hat_10_Ballistic",
+     "thumbnail": "thumbnails/Hat_10_Ballistic.png",
+     "grow": 0.07,
+     "color_names": {
+      "HatMain": "헬멧 껍질",
+      "HatSub": "테두리와 레일",
+      "HatAccent": "옆판과 턱끈"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinTail_01"
+     ],
+     "hair_above": [
+      0.0,
+      0.9409,
+      -0.3387,
+      0.716
+     ],
+     "pivot": [
+      0.0,
+      0.8,
+      0.03
+     ],
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.03
+      ],
+      "side": 0.2045,
+      "front": 0.212,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 0.35,
+      "n": 2.25,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_11_BallisticBlack",
+     "label": "검은 방탄 헬멧",
+     "model": "Hat_11_BallisticBlack",
+     "thumbnail": "thumbnails/Hat_11_BallisticBlack.png",
+     "grow": 0.07,
+     "color_names": {
+      "HatMain": "헬멧 껍질",
+      "HatSub": "테두리와 레일",
+      "HatAccent": "옆판과 턱끈"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinTail_01"
+     ],
+     "hair_above": [
+      0.0,
+      0.9409,
+      -0.3387,
+      0.716
+     ],
+     "pivot": [
+      0.0,
+      0.8,
+      0.03
+     ],
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.03
+      ],
+      "side": 0.2045,
+      "front": 0.212,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 0.35,
+      "n": 2.25,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_12_BallisticCover",
+     "label": "위장포 방탄 헬멧",
+     "model": "Hat_12_BallisticCover",
+     "thumbnail": "thumbnails/Hat_12_BallisticCover.png",
+     "grow": 0.07,
+     "color_names": {
+      "HatMain": "천",
+      "HatSub": "무늬와 테두리",
+      "HatAccent": "이마 판과 끈"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinTail_01"
+     ],
+     "hair_above": [
+      0.0,
+      0.9409,
+      -0.3387,
+      0.716
+     ],
+     "pivot": [
+      0.0,
+      0.8,
+      0.03
+     ],
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.03
+      ],
+      "side": 0.2045,
+      "front": 0.212,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 0.35,
+      "n": 2.25,
+      "m": 2.4
      }
     }
    ]

@@ -715,4 +715,32 @@ RPG 런처|RPG launcher|RPG火箭筒|RPGランチャー
 합쳐서 프리팹으로 저장|Save as merged prefab|合并后保存为预制体|まとめてプレハブとして保存
 프리팹: {0}|Prefab: {0}|预制体：{0}|プレハブ：{0}
 FBX로 내보내기|Export as FBX|导出为FBX|FBXで書き出す
+콧수염|Mustache|髭须|口ひげ
+턱수염|Beard|胡子|あごひげ
+수염|Beard|胡须|ひげ
+수염 끈|Beard tie|胡须绳|ひげの飾り
+귀족|Noble|贵族|貴族
+신사|Gentleman|绅士|紳士
+드워프|Dwarf|矮人|ドワーフ
+장비 수염|Zhang Fei|张飞|張飛
+임꺽정|Im Kkeokjeong|林巨正|イム・コッチョン
+유비|Liu Bei|刘备|劉備
+관우|Guan Yu|关羽|関羽
+메소포타미아|Mesopotamian|美索不达米亚|メソポタミア
+까칠한 수염|Stubble|胡茬|無精ひげ
+짧은 수염|Short beard|短须|短いひげ
+턱 끝 수염|Chin tuft|山羊胡|ヤギひげ
+푸만추|Fu Manchu|傅满洲|フー・マンチュー
+마법사|Wizard|巫师|魔法使い
+팔자수염|Walrus|八字胡|八の字ひげ
+채플린|Chaplin|卓别林|チャップリン
+가로 크기|Width|宽度|横の大きさ
+방탄 헬멧|Ballistic helmet|防弹头盔|防弾ヘルメット
+검은 방탄 헬멧|Black ballistic helmet|黑色防弹头盔|黒い防弾ヘルメット
+위장포 방탄 헬멧|Camo cover helmet|迷彩布防弹头盔|迷彩カバーのヘルメット
+천|Fabric|布料|布
+무늬와 테두리|Pattern and trim|花纹和镶边|模様と縁取り
+이마 판과 끈|Front plate and straps|额板和系带|額プレートとひも
+테두리와 레일|Trim and rails|镶边和导轨|縁取りとレール
+옆판과 턱끈|Side plates and chin strap|侧板和下巴带|サイドプレートとあごひも
 """

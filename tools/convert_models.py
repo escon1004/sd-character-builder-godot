@@ -1,5 +1,5 @@
 """Turns the FBX parts into GLB files for Godot, one Blender run for all.
-blender -b --factory-startup -P tools/convert_models.py -- <Unity Modules folder> <addon folder> [start of the names to convert]
+blender -b --factory-startup -P tools/convert_models.py -- <Unity Modules folder> <addon folder> [starts of the names to convert ...]
 Every part ends up skinned to the shared skeleton with its points in the modelled pose (T-pose, metres),
 also the ones that hung on the head bone. Eyes are split into eyes, eyes for males and eyebrows; tied hair into hair and tie.
 The skin gets its point numbers in UV2 (x), so "covers" in catalog.json survives the import."""
@@ -10,7 +10,7 @@ from mathutils import Matrix, Vector
 
 args = sys.argv[sys.argv.index("--") + 1:]
 src, addon = map(Path, args[:2])
-only = args[2] if len(args) > 2 else ""
+only = tuple(args[2:])
 out = addon / "models"; out.mkdir(exist_ok=True)
 cat = json.loads((addon / "catalog.json").read_text(encoding="utf-8"))
 LASH, BROW_HEIGHT, REACH, MARGIN = "EyeBrowAndlash", 0.79, 0.025, 0.007
@@ -148,7 +148,7 @@ for slot in cat["slots"]:
     for m in slot["modules"]:
         name = m["id"]
         if slot["id"] in ("EyeBrow", "HairTie"): continue
-        if name in names or not name.startswith(only): continue
+        if name in names or only and not name.startswith(only): continue
         names.add(name)
         if slot["id"] == "Eyes": split_eyes(name); continue
         if slot["id"] == "HairTail": split_tie(name); continue
