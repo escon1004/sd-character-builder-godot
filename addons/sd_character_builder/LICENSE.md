@@ -58,6 +58,8 @@ A Character that wears New Parts is still a Character under section 2.
 
 ## 6. Compatible
 
+In this repository, "the original Tool" means the Godot version of SD Character Builder.
+
 Compatible means that, with the original Tool of the version the work is based on:
 
 - New Parts can be imported and worn without changing the Tool's code, using its existing slots and skeleton;

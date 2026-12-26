@@ -7,7 +7,7 @@ import yaml
 
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
 SLOTS = "HairBase HairFront HairBack HairTail Eyes Mouth Blush EarSide EarTop Horn Wing EyeBrow Tail HairTie Inner Shoes HairSide HairExtra Upper Lower Hands Hat HandLeft HandRight Back Waist".split()
-LEAVE_OUT = ("Gear_",)          # test models, not for release
+LEAVE_OUT = ("Gear_", "Modern_21_", "Modern_22_", "Modern_23_", "Ears_13_Headset", "HairTie_02")          # not for release
 
 files = {}
 for m in src.rglob("*.meta"):
@@ -57,8 +57,10 @@ for s in cat["slots"]:
     name = SLOTS[int(s["id"])]
     mods = [module(m, name) for m in s["modules"] if not m["id"].startswith(LEAVE_OUT)]
     if not mods: print("empty slot left out:", name); continue
-    assert not any(m["id"].startswith(LEAVE_OUT) for m in s["modules"])
-    slots.append({"id": name, "label": s["label"], "optional": s["optional"] == "1", "default": int(s["defaultIndex"]), "male_default": int(s["maleDefaultIndex"]), "modules": mods})
+    def start(index):      # the number of the same part after others were left out
+        i = int(index)
+        return -1 if i < 0 else next(k for k, m in enumerate(mods) if m["id"] == s["modules"][i]["id"])
+    slots.append({"id": name, "label": s["label"], "optional": s["optional"] == "1", "default": start(s["defaultIndex"]), "male_default": start(s["maleDefaultIndex"]), "modules": mods})
 
 result = {
     "body": model(cat["body"]),
