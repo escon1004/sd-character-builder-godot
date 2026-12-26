@@ -326,15 +326,21 @@ func _hide_skin() -> void:
 		from = to
 
 	var numbers := {}
+	var basic := {}      # under the basic clothes
 	for slot: String in _worn:
 		for c in catalog.modules(slot)[_worn[slot].index].get("covers", []):
 			numbers[int(c)] = numbers.get(int(c), false) or slot != "Inner"      # true = whatever happens to the basic clothes
+			if slot == "Inner":
+				basic[int(c)] = true
 	var covered := PackedByteArray()
 	covered.resize(_torso.points.size())
+	var sunk := covered.duplicate()
 	for i in covered.size():
 		var p := _torso.points[i]
 		var n := _torso_numbers[i]
-		if numbers.has(n) and (numbers[n] or not (p.y > from or p.y < to)):
+		var bare := p.y > from or p.y < to
+		sunk[i] = 1 if basic.has(n) and not bare else 0
+		if numbers.has(n) and (numbers[n] or not bare):
 			covered[i] = 1
 		else:
 			var s := absf(p.x)
@@ -343,6 +349,7 @@ func _hide_skin() -> void:
 					covered[i] = 1
 					break
 	_torso.hide(covered)
+	_torso.sink(sunk)
 	var boots := get_equipped("Shoes")
 	var shaft: float = 0.0 if boots < 0 else catalog.modules("Shoes")[boots].get("hide_below", 0.0)
 	_torso.tuck_at = shaft if shaft >= 0.05 else 0.0      # low shoes end below the ankle

@@ -14,6 +14,7 @@ var tuck_at := 0.0         ## Skin this high goes in a little to stay inside the
 var waist_at := 0.0        ## Clothes this high go in a little to stay behind a waistband. 0 = nothing.
 var tucked_into := 0.0     ## Height of the waistband the hem is tucked into, 0 = worn outside.
 
+var _sunk := PackedByteArray()
 var _arrays: Array[Array] = []
 var _full: Array[PackedInt32Array] = []       # triangles before anything is left out
 var _first: PackedInt32Array = []             # number of the first point of each surface
@@ -53,6 +54,11 @@ func hide(covered: PackedByteArray) -> void:
 			if not (covered[first + t[i]] and covered[first + t[i + 1]] and covered[first + t[i + 2]]):
 				kept.append(t[i]); kept.append(t[i + 1]); kept.append(t[i + 2])
 		_arrays[s][Mesh.ARRAY_INDEX] = kept
+
+
+## Skin under the basic clothes goes in a little, so that it stays under their edge when arms and legs move. Call apply afterwards.
+func sink(under: PackedByteArray) -> void:
+	_sunk = under
 
 
 ## Puts the hem inside trousers or a skirt whose upper edge is this high, close to the skin. 0 = back outside.
@@ -102,6 +108,8 @@ func apply(build: Dictionary) -> void:
 			var m := n[i]
 			if tuck_at > 0:
 				p -= m * (0.006 * (1 - smoothstep(tuck_at + 0.012, tuck_at + 0.05, p.y)))
+			if not _sunk.is_empty() and _sunk[_first[s] + i]:
+				p -= m * 0.003
 			if waist_at > 0:
 				p -= m * (0.005 * (1 - smoothstep(waist_at + 0.004, waist_at + 0.022, p.y)))
 			if not _tuck.is_empty():

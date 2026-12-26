@@ -13,7 +13,7 @@ src, addon = map(Path, args[:2])
 only = tuple(args[2:])
 out = addon / "models"; out.mkdir(exist_ok=True)
 cat = json.loads((addon / "catalog.json").read_text(encoding="utf-8"))
-LASH, BROW_HEIGHT, REACH, MARGIN = "EyeBrowAndlash", 0.79, 0.025, 0.007
+LASH, BROW_HEIGHT, REACH, MARGIN = "EyeBrowAndlash", 0.79, 0.025, 0.003
 report = {}
 places = {}      # where each mesh of the file has its origin, in Godot's directions
 AXES = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
@@ -113,21 +113,30 @@ def split_tie(name):
     save(name, rig, [a]); save("HairTie_01_" + name, rig, [b])
 
 # ---- skin under clothes, the same rules as SkinCover.cs
-def cover_find(skin, normal, cloth, tris):
+def cover_find(skin, normal, skin_tris, cloth, tris):
     edges = {}
     key = {}; ids = [key.setdefault(tuple(np.round(p * 1e5).astype(int)), i) for i, p in enumerate(cloth)]
     for t in tris:
         for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
             e = tuple(sorted((ids[a], ids[b]))); edges[e] = edges.get(e, 0) + 1
-    border = cloth[sorted({i for e, n in edges.items() if n == 1 for i in e})]
+    border = np.array([e for e, n in edges.items() if n == 1], int).reshape(-1, 2); start = cloth[border[:, 0]]; along = cloth[border[:, 1]] - start
+    def to_edge(p):
+        k = np.clip(((p - start) * along).sum(1) / (along ** 2).sum(1), 0, 1)
+        return np.sqrt(((p - start - along * k[:, None]) ** 2).sum(1)).min() if len(start) else np.inf
     a, e1, e2 = cloth[tris[:, 0]], cloth[tris[:, 1]] - cloth[tris[:, 0]], cloth[tris[:, 2]] - cloth[tris[:, 0]]
-    found = []
-    for i, (p, d) in enumerate(zip(skin, normal)):
+    def under(p, d):
         h = np.cross(d, e2); det = (e1 * h).sum(1); ok = np.abs(det) > 1e-12; det = np.where(ok, det, 1)
         s = p - d * 0.001 - a; q = np.cross(s, e1)
         u, v, t = (s * h).sum(1) / det, (q @ d) / det, (e2 * q).sum(1) / det
-        if (ok & (u >= -.001) & (v >= -.001) & (u + v <= 1.001) & (t >= 0) & (t <= REACH)).any() and (not len(border) or ((border - p) ** 2).sum(1).min() > MARGIN ** 2): found.append(i)
-    return found
+        return (ok & (u >= -.001) & (v >= -.001) & (u + v <= 1.001) & (t >= 0) & (t <= REACH)).any()
+    found = {i for i, (p, d) in enumerate(zip(skin, normal)) if under(p, d) and to_edge(p) > MARGIN}
+    # A triangle can lie across a bay of the edge although its three corners are under the cloth: one of them stays, or there would be a hole.
+    for f in skin_tris:
+        if not found.issuperset(f.tolist()): continue
+        for x, y in ((x / 8, y / 8) for x in range(9) for y in range(9 - x)):
+            w = np.array([x, y, 1 - x - y]); d = w @ normal[f]
+            if not under(w @ skin[f], d / np.linalg.norm(d)): found.discard(int(min(f, key=lambda k: to_edge(skin[k])))); break
+    return sorted(found)
 
 def cover_below(skin, tris, height):
     return sorted({int(i) for t in tris if skin[t, 2].min() < height for i in t})
@@ -159,7 +168,7 @@ for slot in cat["slots"]:
             if moving: cat["item_parts"][name] = moving
         for b in rig.data.bones:
             if b.name != "Held" and b.name in bones and np.abs(np.array(b.matrix_local) - bones[b.name]).max() > 2e-3: print("WARNING other rest pose:", name, b.name)
-        if slot["id"] == "Inner": m["covers"] = cover_find(skin, skin_n, points(meshes[0]), triangles(meshes[0]))
+        if slot["id"] == "Inner": m["covers"] = cover_find(skin, skin_n, skin_tris, points(meshes[0]), triangles(meshes[0]))
         if slot["id"] == "Shoes" and m.get("hide_below"): m["covers"] = cover_below(skin, skin_tris, m["hide_below"])
         if len(meshes) != 1 and "Held" not in rig.data.bones: print("meshes:", name, [o.name for o in meshes])
         save(name, rig, meshes)
