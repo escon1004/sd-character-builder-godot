@@ -102,7 +102,6 @@ func measure() -> void:
 
 
 func _run() -> void:
-	var folder := OS.get_cmdline_user_args()[0]
 	view = SubViewport.new()
 	view.size = CELL
 	view.msaa_3d = Viewport.MSAA_4X
@@ -122,9 +121,14 @@ func _run() -> void:
 	camera.position = Vector3(0, 0.5, 3.1)
 	view.add_child(camera)
 	c = SDCharacter.new()
+	c.hair_swing = false      # pictures of the same moment; check_hair.gd looks at the swinging
 	view.add_child(c)
 	await process_frame
+	await _begin()
 
+
+func _begin() -> void:
+	var folder := OS.get_cmdline_user_args()[0]
 	for name: String in CAST:
 		dress(CAST[name])
 		var parts := c.draw_count()
@@ -193,7 +197,7 @@ func _run() -> void:
 		for i in c.catalog.modules(slot).size():
 			c.equip(slot, i)
 			for t in c._tinted:
-				if t.material.shader == SDCharacter._toon_clear and not seen.has(t.material.resource_name):
+				if SDCharacter.is_clear(t.material) and not seen.has(t.material.resource_name):
 					seen[t.material.resource_name] = true
 					await compare("clear " + t.material.resource_name, [15, 200], true)
 					merge(); print("draw calls with ", t.material.resource_name, " ", joined.draw_count()); joined.free(); c.visible = true

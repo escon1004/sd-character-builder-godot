@@ -5,6 +5,7 @@ extends RefCounted
 ## Skeleton, skin weights and expressions stay, sliders and hidden skin are baked in. Works like CharacterMerger of the Unity version.
 
 static var _flat: ShaderMaterial      # the same for every character
+static var _flat_vinyl: ShaderMaterial
 
 
 ## What goes into one surface of the new mesh.
@@ -26,6 +27,7 @@ var _skin := Skin.new()
 var _binds := {}               # bone -> numbers in the new skin
 var _names := PackedStringArray()      # expressions of this face
 var _batches: Array[Batch] = []
+var _look: SDVinylLook         # null in the toon look
 
 
 ## The character as it looks now, as a new node next to it. The source is not changed: hide or free it.
@@ -35,6 +37,8 @@ static func merge(source: SDCharacter, name := "") -> SDMergedCharacter:
 	var at := source._player._time
 	if motion != "":
 		source.play_motion("")
+	source.swing.rest()
+	var look := source.refresh_look()
 	var made := SDMergedCharacter.new()
 	made.name = name if name != "" else source.name + "_Merged"
 	made.transform = source.transform
@@ -55,6 +59,9 @@ static func merge(source: SDCharacter, name := "") -> SDMergedCharacter:
 		to.set_bone_pose(b, from.get_bone_pose(b))
 		made._poses.append(from.get_bone_pose(b))
 	made.skeleton = to
+	made.swing.skeleton = to
+	source.swing.copy_to(made.swing)
+	made.hair_swing = source.hair_swing
 	made.add_child(to)
 
 	var parts: Array[MeshInstance3D] = []
@@ -67,7 +74,7 @@ static func merge(source: SDCharacter, name := "") -> SDMergedCharacter:
 			parts.append(m)
 		else:
 			items.get_or_add(slot, []).append(m)
-	made.body = SDMerger.new()._join(parts, from, "Merged")
+	made.body = SDMerger.new()._join(parts, from, "Merged", true, look)
 	to.add_child(made.body)
 	made.body.skeleton = NodePath("..")
 	made.set_expression(source.expression)
@@ -77,7 +84,7 @@ static func merge(source: SDCharacter, name := "") -> SDMergedCharacter:
 	for slot: String in items:
 		var one: Array[MeshInstance3D] = []
 		one.assign(items[slot])
-		var held := SDMerger.new()._join(one, from, slot + "_Merged", false)
+		var held := SDMerger.new()._join(one, from, slot + "_Merged", false, look)
 		held.transform = one[0].skin.get_bind_pose(0)
 		var holder := BoneAttachment3D.new()
 		holder.name = slot
@@ -109,7 +116,8 @@ static func draw_count(skeleton: Skeleton3D) -> int:
 	return count
 
 
-func _join(parts: Array[MeshInstance3D], skeleton: Skeleton3D, name: String, skinned := true) -> MeshInstance3D:
+func _join(parts: Array[MeshInstance3D], skeleton: Skeleton3D, name: String, skinned := true, look: SDVinylLook = null) -> MeshInstance3D:
+	_look = look
 	_skeleton = skeleton
 	for x in SDCharacter.EXPRESSIONS + SDIris.LOOKS:
 		if x != "" and parts.any(func(m: MeshInstance3D) -> bool: return m.find_blend_shape_by_name(x) >= 0):
@@ -123,7 +131,7 @@ func _join(parts: Array[MeshInstance3D], skeleton: Skeleton3D, name: String, ski
 	for x in _names:
 		mesh.add_blend_shape(x)
 	for b in _batches:
-		_write(mesh, b, skinned)
+		_write(mesh, b, skinned, look != null)
 	var m := MeshInstance3D.new()
 	m.name = name
 	m.mesh = mesh
@@ -134,7 +142,7 @@ func _join(parts: Array[MeshInstance3D], skeleton: Skeleton3D, name: String, ski
 
 
 static func _order(b: Batch) -> int:
-	return 0 if not b.material else 1 if b.material.shader != SDCharacter._toon_clear else 2 + b.material.render_priority
+	return 0 if not b.material else 1 if not SDCharacter.is_clear(b.material) else 2 + b.material.render_priority
 
 
 func _add(m: MeshInstance3D) -> void:
@@ -193,10 +201,16 @@ func _add(m: MeshInstance3D) -> void:
 		var uv = a[Mesh.ARRAY_TEX_UV]
 		var bones: PackedInt32Array = a[Mesh.ARRAY_BONES]
 		var weights: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
+		# In the soft look the unused UV of plain colours says what they are made of and how much light hair and chin take away.
+		var made := PackedVector2Array()
+		if _look and not picture:
+			made = _made(m, mat, v, n, bones, weights, used)
+		var at := 0
 		for p in used:
 			b.points.append(v[p])
 			b.normals.append(n[p].normalized())
-			b.uvs.append(uv[p] if uv and picture else Vector2.ZERO)
+			b.uvs.append(uv[p] if uv and picture else made[at] if made else Vector2.ZERO)
+			at += 1
 			b.colors.append(tone)
 			for j in range(p * 4, p * 4 + 4):
 				b.bones.append(number[bones[j]] if weights[j] > 0 else 0)
@@ -215,8 +229,36 @@ func _add(m: MeshInstance3D) -> void:
 				b.turned[x].append((n[p] + turn).normalized())
 
 
+func _made(m: MeshInstance3D, mat: ShaderMaterial, v: PackedVector3Array, n: PackedVector3Array, bones: PackedInt32Array, weights: PackedFloat32Array, used: PackedInt32Array) -> PackedVector2Array:
+	var list := PackedVector2Array()
+	list.resize(used.size())
+	var kind := int(mat.get_shader_parameter("made_of")) as SDVinylLook.Kind
+	list.fill(Vector2(kind, 0))
+	if mat.get_shader_parameter("contact") != 1.0:
+		return list
+	var box := SDVinylLook.box_of(_skeleton)
+	var poses: Array[Transform3D] = []
+	for i in m.skin.get_bind_count():
+		var bone := m.skin.get_bind_name(i)
+		poses.append(_skeleton.get_bone_global_pose(_skeleton.find_bone(bone) if bone != "" else m.skin.get_bind_bone(i)) * m.skin.get_bind_pose(i))
+	var lift := 0.006 if kind == SDVinylLook.Kind.EYE_WHITE else 0.012 if kind == SDVinylLook.Kind.HAIR else 0.013
+	var room := AABB(Vector3.ONE * -0.1, Vector3.ONE * 1.2)
+	for k in used.size():
+		var p := used[k]
+		if not room.has_point(box * (poses[bones[p * 4]] * v[p])):
+			continue
+		var at := Vector3.ZERO
+		var up := Vector3.ZERO
+		for j in range(p * 4, p * 4 + 4):
+			if weights[j] > 0:
+				at += poses[bones[j]] * v[p] * weights[j]
+				up += poses[bones[j]].basis * n[p] * weights[j]
+		list[k].y = _look.shade_at(kind, box * (at + up.normalized() * lift))
+	return list
+
+
 func _batch_for(mat: ShaderMaterial, picture: Texture2D) -> Batch:
-	var plain := not picture and mat.shader == SDCharacter._toon      # the white of the eye marks where the iris shows, so it stays apart
+	var plain := not picture and mat.shader in [SDCharacter.TOON[0], SDCharacter.VINYL[0]]      # the white of the eye marks where the iris shows, so it stays apart
 	for b in _batches:
 		if plain and not b.material:
 			return b
@@ -224,6 +266,10 @@ func _batch_for(mat: ShaderMaterial, picture: Texture2D) -> Batch:
 			return b
 	var b := Batch.new()
 	b.material = null if plain else mat.duplicate()      # the source may change its own
+	if b.material and _look:
+		b.material.set_shader_parameter("baked", 0.0 if picture else 1.0)
+		b.material.set_shader_parameter("contact", 0.0)
+		b.material.set_shader_parameter("contact_map", null)
 	for k in _names.size():
 		b.moved.append(PackedVector3Array())
 		b.turned.append(PackedVector3Array())
@@ -246,13 +292,13 @@ func _bind(skin: Skin, i: int) -> int:
 	return list[-1]
 
 
-static func _write(mesh: ArrayMesh, b: Batch, skinned: bool) -> void:
+static func _write(mesh: ArrayMesh, b: Batch, skinned: bool, vinyl: bool) -> void:
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
 	a[Mesh.ARRAY_VERTEX] = b.points; a[Mesh.ARRAY_NORMAL] = b.normals; a[Mesh.ARRAY_INDEX] = b.faces
-	if b.material:
+	if b.material or vinyl:
 		a[Mesh.ARRAY_TEX_UV] = b.uvs
-	else:
+	if not b.material:
 		a[Mesh.ARRAY_COLOR] = b.colors
 	if skinned:
 		a[Mesh.ARRAY_BONES] = b.bones; a[Mesh.ARRAY_WEIGHTS] = b.weights
@@ -263,8 +309,15 @@ static func _write(mesh: ArrayMesh, b: Batch, skinned: bool) -> void:
 		sa[Mesh.ARRAY_VERTEX] = b.moved[k]; sa[Mesh.ARRAY_NORMAL] = b.turned[k]
 		shapes.append(sa)
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, shapes)
-	if not b.material and not _flat:
-		_flat = ShaderMaterial.new()
-		_flat.resource_name = "Merged"
-		_flat.shader = load("res://addons/sd_character_builder/shaders/sd_toon_merged.gdshader")
-	mesh.surface_set_material(mesh.get_surface_count() - 1, b.material if b.material else _flat)
+	mesh.surface_set_material(mesh.get_surface_count() - 1, b.material if b.material else _plain(vinyl))
+
+
+static func _plain(vinyl: bool) -> ShaderMaterial:
+	var m := _flat_vinyl if vinyl else _flat
+	if not m:
+		m = ShaderMaterial.new()
+		m.resource_name = "Merged"
+		m.shader = load("res://addons/sd_character_builder/shaders/%s_merged.gdshader" % ("sd_vinyl" if vinyl else "sd_toon"))
+		if vinyl: _flat_vinyl = m
+		else: _flat = m
+	return m

@@ -76,6 +76,14 @@ class HeadSurface:
 		var r := _radius(angle, q.y) + q.z
 		return Vector3(sin(angle) * r, q.y, cos(angle) * r + center_z)
 
+	## Which way the skin faces near a point, without its small dents.
+	func normal(p: Vector3) -> Vector3:
+		const STEP := 0.035
+		var q := unroll(p)
+		var across := roll(q + Vector3.RIGHT * STEP) - roll(q - Vector3.RIGHT * STEP)
+		var up := roll(q + Vector3.UP * STEP) - roll(q - Vector3.UP * STEP)
+		return across.cross(up).normalized()
+
 	## The point of the face at this width and height, lifted above the skin.
 	func above(x: float, y: float, height: float) -> Vector3:
 		var z := scale

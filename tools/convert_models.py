@@ -6,7 +6,7 @@ The skin gets its point numbers in UV2 (x), so "covers" in catalog.json survives
 import bpy, bmesh, json, sys
 import numpy as np
 from pathlib import Path
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 args = sys.argv[sys.argv.index("--") + 1:]
 src, addon = map(Path, args[:2])
@@ -15,6 +15,8 @@ out = addon / "models"; out.mkdir(exist_ok=True)
 cat = json.loads((addon / "catalog.json").read_text(encoding="utf-8"))
 LASH, BROW_HEIGHT, REACH, MARGIN = "EyeBrowAndlash", 0.79, 0.025, 0.007
 report = {}
+places = {}      # where each mesh of the file has its origin, in Godot's directions
+AXES = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 def load(name):
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -28,6 +30,10 @@ def load(name):
             if o.type == "MESH": o.vertex_groups.new(name="Held").add(range(len(o.data.vertices)), 1.0, "REPLACE")
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     bpy.context.view_layer.update()
+    places.clear()
+    for o in meshes:
+        p, q = (AXES @ o.matrix_world).to_translation(), (AXES @ o.matrix_world).to_quaternion()
+        places[o.name] = [round(x, 6) + 0.0 for x in (*p, q.x, q.y, q.z, q.w)]
     for o in meshes:
         world = o.matrix_world.copy()
         bone = o.parent_bone if o.parent_type == "BONE" else None
@@ -147,11 +153,15 @@ for slot in cat["slots"]:
         if slot["id"] == "Eyes": split_eyes(name); continue
         if slot["id"] == "HairTail": split_tie(name); continue
         rig, meshes = load(name)
+        if "Held" in rig.data.bones:      # parts of an item that motions can move, like a magazine or a bowstring
+            moving = {n: p for n, p in places.items() if n != name or n == "Gear_16_Arrow"}
+            cat.setdefault("item_parts", {}).pop(name, None)
+            if moving: cat["item_parts"][name] = moving
         for b in rig.data.bones:
             if b.name != "Held" and b.name in bones and np.abs(np.array(b.matrix_local) - bones[b.name]).max() > 2e-3: print("WARNING other rest pose:", name, b.name)
         if slot["id"] == "Inner": m["covers"] = cover_find(skin, skin_n, points(meshes[0]), triangles(meshes[0]))
         if slot["id"] == "Shoes" and m.get("hide_below"): m["covers"] = cover_below(skin, skin_tris, m["hide_below"])
-        if len(meshes) != 1: print("meshes:", name, [o.name for o in meshes])
+        if len(meshes) != 1 and "Held" not in rig.data.bones: print("meshes:", name, [o.name for o in meshes])
         save(name, rig, meshes)
 for slot in cat["slots"]:
     for m in slot["modules"]:

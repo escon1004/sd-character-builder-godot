@@ -5431,6 +5431,386 @@
      ]
     },
     {
+     "id": "Gear_05_Dagger",
+     "label": "단검",
+     "model": "Gear_05_Dagger",
+     "thumbnail": "thumbnails/Gear_05_Dagger.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_07_Katana",
+     "label": "카타나",
+     "model": "Gear_07_Katana",
+     "thumbnail": "thumbnails/Gear_07_Katana.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "손잡이 무늬"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_06_GreatSword",
+     "label": "대검",
+     "model": "Gear_06_GreatSword",
+     "thumbnail": "thumbnails/Gear_06_GreatSword.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "쇠 부분",
+      "GearExtra": "빛나는 무늬"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_08_Axe",
+     "label": "도끼",
+     "model": "Gear_08_Axe",
+     "thumbnail": "thumbnails/Gear_08_Axe.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "자루",
+      "GearExtra": "쇠 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_09_Mace",
+     "label": "철퇴",
+     "model": "Gear_09_Mace",
+     "thumbnail": "thumbnails/Gear_09_Mace.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "줄무늬"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_08_Axe"
+    },
+    {
+     "id": "Gear_10_Hammer",
+     "label": "전투 망치",
+     "model": "Gear_10_Hammer",
+     "thumbnail": "thumbnails/Gear_10_Hammer.png",
+     "color_names": {
+      "GearMain": "망치 머리",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "빛나는 무늬"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_11_Spear",
+     "label": "창",
+     "model": "Gear_11_Spear",
+     "thumbnail": "thumbnails/Gear_11_Spear.png",
+     "color_names": {
+      "GearMain": "창날",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_37_BambooSpear",
+     "label": "죽창",
+     "model": "Gear_37_BambooSpear",
+     "thumbnail": "thumbnails/Gear_37_BambooSpear.png",
+     "color_names": {
+      "GearMain": "대나무",
+      "GearSub": "마디",
+      "GearAccent": "잘린 면",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_38_GreenDragon",
+     "label": "청룡언월도",
+     "model": "Gear_38_GreenDragon",
+     "thumbnail": "thumbnails/Gear_38_GreenDragon.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "자루와 용 무늬",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_39_Halberd",
+     "label": "방천화극",
+     "model": "Gear_39_Halberd",
+     "thumbnail": "thumbnails/Gear_39_Halberd.png",
+     "color_names": {
+      "GearMain": "창날",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_46_SerpentSpear",
+     "label": "장팔사모",
+     "model": "Gear_46_SerpentSpear",
+     "thumbnail": "thumbnails/Gear_46_SerpentSpear.png",
+     "color_names": {
+      "GearMain": "창날",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_12_Scythe",
+     "label": "큰 낫",
+     "model": "Gear_12_Scythe",
+     "thumbnail": "thumbnails/Gear_12_Scythe.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "자루",
+      "GearAccent": "이음쇠",
+      "GearExtra": "장식"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_13_Staff",
+     "label": "지팡이",
+     "model": "Gear_13_Staff",
+     "thumbnail": "thumbnails/Gear_13_Staff.png",
+     "color_names": {
+      "GearMain": "자루",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_14_Wand",
+     "label": "요술봉",
+     "model": "Gear_14_Wand",
+     "thumbnail": "thumbnails/Gear_14_Wand.png",
+     "color_names": {
+      "GearMain": "별",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_15_Bow",
+     "label": "활",
+     "model": "Gear_15_Bow",
+     "thumbnail": "thumbnails/Gear_15_Bow.png",
+     "color_names": {
+      "GearMain": "활대",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "시위"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_16_Arrow",
+     "label": "화살",
+     "model": "Gear_16_Arrow",
+     "thumbnail": "thumbnails/Gear_16_Arrow.png",
+     "color_names": {
+      "GearMain": "화살촉",
+      "GearSub": "화살대",
+      "GearAccent": "화살깃",
+      "GearExtra": "장식"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_17_Crossbow",
+     "label": "석궁",
+     "model": "Gear_17_Crossbow",
+     "thumbnail": "thumbnails/Gear_17_Crossbow.png",
+     "color_names": {
+      "GearMain": "나무 부분",
+      "GearSub": "쇠 부분",
+      "GearAccent": "장식",
+      "GearExtra": "시위"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
      "id": "Gear_02_Shield",
      "label": "방패",
      "model": "Gear_02_Shield",
@@ -5451,6 +5831,29 @@
       -270.0,
       -290.0
      ]
+    },
+    {
+     "id": "Gear_18_RoundShield",
+     "label": "둥근 방패",
+     "model": "Gear_18_RoundShield",
+     "thumbnail": "thumbnails/Gear_18_RoundShield.png",
+     "color_names": {
+      "GearMain": "앞면",
+      "GearSub": "테두리",
+      "GearAccent": "무늬",
+      "GearExtra": "뒷면"
+     },
+     "gear_move": [
+      0.024,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      0.0,
+      -270.0,
+      -290.0
+     ],
+     "motions_of": "Gear_02_Shield"
     },
     {
      "id": "Gear_03_Pistol",
@@ -5475,8 +5878,53 @@
      ]
     },
     {
+     "id": "Gear_25_Smg",
+     "label": "서브머신건",
+     "model": "Gear_25_Smg",
+     "thumbnail": "thumbnails/Gear_25_Smg.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "금속 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_24_BullpupSmg",
+     "label": "불펍 서브머신건",
+     "model": "Gear_24_BullpupSmg",
+     "thumbnail": "thumbnails/Gear_24_BullpupSmg.png",
+     "color_names": {
+      "GearMain": "금속 부분",
+      "GearSub": "몸체",
+      "GearAccent": "렌즈",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_25_Smg"
+    },
+    {
      "id": "Gear_04_Rifle",
-     "label": "소총",
+     "label": "라이플",
      "model": "Gear_04_Rifle",
      "thumbnail": "thumbnails/Gear_04_Rifle.png",
      "color_names": {
@@ -5494,6 +5942,478 @@
       83.00002,
       -180.0,
       -180.0
+     ]
+    },
+    {
+     "id": "Gear_20_AssaultRifle",
+     "label": "어설트 라이플",
+     "model": "Gear_20_AssaultRifle",
+     "thumbnail": "thumbnails/Gear_20_AssaultRifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_21_MilitaryRifle",
+     "label": "군용 라이플",
+     "model": "Gear_21_MilitaryRifle",
+     "thumbnail": "thumbnails/Gear_21_MilitaryRifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "손잡이와 개머리판",
+      "GearAccent": "금속 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_22_Carbine",
+     "label": "카빈 라이플",
+     "model": "Gear_22_Carbine",
+     "thumbnail": "thumbnails/Gear_22_Carbine.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "손잡이와 개머리판",
+      "GearAccent": "렌즈",
+      "GearExtra": "어두운 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_23_BullpupRifle",
+     "label": "불펍 라이플",
+     "model": "Gear_23_BullpupRifle",
+     "thumbnail": "thumbnails/Gear_23_BullpupRifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "손잡이",
+      "GearAccent": "금속 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_19_Shotgun",
+     "label": "샷건",
+     "model": "Gear_19_Shotgun",
+     "thumbnail": "thumbnails/Gear_19_Shotgun.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "탄약"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_26_RPG",
+     "label": "RPG 런처",
+     "model": "Gear_26_RPG",
+     "thumbnail": "thumbnails/Gear_26_RPG.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "탄두"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_27_Grenade",
+     "label": "수류탄",
+     "model": "Gear_27_Grenade",
+     "thumbnail": "thumbnails/Gear_27_Grenade.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "금속 부분",
+      "GearAccent": "줄무늬",
+      "GearExtra": "안전핀"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_29_BeamSaber",
+     "label": "빔 세이버",
+     "model": "Gear_29_BeamSaber",
+     "thumbnail": "thumbnails/Gear_29_BeamSaber.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearGlow": "광선",
+      "GearGlowCore": "광선 가운데"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_01_Sword"
+    },
+    {
+     "id": "Gear_30_DoubleSaber",
+     "label": "쌍날 빔 세이버",
+     "model": "Gear_30_DoubleSaber",
+     "thumbnail": "thumbnails/Gear_30_DoubleSaber.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "금속 부분",
+      "GearGlow": "광선",
+      "GearGlowCore": "광선 가운데"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_36_SaberHilt",
+     "label": "빔 세이버 손잡이",
+     "model": "Gear_36_SaberHilt",
+     "thumbnail": "thumbnails/Gear_36_SaberHilt.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearGlow": "광선"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_34_EnergyShield",
+     "label": "에너지 방패",
+     "model": "Gear_34_EnergyShield",
+     "thumbnail": "thumbnails/Gear_34_EnergyShield.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearGlow": "빛나는 부분",
+      "GearGlowCore": "빛나는 무늬"
+     },
+     "gear_move": [
+      0.024,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      0.0,
+      -270.0,
+      -290.0
+     ],
+     "motions_of": "Gear_02_Shield"
+    },
+    {
+     "id": "Gear_31_LaserPistol",
+     "label": "레이저 권총",
+     "model": "Gear_31_LaserPistol",
+     "thumbnail": "thumbnails/Gear_31_LaserPistol.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      80.000015,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_03_Pistol"
+    },
+    {
+     "id": "Gear_32_LaserRifle",
+     "label": "레이저 라이플",
+     "model": "Gear_32_LaserRifle",
+     "thumbnail": "thumbnails/Gear_32_LaserRifle.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_33_BeamCannon",
+     "label": "빔 캐논",
+     "model": "Gear_33_BeamCannon",
+     "thumbnail": "thumbnails/Gear_33_BeamCannon.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_26_RPG"
+    },
+    {
+     "id": "Gear_35_PlasmaGrenade",
+     "label": "플라즈마 수류탄",
+     "model": "Gear_35_PlasmaGrenade",
+     "thumbnail": "thumbnails/Gear_35_PlasmaGrenade.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_27_Grenade"
+    },
+    {
+     "id": "Gear_40_SmithHammer",
+     "label": "대장장이 망치",
+     "model": "Gear_40_SmithHammer",
+     "thumbnail": "thumbnails/Gear_40_SmithHammer.png",
+     "color_names": {
+      "GearMain": "망치 머리",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "금속 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_41_Tongs",
+     "label": "집게와 달군 쇠",
+     "model": "Gear_41_Tongs",
+     "thumbnail": "thumbnails/Gear_41_Tongs.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "손잡이",
+      "GearAccent": "금속 부분",
+      "GearGlow": "달군 쇠"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_42_Pickaxe",
+     "label": "곡괭이",
+     "model": "Gear_42_Pickaxe",
+     "thumbnail": "thumbnails/Gear_42_Pickaxe.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "자루",
+      "GearAccent": "이음쇠",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_43_Hoe",
+     "label": "괭이",
+     "model": "Gear_43_Hoe",
+     "thumbnail": "thumbnails/Gear_43_Hoe.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "자루",
+      "GearAccent": "이음쇠",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_45_WateringCan",
+     "label": "물뿌리개",
+     "model": "Gear_45_WateringCan",
+     "thumbnail": "thumbnails/Gear_45_WateringCan.png",
+     "color_names": {
+      "GearMain": "몸통",
+      "GearSub": "테두리",
+      "GearAccent": "꼭지",
+      "GearExtra": "손잡이"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      340.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_44_FishingRod",
+     "label": "낚싯대",
+     "model": "Gear_44_FishingRod",
+     "thumbnail": "thumbnails/Gear_44_FishingRod.png",
+     "color_names": {
+      "GearMain": "낚싯대",
+      "GearSub": "손잡이",
+      "GearAccent": "금속 부분",
+      "GearExtra": "찌"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
      ]
     }
    ]
@@ -5528,6 +6448,386 @@
      ]
     },
     {
+     "id": "Gear_05_Dagger",
+     "label": "단검",
+     "model": "Gear_05_Dagger",
+     "thumbnail": "thumbnails/Gear_05_Dagger.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_07_Katana",
+     "label": "카타나",
+     "model": "Gear_07_Katana",
+     "thumbnail": "thumbnails/Gear_07_Katana.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "손잡이 무늬"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_06_GreatSword",
+     "label": "대검",
+     "model": "Gear_06_GreatSword",
+     "thumbnail": "thumbnails/Gear_06_GreatSword.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "쇠 부분",
+      "GearExtra": "빛나는 무늬"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_08_Axe",
+     "label": "도끼",
+     "model": "Gear_08_Axe",
+     "thumbnail": "thumbnails/Gear_08_Axe.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "자루",
+      "GearExtra": "쇠 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_09_Mace",
+     "label": "철퇴",
+     "model": "Gear_09_Mace",
+     "thumbnail": "thumbnails/Gear_09_Mace.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "줄무늬"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_08_Axe"
+    },
+    {
+     "id": "Gear_10_Hammer",
+     "label": "전투 망치",
+     "model": "Gear_10_Hammer",
+     "thumbnail": "thumbnails/Gear_10_Hammer.png",
+     "color_names": {
+      "GearMain": "망치 머리",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "빛나는 무늬"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_11_Spear",
+     "label": "창",
+     "model": "Gear_11_Spear",
+     "thumbnail": "thumbnails/Gear_11_Spear.png",
+     "color_names": {
+      "GearMain": "창날",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_37_BambooSpear",
+     "label": "죽창",
+     "model": "Gear_37_BambooSpear",
+     "thumbnail": "thumbnails/Gear_37_BambooSpear.png",
+     "color_names": {
+      "GearMain": "대나무",
+      "GearSub": "마디",
+      "GearAccent": "잘린 면",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_38_GreenDragon",
+     "label": "청룡언월도",
+     "model": "Gear_38_GreenDragon",
+     "thumbnail": "thumbnails/Gear_38_GreenDragon.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "자루와 용 무늬",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_39_Halberd",
+     "label": "방천화극",
+     "model": "Gear_39_Halberd",
+     "thumbnail": "thumbnails/Gear_39_Halberd.png",
+     "color_names": {
+      "GearMain": "창날",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_46_SerpentSpear",
+     "label": "장팔사모",
+     "model": "Gear_46_SerpentSpear",
+     "thumbnail": "thumbnails/Gear_46_SerpentSpear.png",
+     "color_names": {
+      "GearMain": "창날",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_12_Scythe",
+     "label": "큰 낫",
+     "model": "Gear_12_Scythe",
+     "thumbnail": "thumbnails/Gear_12_Scythe.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "자루",
+      "GearAccent": "이음쇠",
+      "GearExtra": "장식"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_13_Staff",
+     "label": "지팡이",
+     "model": "Gear_13_Staff",
+     "thumbnail": "thumbnails/Gear_13_Staff.png",
+     "color_names": {
+      "GearMain": "자루",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_14_Wand",
+     "label": "요술봉",
+     "model": "Gear_14_Wand",
+     "thumbnail": "thumbnails/Gear_14_Wand.png",
+     "color_names": {
+      "GearMain": "별",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_15_Bow",
+     "label": "활",
+     "model": "Gear_15_Bow",
+     "thumbnail": "thumbnails/Gear_15_Bow.png",
+     "color_names": {
+      "GearMain": "활대",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "시위"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_16_Arrow",
+     "label": "화살",
+     "model": "Gear_16_Arrow",
+     "thumbnail": "thumbnails/Gear_16_Arrow.png",
+     "color_names": {
+      "GearMain": "화살촉",
+      "GearSub": "화살대",
+      "GearAccent": "화살깃",
+      "GearExtra": "장식"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_17_Crossbow",
+     "label": "석궁",
+     "model": "Gear_17_Crossbow",
+     "thumbnail": "thumbnails/Gear_17_Crossbow.png",
+     "color_names": {
+      "GearMain": "나무 부분",
+      "GearSub": "쇠 부분",
+      "GearAccent": "장식",
+      "GearExtra": "시위"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
      "id": "Gear_02_Shield",
      "label": "방패",
      "model": "Gear_02_Shield",
@@ -5548,6 +6848,29 @@
       -90.0,
       -70.000015
      ]
+    },
+    {
+     "id": "Gear_18_RoundShield",
+     "label": "둥근 방패",
+     "model": "Gear_18_RoundShield",
+     "thumbnail": "thumbnails/Gear_18_RoundShield.png",
+     "color_names": {
+      "GearMain": "앞면",
+      "GearSub": "테두리",
+      "GearAccent": "무늬",
+      "GearExtra": "뒷면"
+     },
+     "gear_move": [
+      -0.024,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      0.0,
+      -90.0,
+      -70.000015
+     ],
+     "motions_of": "Gear_02_Shield"
     },
     {
      "id": "Gear_03_Pistol",
@@ -5572,8 +6895,53 @@
      ]
     },
     {
+     "id": "Gear_25_Smg",
+     "label": "서브머신건",
+     "model": "Gear_25_Smg",
+     "thumbnail": "thumbnails/Gear_25_Smg.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "금속 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_24_BullpupSmg",
+     "label": "불펍 서브머신건",
+     "model": "Gear_24_BullpupSmg",
+     "thumbnail": "thumbnails/Gear_24_BullpupSmg.png",
+     "color_names": {
+      "GearMain": "금속 부분",
+      "GearSub": "몸체",
+      "GearAccent": "렌즈",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_25_Smg"
+    },
+    {
      "id": "Gear_04_Rifle",
-     "label": "소총",
+     "label": "라이플",
      "model": "Gear_04_Rifle",
      "thumbnail": "thumbnails/Gear_04_Rifle.png",
      "color_names": {
@@ -5591,6 +6959,478 @@
       83.00002,
       -180.0,
       -180.0
+     ]
+    },
+    {
+     "id": "Gear_20_AssaultRifle",
+     "label": "어설트 라이플",
+     "model": "Gear_20_AssaultRifle",
+     "thumbnail": "thumbnails/Gear_20_AssaultRifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_21_MilitaryRifle",
+     "label": "군용 라이플",
+     "model": "Gear_21_MilitaryRifle",
+     "thumbnail": "thumbnails/Gear_21_MilitaryRifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "손잡이와 개머리판",
+      "GearAccent": "금속 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_22_Carbine",
+     "label": "카빈 라이플",
+     "model": "Gear_22_Carbine",
+     "thumbnail": "thumbnails/Gear_22_Carbine.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "손잡이와 개머리판",
+      "GearAccent": "렌즈",
+      "GearExtra": "어두운 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_23_BullpupRifle",
+     "label": "불펍 라이플",
+     "model": "Gear_23_BullpupRifle",
+     "thumbnail": "thumbnails/Gear_23_BullpupRifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "손잡이",
+      "GearAccent": "금속 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_19_Shotgun",
+     "label": "샷건",
+     "model": "Gear_19_Shotgun",
+     "thumbnail": "thumbnails/Gear_19_Shotgun.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "탄약"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_26_RPG",
+     "label": "RPG 런처",
+     "model": "Gear_26_RPG",
+     "thumbnail": "thumbnails/Gear_26_RPG.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "탄두"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_27_Grenade",
+     "label": "수류탄",
+     "model": "Gear_27_Grenade",
+     "thumbnail": "thumbnails/Gear_27_Grenade.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "금속 부분",
+      "GearAccent": "줄무늬",
+      "GearExtra": "안전핀"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_29_BeamSaber",
+     "label": "빔 세이버",
+     "model": "Gear_29_BeamSaber",
+     "thumbnail": "thumbnails/Gear_29_BeamSaber.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearGlow": "광선",
+      "GearGlowCore": "광선 가운데"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_01_Sword"
+    },
+    {
+     "id": "Gear_30_DoubleSaber",
+     "label": "쌍날 빔 세이버",
+     "model": "Gear_30_DoubleSaber",
+     "thumbnail": "thumbnails/Gear_30_DoubleSaber.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "금속 부분",
+      "GearGlow": "광선",
+      "GearGlowCore": "광선 가운데"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_36_SaberHilt",
+     "label": "빔 세이버 손잡이",
+     "model": "Gear_36_SaberHilt",
+     "thumbnail": "thumbnails/Gear_36_SaberHilt.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearGlow": "광선"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_34_EnergyShield",
+     "label": "에너지 방패",
+     "model": "Gear_34_EnergyShield",
+     "thumbnail": "thumbnails/Gear_34_EnergyShield.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearGlow": "빛나는 부분",
+      "GearGlowCore": "빛나는 무늬"
+     },
+     "gear_move": [
+      -0.024,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      0.0,
+      -90.0,
+      -70.000015
+     ],
+     "motions_of": "Gear_02_Shield"
+    },
+    {
+     "id": "Gear_31_LaserPistol",
+     "label": "레이저 권총",
+     "model": "Gear_31_LaserPistol",
+     "thumbnail": "thumbnails/Gear_31_LaserPistol.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      80.000015,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_03_Pistol"
+    },
+    {
+     "id": "Gear_32_LaserRifle",
+     "label": "레이저 라이플",
+     "model": "Gear_32_LaserRifle",
+     "thumbnail": "thumbnails/Gear_32_LaserRifle.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_33_BeamCannon",
+     "label": "빔 캐논",
+     "model": "Gear_33_BeamCannon",
+     "thumbnail": "thumbnails/Gear_33_BeamCannon.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ],
+     "motions_of": "Gear_26_RPG"
+    },
+    {
+     "id": "Gear_35_PlasmaGrenade",
+     "label": "플라즈마 수류탄",
+     "model": "Gear_35_PlasmaGrenade",
+     "thumbnail": "thumbnails/Gear_35_PlasmaGrenade.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_27_Grenade"
+    },
+    {
+     "id": "Gear_40_SmithHammer",
+     "label": "대장장이 망치",
+     "model": "Gear_40_SmithHammer",
+     "thumbnail": "thumbnails/Gear_40_SmithHammer.png",
+     "color_names": {
+      "GearMain": "망치 머리",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "금속 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_41_Tongs",
+     "label": "집게와 달군 쇠",
+     "model": "Gear_41_Tongs",
+     "thumbnail": "thumbnails/Gear_41_Tongs.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "손잡이",
+      "GearAccent": "금속 부분",
+      "GearGlow": "달군 쇠"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      83.00002,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_42_Pickaxe",
+     "label": "곡괭이",
+     "model": "Gear_42_Pickaxe",
+     "thumbnail": "thumbnails/Gear_42_Pickaxe.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "자루",
+      "GearAccent": "이음쇠",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_43_Hoe",
+     "label": "괭이",
+     "model": "Gear_43_Hoe",
+     "thumbnail": "thumbnails/Gear_43_Hoe.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "자루",
+      "GearAccent": "이음쇠",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_45_WateringCan",
+     "label": "물뿌리개",
+     "model": "Gear_45_WateringCan",
+     "thumbnail": "thumbnails/Gear_45_WateringCan.png",
+     "color_names": {
+      "GearMain": "몸통",
+      "GearSub": "테두리",
+      "GearAccent": "꼭지",
+      "GearExtra": "손잡이"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      340.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_44_FishingRod",
+     "label": "낚싯대",
+     "model": "Gear_44_FishingRod",
+     "thumbnail": "thumbnails/Gear_44_FishingRod.png",
+     "color_names": {
+      "GearMain": "낚싯대",
+      "GearSub": "손잡이",
+      "GearAccent": "금속 부분",
+      "GearExtra": "찌"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
      ]
     }
    ]
@@ -5625,6 +7465,342 @@
      ]
     },
     {
+     "id": "Gear_07_Katana",
+     "label": "카타나",
+     "model": "Gear_07_Katana",
+     "thumbnail": "thumbnails/Gear_07_Katana.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "손잡이 무늬"
+     },
+     "gear_move": [
+      -0.13,
+      0.06,
+      -0.045
+     ],
+     "gear_turn": [
+      310.0,
+      -270.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_06_GreatSword",
+     "label": "대검",
+     "model": "Gear_06_GreatSword",
+     "thumbnail": "thumbnails/Gear_06_GreatSword.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "쇠 부분",
+      "GearExtra": "빛나는 무늬"
+     },
+     "gear_move": [
+      -0.15,
+      0.09,
+      -0.055
+     ],
+     "gear_turn": [
+      310.0,
+      -270.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_08_Axe",
+     "label": "도끼",
+     "model": "Gear_08_Axe",
+     "thumbnail": "thumbnails/Gear_08_Axe.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "자루",
+      "GearExtra": "쇠 부분"
+     },
+     "gear_move": [
+      -0.1,
+      0.04,
+      -0.05
+     ],
+     "gear_turn": [
+      310.0,
+      -270.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_09_Mace",
+     "label": "철퇴",
+     "model": "Gear_09_Mace",
+     "thumbnail": "thumbnails/Gear_09_Mace.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "줄무늬"
+     },
+     "gear_move": [
+      -0.1,
+      0.04,
+      -0.075
+     ],
+     "gear_turn": [
+      310.0,
+      -270.0,
+      -180.0
+     ],
+     "motions_of": "Gear_08_Axe"
+    },
+    {
+     "id": "Gear_10_Hammer",
+     "label": "전투 망치",
+     "model": "Gear_10_Hammer",
+     "thumbnail": "thumbnails/Gear_10_Hammer.png",
+     "color_names": {
+      "GearMain": "망치 머리",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "빛나는 무늬"
+     },
+     "gear_move": [
+      -0.13,
+      0.09,
+      -0.09
+     ],
+     "gear_turn": [
+      310.0,
+      -270.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_11_Spear",
+     "label": "창",
+     "model": "Gear_11_Spear",
+     "thumbnail": "thumbnails/Gear_11_Spear.png",
+     "color_names": {
+      "GearMain": "창날",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.22,
+      -0.15,
+      -0.055
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_37_BambooSpear",
+     "label": "죽창",
+     "model": "Gear_37_BambooSpear",
+     "thumbnail": "thumbnails/Gear_37_BambooSpear.png",
+     "color_names": {
+      "GearMain": "대나무",
+      "GearSub": "마디",
+      "GearAccent": "잘린 면",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.22,
+      -0.15,
+      -0.055
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_38_GreenDragon",
+     "label": "청룡언월도",
+     "model": "Gear_38_GreenDragon",
+     "thumbnail": "thumbnails/Gear_38_GreenDragon.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "자루와 용 무늬",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.26,
+      -0.17,
+      -0.06
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_39_Halberd",
+     "label": "방천화극",
+     "model": "Gear_39_Halberd",
+     "thumbnail": "thumbnails/Gear_39_Halberd.png",
+     "color_names": {
+      "GearMain": "창날",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.26,
+      -0.17,
+      -0.06
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_46_SerpentSpear",
+     "label": "장팔사모",
+     "model": "Gear_46_SerpentSpear",
+     "thumbnail": "thumbnails/Gear_46_SerpentSpear.png",
+     "color_names": {
+      "GearMain": "창날",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "술"
+     },
+     "gear_move": [
+      0.26,
+      -0.17,
+      -0.06
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_12_Scythe",
+     "label": "큰 낫",
+     "model": "Gear_12_Scythe",
+     "thumbnail": "thumbnails/Gear_12_Scythe.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "자루",
+      "GearAccent": "이음쇠",
+      "GearExtra": "장식"
+     },
+     "gear_move": [
+      0.11,
+      -0.09,
+      -0.05
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_13_Staff",
+     "label": "지팡이",
+     "model": "Gear_13_Staff",
+     "thumbnail": "thumbnails/Gear_13_Staff.png",
+     "color_names": {
+      "GearMain": "자루",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.02,
+      -0.04,
+      -0.06
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_15_Bow",
+     "label": "활",
+     "model": "Gear_15_Bow",
+     "thumbnail": "thumbnails/Gear_15_Bow.png",
+     "color_names": {
+      "GearMain": "활대",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "시위"
+     },
+     "gear_move": [
+      0.0,
+      -0.02,
+      -0.055
+     ],
+     "gear_turn": [
+      308.0,
+      -270.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_28_Quiver",
+     "label": "화살통",
+     "model": "Gear_28_Quiver",
+     "thumbnail": "thumbnails/Gear_28_Quiver.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "화살대",
+      "GearAccent": "장식",
+      "GearExtra": "화살깃"
+     },
+     "gear_move": [
+      -0.03,
+      -0.03,
+      -0.075
+     ],
+     "gear_turn": [
+      0.0,
+      0.0,
+      -312.0
+     ]
+    },
+    {
+     "id": "Gear_17_Crossbow",
+     "label": "석궁",
+     "model": "Gear_17_Crossbow",
+     "thumbnail": "thumbnails/Gear_17_Crossbow.png",
+     "color_names": {
+      "GearMain": "나무 부분",
+      "GearSub": "쇠 부분",
+      "GearAccent": "장식",
+      "GearExtra": "시위"
+     },
+     "gear_move": [
+      -0.05,
+      0.09,
+      -0.115
+     ],
+     "gear_turn": [
+      52.000004,
+      -270.0,
+      -270.0
+     ]
+    },
+    {
      "id": "Gear_02_Shield",
      "label": "방패",
      "model": "Gear_02_Shield",
@@ -5647,8 +7823,54 @@
      ]
     },
     {
+     "id": "Gear_18_RoundShield",
+     "label": "둥근 방패",
+     "model": "Gear_18_RoundShield",
+     "thumbnail": "thumbnails/Gear_18_RoundShield.png",
+     "color_names": {
+      "GearMain": "앞면",
+      "GearSub": "테두리",
+      "GearAccent": "무늬",
+      "GearExtra": "뒷면"
+     },
+     "gear_move": [
+      0.0,
+      -0.02,
+      -0.045
+     ],
+     "gear_turn": [
+      0.0,
+      -180.0,
+      0.0
+     ],
+     "motions_of": "Gear_02_Shield"
+    },
+    {
+     "id": "Gear_24_BullpupSmg",
+     "label": "불펍 서브머신건",
+     "model": "Gear_24_BullpupSmg",
+     "thumbnail": "thumbnails/Gear_24_BullpupSmg.png",
+     "color_names": {
+      "GearMain": "금속 부분",
+      "GearSub": "몸체",
+      "GearAccent": "렌즈",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      -0.065
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ],
+     "motions_of": "Gear_25_Smg"
+    },
+    {
      "id": "Gear_04_Rifle",
-     "label": "소총",
+     "label": "라이플",
      "model": "Gear_04_Rifle",
      "thumbnail": "thumbnails/Gear_04_Rifle.png",
      "color_names": {
@@ -5660,11 +7882,282 @@
      "gear_move": [
       -0.05,
       0.0,
-      -0.06
+      -0.065
      ],
      "gear_turn": [
       40.000008,
       -270.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_20_AssaultRifle",
+     "label": "어설트 라이플",
+     "model": "Gear_20_AssaultRifle",
+     "thumbnail": "thumbnails/Gear_20_AssaultRifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      -0.05,
+      0.0,
+      -0.065
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_21_MilitaryRifle",
+     "label": "군용 라이플",
+     "model": "Gear_21_MilitaryRifle",
+     "thumbnail": "thumbnails/Gear_21_MilitaryRifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "손잡이와 개머리판",
+      "GearAccent": "금속 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      -0.05,
+      0.0,
+      -0.065
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_22_Carbine",
+     "label": "카빈 라이플",
+     "model": "Gear_22_Carbine",
+     "thumbnail": "thumbnails/Gear_22_Carbine.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "손잡이와 개머리판",
+      "GearAccent": "렌즈",
+      "GearExtra": "어두운 부분"
+     },
+     "gear_move": [
+      -0.05,
+      0.0,
+      -0.065
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_23_BullpupRifle",
+     "label": "불펍 라이플",
+     "model": "Gear_23_BullpupRifle",
+     "thumbnail": "thumbnails/Gear_23_BullpupRifle.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "손잡이",
+      "GearAccent": "금속 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      -0.02,
+      0.0,
+      -0.065
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_19_Shotgun",
+     "label": "샷건",
+     "model": "Gear_19_Shotgun",
+     "thumbnail": "thumbnails/Gear_19_Shotgun.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "탄약"
+     },
+     "gear_move": [
+      -0.05,
+      0.0,
+      -0.065
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_26_RPG",
+     "label": "RPG 런처",
+     "model": "Gear_26_RPG",
+     "thumbnail": "thumbnails/Gear_26_RPG.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "나무 부분",
+      "GearExtra": "탄두"
+     },
+     "gear_move": [
+      -0.03,
+      0.0,
+      -0.08
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_34_EnergyShield",
+     "label": "에너지 방패",
+     "model": "Gear_34_EnergyShield",
+     "thumbnail": "thumbnails/Gear_34_EnergyShield.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearGlow": "빛나는 부분",
+      "GearGlowCore": "빛나는 무늬"
+     },
+     "gear_move": [
+      0.0,
+      -0.02,
+      -0.045
+     ],
+     "gear_turn": [
+      0.0,
+      -180.0,
+      0.0
+     ],
+     "motions_of": "Gear_02_Shield"
+    },
+    {
+     "id": "Gear_32_LaserRifle",
+     "label": "레이저 라이플",
+     "model": "Gear_32_LaserRifle",
+     "thumbnail": "thumbnails/Gear_32_LaserRifle.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      -0.05,
+      0.0,
+      -0.065
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ],
+     "motions_of": "Gear_04_Rifle"
+    },
+    {
+     "id": "Gear_33_BeamCannon",
+     "label": "빔 캐논",
+     "model": "Gear_33_BeamCannon",
+     "thumbnail": "thumbnails/Gear_33_BeamCannon.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      -0.03,
+      0.0,
+      -0.09
+     ],
+     "gear_turn": [
+      40.000008,
+      -270.0,
+      0.0
+     ],
+     "motions_of": "Gear_26_RPG"
+    },
+    {
+     "id": "Gear_42_Pickaxe",
+     "label": "곡괭이",
+     "model": "Gear_42_Pickaxe",
+     "thumbnail": "thumbnails/Gear_42_Pickaxe.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "자루",
+      "GearAccent": "이음쇠",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      -0.12,
+      0.07,
+      -0.06
+     ],
+     "gear_turn": [
+      310.0,
+      -270.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_43_Hoe",
+     "label": "괭이",
+     "model": "Gear_43_Hoe",
+     "thumbnail": "thumbnails/Gear_43_Hoe.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "자루",
+      "GearAccent": "이음쇠",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.15,
+      -0.11,
+      -0.06
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_44_FishingRod",
+     "label": "낚싯대",
+     "model": "Gear_44_FishingRod",
+     "thumbnail": "thumbnails/Gear_44_FishingRod.png",
+     "color_names": {
+      "GearMain": "낚싯대",
+      "GearSub": "손잡이",
+      "GearAccent": "금속 부분",
+      "GearExtra": "찌"
+     },
+     "gear_move": [
+      0.1,
+      -0.09,
+      -0.06
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
       0.0
      ]
     }
@@ -5700,6 +8193,139 @@
      ]
     },
     {
+     "id": "Gear_05_Dagger",
+     "label": "단검",
+     "model": "Gear_05_Dagger",
+     "thumbnail": "thumbnails/Gear_05_Dagger.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.015,
+      0.02,
+      0.02
+     ],
+     "gear_turn": [
+      325.0,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_07_Katana",
+     "label": "카타나",
+     "model": "Gear_07_Katana",
+     "thumbnail": "thumbnails/Gear_07_Katana.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "손잡이 무늬"
+     },
+     "gear_move": [
+      0.02,
+      0.02,
+      0.03
+     ],
+     "gear_turn": [
+      300.0,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_08_Axe",
+     "label": "도끼",
+     "model": "Gear_08_Axe",
+     "thumbnail": "thumbnails/Gear_08_Axe.png",
+     "color_names": {
+      "GearMain": "칼날",
+      "GearSub": "손잡이",
+      "GearAccent": "자루",
+      "GearExtra": "쇠 부분"
+     },
+     "gear_move": [
+      0.025,
+      -0.2,
+      0.03
+     ],
+     "gear_turn": [
+      338.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_09_Mace",
+     "label": "철퇴",
+     "model": "Gear_09_Mace",
+     "thumbnail": "thumbnails/Gear_09_Mace.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "손잡이",
+      "GearAccent": "장식",
+      "GearExtra": "줄무늬"
+     },
+     "gear_move": [
+      0.045,
+      -0.19,
+      0.03
+     ],
+     "gear_turn": [
+      338.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_08_Axe"
+    },
+    {
+     "id": "Gear_14_Wand",
+     "label": "요술봉",
+     "model": "Gear_14_Wand",
+     "thumbnail": "thumbnails/Gear_14_Wand.png",
+     "color_names": {
+      "GearMain": "별",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "보석"
+     },
+     "gear_move": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "gear_turn": [
+      315.0,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_28_Quiver",
+     "label": "화살통",
+     "model": "Gear_28_Quiver",
+     "thumbnail": "thumbnails/Gear_28_Quiver.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "화살대",
+      "GearAccent": "장식",
+      "GearExtra": "화살깃"
+     },
+     "gear_move": [
+      0.035,
+      -0.03,
+      -0.01
+     ],
+     "gear_turn": [
+      332.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
      "id": "Gear_03_Pistol",
      "label": "권총",
      "model": "Gear_03_Pistol",
@@ -5717,6 +8343,139 @@
      ],
      "gear_turn": [
       80.000015,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_25_Smg",
+     "label": "서브머신건",
+     "model": "Gear_25_Smg",
+     "thumbnail": "thumbnails/Gear_25_Smg.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearAccent": "금속 부분",
+      "GearExtra": "탄창"
+     },
+     "gear_move": [
+      0.03,
+      0.02,
+      0.0
+     ],
+     "gear_turn": [
+      80.000015,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_27_Grenade",
+     "label": "수류탄",
+     "model": "Gear_27_Grenade",
+     "thumbnail": "thumbnails/Gear_27_Grenade.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "금속 부분",
+      "GearAccent": "줄무늬",
+      "GearExtra": "안전핀"
+     },
+     "gear_move": [
+      0.02,
+      -0.01,
+      0.03
+     ],
+     "gear_turn": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "id": "Gear_36_SaberHilt",
+     "label": "빔 세이버 손잡이",
+     "model": "Gear_36_SaberHilt",
+     "thumbnail": "thumbnails/Gear_36_SaberHilt.png",
+     "color_names": {
+      "GearMain": "몸체",
+      "GearSub": "어두운 부분",
+      "GearGlow": "광선"
+     },
+     "gear_move": [
+      0.015,
+      -0.01,
+      0.03
+     ],
+     "gear_turn": [
+      -5e-06,
+      -180.0,
+      -180.0
+     ]
+    },
+    {
+     "id": "Gear_31_LaserPistol",
+     "label": "레이저 권총",
+     "model": "Gear_31_LaserPistol",
+     "thumbnail": "thumbnails/Gear_31_LaserPistol.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.02,
+      0.02,
+      0.0
+     ],
+     "gear_turn": [
+      80.000015,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_03_Pistol"
+    },
+    {
+     "id": "Gear_35_PlasmaGrenade",
+     "label": "플라즈마 수류탄",
+     "model": "Gear_35_PlasmaGrenade",
+     "thumbnail": "thumbnails/Gear_35_PlasmaGrenade.png",
+     "color_names": {
+      "GearMain": "겉판",
+      "GearSub": "어두운 부분",
+      "GearAccent": "장식",
+      "GearGlow": "빛나는 부분"
+     },
+     "gear_move": [
+      0.02,
+      -0.01,
+      0.03
+     ],
+     "gear_turn": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_27_Grenade"
+    },
+    {
+     "id": "Gear_40_SmithHammer",
+     "label": "대장장이 망치",
+     "model": "Gear_40_SmithHammer",
+     "thumbnail": "thumbnails/Gear_40_SmithHammer.png",
+     "color_names": {
+      "GearMain": "망치 머리",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "금속 부분"
+     },
+     "gear_move": [
+      0.03,
+      -0.12,
+      0.03
+     ],
+     "gear_turn": [
+      338.0,
       0.0,
       0.0
      ]
@@ -5915,9 +8674,10 @@
   {
    "id": "Idle",
    "label": "가만히 서기",
-   "clip": "SD_Idle",
+   "group": "이동",
    "fight": false,
    "item": "",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 1.6,
    "flap_angle": 12.0
@@ -5925,9 +8685,10 @@
   {
    "id": "Walk",
    "label": "걷기",
-   "clip": "SD_Walk",
+   "group": "이동",
    "fight": false,
    "item": "",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 0.8,
    "flap_angle": 16.0
@@ -5935,9 +8696,10 @@
   {
    "id": "Run",
    "label": "뛰기",
-   "clip": "SD_Run",
+   "group": "이동",
    "fight": false,
    "item": "",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 0.55,
    "flap_angle": 26.0
@@ -5945,19 +8707,582 @@
   {
    "id": "Jump",
    "label": "점프",
-   "clip": "SD_Jump",
+   "group": "이동",
    "fight": false,
    "item": "",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 0.4,
    "flap_angle": 38.0
   },
   {
-   "id": "Dance_01",
-   "label": "댄스 1",
-   "clip": "SD_Dance_01",
+   "id": "Walk_Back",
+   "label": "뒤로 걷기",
+   "group": "이동",
    "fight": false,
    "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Walk_Left",
+   "label": "왼쪽으로 걷기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Walk_Right",
+   "label": "오른쪽으로 걷기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Walk_Tired",
+   "label": "지친 걸음",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Sneak",
+   "label": "살금살금",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Skip",
+   "label": "깡충깡충 뛰기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.42,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Sprint",
+   "label": "전력 질주",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.45,
+   "flap_angle": 30.0
+  },
+  {
+   "id": "Sprint_Ninja",
+   "label": "닌자 달리기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.45,
+   "flap_angle": 18.0
+  },
+  {
+   "id": "Crouch_Idle",
+   "label": "숙이고 있기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Crouch_Walk",
+   "label": "숙여서 걷기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Crawl",
+   "label": "포복",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Swim",
+   "label": "수영",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Swim_Idle",
+   "label": "물에 떠 있기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Climb",
+   "label": "사다리 오르기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Push",
+   "label": "밀기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Slide",
+   "label": "슬라이딩",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Fall",
+   "label": "떨어지기",
+   "group": "이동",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.35,
+   "flap_angle": 36.0
+  },
+  {
+   "id": "Idle_Look",
+   "label": "두리번거리기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "PickUp",
+   "label": "줍기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Eat",
+   "label": "먹기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Drink",
+   "label": "마시기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Squat",
+   "label": "쪼그리기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Sit_Ground",
+   "label": "바닥에 앉기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Sit_Chair",
+   "label": "의자에 앉기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Sit_Kneel",
+   "label": "무릎 꿇고 앉기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Sleep",
+   "label": "누워 자기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Stretch",
+   "label": "기지개 켜기",
+   "group": "쉬기와 생활",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Wave",
+   "label": "손 흔들기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Greet",
+   "label": "허리 숙여 인사",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Salute",
+   "label": "경례",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Clap",
+   "label": "박수",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Cheer",
+   "label": "환호",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.4,
+   "flap_angle": 30.0
+  },
+  {
+   "id": "Talk",
+   "label": "이야기하기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Nod",
+   "label": "끄덕이기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Shake",
+   "label": "고개 젓기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Shrug",
+   "label": "어깨 으쓱",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Point",
+   "label": "가리키기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Beckon",
+   "label": "이리 오라고 손짓",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Think",
+   "label": "생각하기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Laugh",
+   "label": "웃기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Cry",
+   "label": "울기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Angry",
+   "label": "화내기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Surprised",
+   "label": "깜짝 놀라기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.3,
+   "flap_angle": 36.0
+  },
+  {
+   "id": "Shy",
+   "label": "부끄러워하기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Beg",
+   "label": "싹싹 빌기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Cold",
+   "label": "추위에 떨기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Proud",
+   "label": "허리에 손",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Victory",
+   "label": "브이",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Heart",
+   "label": "손 하트",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Kiss",
+   "label": "손 키스",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Spin",
+   "label": "한 바퀴 돌기",
+   "group": "인사와 감정",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.4,
+   "flap_angle": 24.0
+  },
+  {
+   "id": "Dance_01",
+   "label": "댄스 1",
+   "group": "춤",
+   "fight": false,
+   "item": "",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 1.0,
    "flap_angle": 24.0
@@ -5965,29 +9290,237 @@
   {
    "id": "Dance_02",
    "label": "댄스 2",
-   "clip": "SD_Dance_02",
+   "group": "춤",
    "fight": false,
    "item": "",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 0.9,
    "flap_angle": 24.0
   },
   {
-   "id": "Wave",
-   "label": "손 흔들기",
-   "clip": "SD_Wave",
+   "id": "Dance_03",
+   "label": "댄스 3",
+   "group": "춤",
    "fight": false,
    "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.0,
+   "flap_angle": 24.0
+  },
+  {
+   "id": "Dance_04",
+   "label": "댄스 4",
+   "group": "춤",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.5,
+   "flap_angle": 22.0
+  },
+  {
+   "id": "Dance_05",
+   "label": "댄스 5",
+   "group": "춤",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.85,
+   "flap_angle": 24.0
+  },
+  {
+   "id": "Dance_06",
+   "label": "댄스 6",
+   "group": "춤",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.45,
+   "flap_angle": 24.0
+  },
+  {
+   "id": "Smith",
+   "label": "대장장이 망치질",
+   "group": "작업",
+   "fight": false,
+   "item": "Gear_40_SmithHammer",
+   "other": "Gear_41_Tongs",
    "hand": "HandRight",
    "flap_time": 1.6,
    "flap_angle": 12.0
   },
   {
+   "id": "Mine",
+   "label": "곡괭이질",
+   "group": "작업",
+   "fight": false,
+   "item": "Gear_42_Pickaxe",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    -0.115,
+    0.0
+   ],
+   "support_turn": [
+    285.0,
+    -105.0,
+    -78.0
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Axe_Wood",
+   "label": "나무 베기",
+   "group": "작업",
+   "fight": false,
+   "item": "Gear_08_Axe",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    -0.08,
+    0.0
+   ],
+   "support_turn": [
+    285.0,
+    -105.0,
+    -78.0
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Hoe",
+   "label": "괭이질",
+   "group": "작업",
+   "fight": false,
+   "item": "Gear_43_Hoe",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.13,
+    0.0
+   ],
+   "support_turn": [
+    285.0,
+    -105.0,
+    -78.0
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Water",
+   "label": "물 주기",
+   "group": "작업",
+   "fight": false,
+   "item": "Gear_45_WateringCan",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Seed",
+   "label": "씨 뿌리기",
+   "group": "작업",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Gather",
+   "label": "나물 캐기",
+   "group": "작업",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Fish_Cast",
+   "label": "낚싯대 던지기",
+   "group": "작업",
+   "fight": false,
+   "item": "Gear_44_FishingRod",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Fish_Wait",
+   "label": "낚시하기",
+   "group": "작업",
+   "fight": false,
+   "item": "Gear_44_FishingRod",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    -0.076,
+    0.0
+   ],
+   "support_turn": [
+    285.0,
+    -90.0,
+    -78.0
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Fish_Pull",
+   "label": "낚아 올리기",
+   "group": "작업",
+   "fight": false,
+   "item": "Gear_44_FishingRod",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Carry",
+   "label": "짐 들고 걷기",
+   "group": "작업",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "OpenBox",
+   "label": "상자 열기",
+   "group": "작업",
+   "fight": false,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
    "id": "Sword_Idle",
    "label": "검 자세",
-   "clip": "SD_Sword_Idle",
+   "group": "검과 방패",
    "fight": true,
    "item": "Gear_01_Sword",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 1.6,
    "flap_angle": 12.0
@@ -5995,9 +9528,10 @@
   {
    "id": "Sword_Slash",
    "label": "베기",
-   "clip": "SD_Sword_Slash",
+   "group": "검과 방패",
    "fight": true,
    "item": "Gear_01_Sword",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 0.6,
    "flap_angle": 26.0
@@ -6005,9 +9539,65 @@
   {
    "id": "Sword_Thrust",
    "label": "찌르기",
-   "clip": "SD_Sword_Thrust",
+   "group": "검과 방패",
    "fight": true,
    "item": "Gear_01_Sword",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Sword_Combo",
+   "label": "3연속 베기",
+   "group": "검과 방패",
+   "fight": true,
+   "item": "Gear_01_Sword",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Sword_Overhead",
+   "label": "내려치기",
+   "group": "검과 방패",
+   "fight": true,
+   "item": "Gear_01_Sword",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Sword_Spin",
+   "label": "회전 베기",
+   "group": "검과 방패",
+   "fight": true,
+   "item": "Gear_01_Sword",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Sword_Block",
+   "label": "검으로 막기",
+   "group": "검과 방패",
+   "fight": true,
+   "item": "Gear_01_Sword",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Sword_Parry",
+   "label": "쳐내고 반격",
+   "group": "검과 방패",
+   "fight": true,
+   "item": "Gear_01_Sword",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 0.6,
    "flap_angle": 26.0
@@ -6015,9 +9605,10 @@
   {
    "id": "Shield_Block",
    "label": "방패 막기",
-   "clip": "SD_Shield_Block",
+   "group": "검과 방패",
    "fight": true,
    "item": "Gear_02_Shield",
+   "other": "",
    "hand": "HandLeft",
    "flap_time": 1.6,
    "flap_angle": 12.0
@@ -6025,29 +9616,434 @@
   {
    "id": "Shield_BlockHit",
    "label": "막다가 맞기",
-   "clip": "SD_Shield_BlockHit",
+   "group": "검과 방패",
    "fight": true,
    "item": "Gear_02_Shield",
+   "other": "",
    "hand": "HandLeft",
    "flap_time": 0.6,
    "flap_angle": 26.0
   },
   {
-   "id": "Damage",
-   "label": "맞기",
-   "clip": "SD_Damage",
+   "id": "Shield_Bash",
+   "label": "방패 치기",
+   "group": "검과 방패",
    "fight": true,
-   "item": "",
+   "item": "Gear_02_Shield",
+   "other": "",
+   "hand": "HandLeft",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Saber_On",
+   "label": "빔 세이버 켜기",
+   "group": "검과 방패",
+   "fight": true,
+   "item": "Gear_29_BeamSaber",
+   "other": "",
    "hand": "HandRight",
    "flap_time": 0.6,
    "flap_angle": 26.0
   },
   {
+   "id": "Dagger_Idle",
+   "label": "단검 자세",
+   "group": "단검",
+   "fight": true,
+   "item": "Gear_05_Dagger",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Dagger_Stab",
+   "label": "단검 찌르기",
+   "group": "단검",
+   "fight": true,
+   "item": "Gear_05_Dagger",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Dagger_Combo",
+   "label": "단검 연속 공격",
+   "group": "단검",
+   "fight": true,
+   "item": "Gear_05_Dagger",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "GreatSword_Idle",
+   "label": "대검 자세",
+   "group": "대검",
+   "fight": true,
+   "item": "Gear_06_GreatSword",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    -0.085,
+    0.0
+   ],
+   "support_turn": [
+    285.0,
+    -105.0,
+    -78.0
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "GreatSword_Slash",
+   "label": "대검 휘두르기",
+   "group": "대검",
+   "fight": true,
+   "item": "Gear_06_GreatSword",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "GreatSword_Overhead",
+   "label": "대검 내려찍기",
+   "group": "대검",
+   "fight": true,
+   "item": "Gear_06_GreatSword",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "GreatSword_Spin",
+   "label": "대검 회전 베기",
+   "group": "대검",
+   "fight": true,
+   "item": "Gear_06_GreatSword",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Katana_Idle",
+   "label": "카타나 자세",
+   "group": "카타나",
+   "fight": true,
+   "item": "Gear_07_Katana",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    -0.075,
+    0.0
+   ],
+   "support_turn": [
+    285.0,
+    -90.0,
+    -78.0
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Katana_Slash",
+   "label": "카타나 베기",
+   "group": "카타나",
+   "fight": true,
+   "item": "Gear_07_Katana",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Katana_Draw",
+   "label": "발도 베기",
+   "group": "카타나",
+   "fight": true,
+   "item": "Gear_07_Katana",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Axe_Idle",
+   "label": "도끼 자세",
+   "group": "도끼와 망치",
+   "fight": true,
+   "item": "Gear_08_Axe",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Axe_Chop",
+   "label": "도끼 내려찍기",
+   "group": "도끼와 망치",
+   "fight": true,
+   "item": "Gear_08_Axe",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Axe_Swing",
+   "label": "도끼 휘두르기",
+   "group": "도끼와 망치",
+   "fight": true,
+   "item": "Gear_08_Axe",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Hammer_Idle",
+   "label": "망치 메기",
+   "group": "도끼와 망치",
+   "fight": true,
+   "item": "Gear_10_Hammer",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    -0.105,
+    0.0
+   ],
+   "support_turn": [
+    285.0,
+    -105.0,
+    -78.0
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Hammer_Smash",
+   "label": "망치 내려찍기",
+   "group": "도끼와 망치",
+   "fight": true,
+   "item": "Gear_10_Hammer",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Hammer_Swing",
+   "label": "망치 휘두르기",
+   "group": "도끼와 망치",
+   "fight": true,
+   "item": "Gear_10_Hammer",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Spear_Idle",
+   "label": "창 자세",
+   "group": "창과 낫",
+   "fight": true,
+   "item": "Gear_11_Spear",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "support_turn": [
+    285.0,
+    -105.0,
+    -78.0
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Spear_Thrust",
+   "label": "창 찌르기",
+   "group": "창과 낫",
+   "fight": true,
+   "item": "Gear_11_Spear",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Spear_Sweep",
+   "label": "창 휘두르기",
+   "group": "창과 낫",
+   "fight": true,
+   "item": "Gear_11_Spear",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Spear_Spin",
+   "label": "창 돌리기",
+   "group": "창과 낫",
+   "fight": true,
+   "item": "Gear_11_Spear",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Scythe_Reap",
+   "label": "큰 낫 베기",
+   "group": "창과 낫",
+   "fight": true,
+   "item": "Gear_12_Scythe",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Staff_Idle",
+   "label": "지팡이 짚기",
+   "group": "지팡이와 마법",
+   "fight": true,
+   "item": "Gear_13_Staff",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Staff_Cast",
+   "label": "지팡이 마법",
+   "group": "지팡이와 마법",
+   "fight": true,
+   "item": "Gear_13_Staff",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Staff_Raise",
+   "label": "지팡이 들어 올리기",
+   "group": "지팡이와 마법",
+   "fight": true,
+   "item": "Gear_13_Staff",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Wand_Cast",
+   "label": "요술봉 마법",
+   "group": "지팡이와 마법",
+   "fight": true,
+   "item": "Gear_14_Wand",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Magic_Cast",
+   "label": "맨손 마법",
+   "group": "지팡이와 마법",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Bow_Idle",
+   "label": "활 자세",
+   "group": "활과 석궁",
+   "fight": true,
+   "item": "Gear_15_Bow",
+   "other": "Gear_16_Arrow",
+   "hand": "HandLeft",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Bow_Aim",
+   "label": "활 겨누기",
+   "group": "활과 석궁",
+   "fight": true,
+   "item": "Gear_15_Bow",
+   "other": "Gear_16_Arrow",
+   "hand": "HandLeft",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Bow_Shoot",
+   "label": "활 쏘기",
+   "group": "활과 석궁",
+   "fight": true,
+   "item": "Gear_15_Bow",
+   "other": "Gear_16_Arrow",
+   "hand": "HandLeft",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Crossbow_Aim",
+   "label": "석궁 조준",
+   "group": "활과 석궁",
+   "fight": true,
+   "item": "Gear_17_Crossbow",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.022,
+    0.115
+   ],
+   "support_turn": [
+    0.0,
+    -298.0,
+    -160.00002
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Crossbow_Shoot",
+   "label": "석궁 쏘기",
+   "group": "활과 석궁",
+   "fight": true,
+   "item": "Gear_17_Crossbow",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
    "id": "Pistol_Aim",
    "label": "권총 조준",
-   "clip": "SD_Pistol_Aim",
+   "group": "권총과 서브머신건",
    "fight": true,
    "item": "Gear_03_Pistol",
+   "other": "",
    "hand": "HandRight",
    "support_move": [
     0.016,
@@ -6065,9 +10061,10 @@
   {
    "id": "Pistol_Shoot",
    "label": "권총 쏘기",
-   "clip": "SD_Pistol_Shoot",
+   "group": "권총과 서브머신건",
    "fight": true,
    "item": "Gear_03_Pistol",
+   "other": "",
    "hand": "HandRight",
    "support_move": [
     0.016,
@@ -6083,16 +10080,81 @@
    "flap_angle": 12.0
   },
   {
+   "id": "Pistol_Reload",
+   "label": "권총 장전",
+   "group": "권총과 서브머신건",
+   "fight": true,
+   "item": "Gear_03_Pistol",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Smg_Aim",
+   "label": "서브머신건 조준",
+   "group": "권총과 서브머신건",
+   "fight": true,
+   "item": "Gear_25_Smg",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.004,
+    0.075
+   ],
+   "support_turn": [
+    0.0,
+    -298.0,
+    -160.00002
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Smg_Burst",
+   "label": "서브머신건 연사",
+   "group": "권총과 서브머신건",
+   "fight": true,
+   "item": "Gear_25_Smg",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.004,
+    0.075
+   ],
+   "support_turn": [
+    0.0,
+    -298.0,
+    -160.00002
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Smg_Reload",
+   "label": "서브머신건 장전",
+   "group": "권총과 서브머신건",
+   "fight": true,
+   "item": "Gear_25_Smg",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
    "id": "Rifle_Aim",
-   "label": "소총 조준",
-   "clip": "SD_Rifle_Aim",
+   "label": "라이플 조준",
+   "group": "라이플과 샷건",
    "fight": true,
    "item": "Gear_04_Rifle",
+   "other": "",
    "hand": "HandRight",
    "support_move": [
     0.0,
     0.028,
-    0.124
+    0.114
    ],
    "support_turn": [
     0.0,
@@ -6104,15 +10166,16 @@
   },
   {
    "id": "Rifle_Shoot",
-   "label": "소총 쏘기",
-   "clip": "SD_Rifle_Shoot",
+   "label": "라이플 쏘기",
+   "group": "라이플과 샷건",
    "fight": true,
    "item": "Gear_04_Rifle",
+   "other": "",
    "hand": "HandRight",
    "support_move": [
     0.0,
     0.028,
-    0.124
+    0.114
    ],
    "support_turn": [
     0.0,
@@ -6121,6 +10184,590 @@
    ],
    "flap_time": 1.6,
    "flap_angle": 12.0
+  },
+  {
+   "id": "Rifle_Low",
+   "label": "라이플 내려 들기",
+   "group": "라이플과 샷건",
+   "fight": true,
+   "item": "Gear_04_Rifle",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.028,
+    0.114
+   ],
+   "support_turn": [
+    0.0,
+    -298.0,
+    -160.00002
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Rifle_Burst",
+   "label": "라이플 연사",
+   "group": "라이플과 샷건",
+   "fight": true,
+   "item": "Gear_04_Rifle",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.028,
+    0.114
+   ],
+   "support_turn": [
+    0.0,
+    -298.0,
+    -160.00002
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Rifle_Reload",
+   "label": "라이플 장전",
+   "group": "라이플과 샷건",
+   "fight": true,
+   "item": "Gear_04_Rifle",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Shotgun_Aim",
+   "label": "샷건 조준",
+   "group": "라이플과 샷건",
+   "fight": true,
+   "item": "Gear_19_Shotgun",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.012,
+    0.126
+   ],
+   "support_turn": [
+    0.0,
+    -298.0,
+    -160.00002
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Shotgun_Shoot",
+   "label": "샷건 쏘기",
+   "group": "라이플과 샷건",
+   "fight": true,
+   "item": "Gear_19_Shotgun",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Rpg_Aim",
+   "label": "로켓 조준",
+   "group": "로켓과 수류탄",
+   "fight": true,
+   "item": "Gear_26_RPG",
+   "other": "",
+   "hand": "HandRight",
+   "support_move": [
+    0.0,
+    0.03,
+    0.062
+   ],
+   "support_turn": [
+    0.0,
+    -298.0,
+    -160.00002
+   ],
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Rpg_Shoot",
+   "label": "로켓 쏘기",
+   "group": "로켓과 수류탄",
+   "fight": true,
+   "item": "Gear_26_RPG",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Grenade_Throw",
+   "label": "수류탄 던지기",
+   "group": "로켓과 수류탄",
+   "fight": true,
+   "item": "Gear_27_Grenade",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Fist_Idle",
+   "label": "맨손 자세",
+   "group": "맨손",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Fist_Combo",
+   "label": "원투 펀치",
+   "group": "맨손",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Fist_Uppercut",
+   "label": "어퍼컷",
+   "group": "맨손",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Fist_Kick",
+   "label": "발차기",
+   "group": "맨손",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Fist_RoundKick",
+   "label": "돌려차기",
+   "group": "맨손",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Fist_Block",
+   "label": "맨손 막기",
+   "group": "맨손",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Damage",
+   "label": "맞기",
+   "group": "피하기와 쓰러지기",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Dodge",
+   "label": "뒤로 피하기",
+   "group": "피하기와 쓰러지기",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Roll",
+   "label": "구르기",
+   "group": "피하기와 쓰러지기",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Stun",
+   "label": "어지러움",
+   "group": "피하기와 쓰러지기",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Knockdown",
+   "label": "넘어졌다 일어나기",
+   "group": "피하기와 쓰러지기",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Death_Back",
+   "label": "뒤로 쓰러지기",
+   "group": "피하기와 쓰러지기",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Death_Front",
+   "label": "앞으로 쓰러지기",
+   "group": "피하기와 쓰러지기",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
   }
- ]
+ ],
+ "item_parts": {
+  "Gear_11_Spear": {
+   "Pole": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_37_BambooSpear": {
+   "Pole": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_38_GreenDragon": {
+   "Pole": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_39_Halberd": {
+   "Pole": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_46_SerpentSpear": {
+   "Pole": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_12_Scythe": {
+   "Pole": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_15_Bow": {
+   "StringLow": [
+    0.0,
+    -0.272,
+    -0.066,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "StringTop": [
+    0.0,
+    0.272,
+    -0.066,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_16_Arrow": {
+   "Gear_16_Arrow": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_17_Crossbow": {
+   "Bolt": [
+    0.0,
+    0.0664,
+    0.042,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "StringLeft": [
+    0.154,
+    0.0568,
+    0.126,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "StringRight": [
+    -0.154,
+    0.0568,
+    0.126,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_03_Pistol": {
+   "Magazine": [
+    0.0,
+    -0.0104,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_04_Rifle": {
+   "Magazine": [
+    0.0,
+    -0.0104,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_19_Shotgun": {
+   "Pump": [
+    0.0,
+    0.034,
+    0.1,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_30_DoubleSaber": {
+   "Pole": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_31_LaserPistol": {
+   "Magazine": [
+    0.0,
+    -0.0104,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_32_LaserRifle": {
+   "Magazine": [
+    0.0,
+    -0.0104,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_35_PlasmaGrenade": {
+   "Grenade": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_44_FishingRod": {
+   "Float": [
+    0.0,
+    0.16,
+    0.034,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "Line": [
+    0.0,
+    0.8,
+    0.06,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_25_Smg": {
+   "Magazine": [
+    0.0,
+    -0.0104,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_20_AssaultRifle": {
+   "Magazine": [
+    0.0,
+    -0.0104,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_21_MilitaryRifle": {
+   "Magazine": [
+    0.0,
+    -0.0104,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_22_Carbine": {
+   "Magazine": [
+    0.0,
+    -0.0104,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_23_BullpupRifle": {
+   "Magazine": [
+    0.0,
+    -0.0104,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_26_RPG": {
+   "Warhead": [
+    0.0,
+    0.064,
+    0.112,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_27_Grenade": {
+   "Grenade": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_29_BeamSaber": {
+   "Blade": [
+    0.0,
+    0.064,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  }
+ }
 }

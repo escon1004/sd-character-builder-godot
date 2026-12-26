@@ -13,6 +13,13 @@ const RINGS := [0.25, 0.5]
 ## The eyes with whole irises, still without the shapes that move them. The iris is surface number iris.
 static func whole(mesh: ArrayMesh, iris: int, head: SDFaceWarp.HeadSurface) -> ArrayMesh:
 	var d := SDMeshData.read(mesh)
+	# Lids and whites lie on the face and take its roundness, also when they close; their own normals show every facet.
+	for i in d.points.size():
+		d.normals[i] = head.normal(d.points[i])
+	for s in d.shape_names.size():
+		for i in d.points.size():
+			var move := d.shape_moves[s][i]
+			d.shape_turns[s][i] = Vector3.ZERO if move == Vector3.ZERO else head.normal(d.points[i] + move) - d.normals[i]
 	var old := {}
 	for i in d.faces[iris]:
 		old[i] = true

@@ -4,7 +4,7 @@ extends Control
 ## Drawn for a height of 1080 and scaled to the window.
 
 ## The number of this tool, shown at the bottom left. Keep it the same as on the store page.
-const VERSION := "0.1.2"
+const VERSION := "0.1.3"
 
 enum Shot {BODY, FACE, FEET}
 enum {HEAD, BODY, CLOTHES, GEAR, ACT, NO_GROUP = -1}
@@ -74,6 +74,7 @@ var _scroll: ScrollContainer
 var _bars := {}                # name -> Array of buttons
 var _polygons: Label
 var _open_picker := ""
+var _lent := {}                # what the hands hold only for the motion: slot -> [now, before]
 var _dirty := false
 var _quiet := false            # keeps the slider under the pointer alive while it changes a colour
 var _file_name := ""
@@ -216,7 +217,7 @@ func _make_frame() -> void:
 	var right := Control.new()
 	right.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_put(right, _ui, Rect2(-PANEL, 0, 0, 0), Vector2(1, 0), Vector2(1, 0))
-	_bar("view", ["전신", "얼굴"], func(i: int) -> void: look(i as Shot), Rect2(-250, 44, 106, 56), Vector2(116, 0), right)
+	_bar("view", ["전신", "얼굴", "부드럽게"], _on_view, Rect2(-386, 44, 106, 56), Vector2(116, 0), right)
 	var names: Array = [SDWords.NAMES[SDWords.current()] + (" ▲" if _languages_open else " ▼")]
 	if _languages_open:
 		names.append_array(SDWords.NAMES)
@@ -251,6 +252,14 @@ func _make_frame() -> void:
 	_page.add_theme_constant_override("separation", 12)
 	_scroll.add_child(_page)
 	_bar("bottom", ["랜덤", "처음으로", "저장"], _on_bottom, Rect2(152, 988, 184, 68), Vector2(198, 0), panel)
+
+
+func _on_view(i: int) -> void:
+	if i == 2:
+		_end_merged()
+		character.vinyl = not character.vinyl
+	else:
+		look(i as Shot)
 
 
 func _on_bottom(i: int) -> void:
@@ -312,6 +321,8 @@ func open(index: int) -> void:
 	if is_tail and not was_tail and yaw == 0: yaw = TAIL_YAW
 	elif was_tail and not is_tail and yaw == TAIL_YAW: yaw = 0
 	_tab = index
+	if TABS[index][0] == NO_GROUP and _lent:
+		_play({})      # save what was chosen, not what a motion borrowed
 	if TABS[index][0] != NO_GROUP:
 		_last[TABS[index][0]] = index
 	_open_picker = ""; _message = ""; _ask_delete = false
@@ -341,6 +352,7 @@ func _rebuild() -> void:
 	for i in EXPRESSION_LABELS.size(): _paint(_bars.expression[i], SDCharacter.EXPRESSIONS[i] == character.expression)
 	for i in 2:
 		_paint(_bars.view[i], i == _shot)
+		_paint(_bars.view[2], character.vinyl)
 		_paint(_bars.gender[i], (i == 1) == character.male)
 	for i in _bars.language.size(): _paint(_bars.language[i], i > 0 and i - 1 == SDWords.current())
 	_paint(_bars.bottom[0], true)
@@ -527,25 +539,52 @@ func _picker(channel: String, now: Color) -> void:
 	show_all.call()
 
 
-# Two buttons side by side; pressing the one that plays now stops it.
+# Two buttons side by side below each heading; pressing the one that plays now stops it.
 func _motions(fight: bool) -> void:
 	_heading("동작 재생")
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 14)
-	grid.add_theme_constant_override("v_separation", 14)
-	_page.add_child(grid)
-	for m: Dictionary in character.catalog.data.motions:
-		if m.fight == fight:
-			var on: bool = character.get_motion() == m.id
-			var b := _button(m.label, Vector2(283, 68))
-			_paint(b, on, PALE)
-			b.pressed.connect(character.play_motion.bind("" if on else m.id))
-			grid.add_child(b)
-	var stop := _wide("정지", character.play_motion.bind(""))
+	var stop := _wide("정지", _play.bind({}))
 	if character.get_motion() == "":
 		stop.disabled = true
 		stop.modulate.a = 0.5
+	var grid: GridContainer
+	var group := ""
+	for m: Dictionary in character.catalog.data.motions:
+		if m.fight != fight:
+			continue
+		if not grid or m.group != group:
+			group = m.group
+			if group: _heading(group)
+			grid = GridContainer.new()
+			grid.columns = 2
+			grid.add_theme_constant_override("h_separation", 14)
+			grid.add_theme_constant_override("v_separation", 14)
+			_page.add_child(grid)
+		var on: bool = character.get_motion() == m.id
+		var b := _button(m.label, Vector2(283, 68))
+		_paint(b, on, PALE)
+		b.pressed.connect(_play.bind({} if on else m))
+		grid.add_child(b)
+
+
+# A motion with a weapon or tool gets it if the character holds nothing like it; afterwards the hands get their own things back.
+func _play(m: Dictionary) -> void:
+	for slot: String in _lent:
+		if character.get_equipped(slot) == _lent[slot][0]:
+			character.equip(slot, _lent[slot][1])
+	_lent.clear()
+	if m and m.item != "":
+		var other := "HandLeft" if m.hand == "HandRight" else "HandRight"
+		if not character.holds(m.hand, m.item) and not character.holds(other, m.item):
+			_lend(m.hand, m.item)
+			_lend(other, m.other)
+	character.play_motion(m.id if m else "")
+
+
+func _lend(slot: String, item: String) -> void:
+	var i := character.catalog.find(slot, item)
+	if i >= 0:
+		_lent[slot] = [i, character.get_equipped(slot)]
+		character.equip(slot, i)
 
 
 func _saves() -> void:

@@ -38,6 +38,8 @@ class Worn:
 	var index := -1
 	var meshes: Array[MeshInstance3D] = []
 	var fitted: SDBodyShape      # clothes that follow the build of the body
+	var names := PackedStringArray()      # of the meshes in the file
+	var lies := Transform3D.IDENTITY      # items: where on their bone
 	var full: Array[ArrayMesh] = []      # as in the file, before a hat or a slider changed them
 	var warp: SDFaceWarp
 	var eyes: Array[ArrayMesh] = []      # with whole irises: without and with the shapes that move them
@@ -48,6 +50,8 @@ class Tinted:
 	var material: ShaderMaterial
 	var channel: String
 	var original: Color
+	var surface := 0                 # solid, white of the eye, iris or see-through, the order of TOON and VINYL
+	var kind := SDVinylLook.Kind.CLOTH
 
 
 ## A character saved in the customizer. It is put on when the scene starts.
@@ -58,6 +62,21 @@ class Tinted:
 ## 0 = arms straight out, 1 = arms at the sides.
 @export_range(0, 1) var arms_down := 0.8:
 	set(v): arms_down = clampf(v, 0, 1); _apply_pose()
+
+## Hair, animal ears and tails swing after the movements of the body.
+@export var hair_swing := true:
+	set(v):
+		hair_swing = v
+		if skeleton and not v: swing.rest(); swing.settle()
+
+## Off = flat toon shades, on = a soft vinyl figure. Saved characters do not store it.
+@export var vinyl := false:
+	set(v):
+		if vinyl == v: return
+		vinyl = v
+		for t in _tinted: _dress(t)
+		if not v: _soft = null
+		changed.emit()
 
 var catalog := SDCatalog.shared()
 var skeleton: Skeleton3D
@@ -79,10 +98,17 @@ var _cut_irises := false      # for files: other programs cannot hide the iris b
 var _hat: SDHatFit
 var _own_bones := 0        # bones of the body itself, wings and tails come after them
 var _player := SDMotionPlayer.new()
+var swing := SDHairSwing.new()      ## Call swing.settle() after putting the character somewhere else.
 static var _toon: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon.gdshader")
 static var _toon_white: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_white.gdshader")
 static var _toon_iris: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_iris.gdshader")
 static var _toon_clear: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_clear.gdshader")
+static var TOON: Array[Shader] = [_toon, _toon_white, _toon_iris, _toon_clear]
+static var VINYL: Array[Shader] = [preload("res://addons/sd_character_builder/shaders/sd_vinyl.gdshader"), preload("res://addons/sd_character_builder/shaders/sd_vinyl_white.gdshader"),
+	preload("res://addons/sd_character_builder/shaders/sd_vinyl_iris.gdshader"), preload("res://addons/sd_character_builder/shaders/sd_vinyl_clear.gdshader")]
+var _soft: SDVinylLook           # only in the soft look
+var _soft_old := false           # shapes have changed since
+var _soft_box := Transform3D()
 
 
 func _ready() -> void:
@@ -105,6 +131,7 @@ func build() -> void:
 	_own_bones = skeleton.get_bone_count()
 	_player.skeleton = skeleton
 	_player.own_bones = _own_bones
+	swing.skeleton = skeleton
 	for m: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
 		if m.name == "RoundBody":
 			_torso = SDBodyShape.new(m.mesh)
@@ -220,11 +247,13 @@ func _wear(slot: String, index: int, module: Dictionary) -> void:
 		m.get_parent().remove_child(m)
 		m.transform = Transform3D.IDENTITY
 		skeleton.add_child(m)
+		w.names.append(String(m.name))
 		m.name = slot
 		m.skeleton = NodePath("..")
 		if slot in SDGear.SLOTS:      # hangs on one bone, _place_gear says how
 			m.skin = Skin.new()
 			m.skin.add_named_bind(SDGear.bone_of(slot), Transform3D.IDENTITY)
+		SDHairBones.hang(slot, m, skeleton, _own_bones, swing)
 		w.meshes.append(m)
 		w.full.append(m.mesh)
 		if slot in GARMENTS or slot == "Shoes":
@@ -244,6 +273,8 @@ func _detach(slot: String) -> void:
 		return
 	var w: Worn = _worn[slot]
 	_worn.erase(slot)
+	_soft_old = true
+	swing.remove(slot)
 	var gone := _tinted.filter(func(t: Tinted) -> bool: return t.mesh in w.meshes)
 	_tinted = _tinted.filter(func(t: Tinted) -> bool: return t.mesh not in w.meshes)
 	for m in w.meshes:
@@ -253,7 +284,7 @@ func _detach(slot: String) -> void:
 	gone.clear()
 
 
-# Tails and wings bring bones of their own.
+# Tails, wings and long hair bring bones of their own. Other parts use the same names for bones in other places.
 func _adopt_bones(from: Skeleton3D) -> void:
 	for i in from.get_bone_count():
 		var n := from.get_bone_name(i)
@@ -263,7 +294,7 @@ func _adopt_bones(from: Skeleton3D) -> void:
 			var p := from.get_bone_parent(i)
 			if p >= 0:
 				skeleton.set_bone_parent(b, skeleton.find_bone(from.get_bone_name(p)))
-		elif not (n.begins_with("Tail_") or "Wing" in n):
+		elif b < _own_bones:
 			continue
 		skeleton.set_bone_rest(b, from.get_bone_rest(i))
 		skeleton.reset_bone_pose(b)
@@ -376,6 +407,7 @@ func _fit_hat(slot: String) -> void:
 			continue
 		var w: Worn = _worn[near]
 		var hidden := hidden_by_hat(near)
+		swing.hold(near, hidden or room != null)
 		for i in w.meshes.size():
 			w.meshes[i].visible = not hidden
 			if near in HAIR_SLOTS:
@@ -399,6 +431,7 @@ func _grow_hat() -> void:
 			full = maxf(full, _shapes.get(slot + "VolumeUp", 0.0))
 	var size: float = 1 + hat.get("grow", 0.0) * full
 	var w: Worn = _worn.Hat
+	_soft_old = true
 	for i in w.meshes.size():
 		w.meshes[i].mesh = w.full[i] if size <= 1 else SDHatFit.grow(w.full[i], _vector(hat.pivot), size)
 
@@ -466,20 +499,34 @@ func _apply_pose() -> void:
 		_turn(side + "Foot", Basis(Vector3.UP, x * deg_to_rad(_body_value("Body_Ankles") * 25)) * Basis(Vector3.RIGHT, deg_to_rad(shoes.get("foot_pitch", 0.0))), Vector3.ZERO)
 	_bend_wings()
 	_bend_tail()
-	_player.held = _held()
+	_update_held()
 	_player.close_hands()
 	_player.standing.clear()
 	for n: String in ["Left_Foot", "Right_Foot"]:
 		_player.standing[n] = skeleton.get_bone_pose_rotation(skeleton.find_bone(n))
 
 
-# What the hands hold and how it lies there.
-func _held() -> Dictionary:
-	var list := {}
+# What the hands hold, how it lies there and which of its parts motions can move.
+func _update_held() -> void:
+	_player.held = {}
+	_player.parts = {}
 	for slot: String in ["HandLeft", "HandRight"]:
-		if _worn.has(slot):
-			list[slot] = [worn_id(slot), _worn[slot].meshes[0].skin.get_bind_pose(0)]
-	return list
+		if not _worn.has(slot):
+			continue
+		var w: Worn = _worn[slot]
+		var module: Dictionary = catalog.modules(slot)[w.index]
+		var places: Dictionary = catalog.data.get("item_parts", {}).get(module.id, {})
+		_player.held[slot] = [module.id, w.lies, module.get("motions_of", "")]
+		_player.parts[slot] = {}
+		for i in w.meshes.size():
+			if places.has(w.names[i]):
+				var p: Array = places[w.names[i]]
+				_player.parts[slot][w.names[i]] = [w.meshes[i].skin, Transform3D(Basis(Quaternion(p[3], p[4], p[5], p[6]).normalized()), Vector3(p[0], p[1], p[2]))]
+
+
+## Whether that hand holds the item, or one that is held in the same way: one rifle is held like another.
+func holds(slot: String, id: String) -> bool:
+	return _player.holds(slot, id)
 
 
 ## The gear slot a mesh belongs to, "" for body, hair and clothes.
@@ -559,6 +606,10 @@ func motion_length() -> float:
 
 func _process(delta: float) -> void:
 	_player.step(delta)
+	if hair_swing:
+		swing.step(delta)
+	if vinyl and _body:
+		_step_look()
 
 
 # Turns and moves a bone in the space of the character.
@@ -586,14 +637,13 @@ func _set_up_materials(m: MeshInstance3D, slot: String) -> void:
 		var c := src.albedo_color if src else Color.WHITE
 		c.a = 1.0
 		var clear := name.begins_with("Blush") or name == "WingMembrane" or name == "HatVisor"
-		var unlit := clear or _is_iris(name) or name in ["Sclera", "EyeBrowAndlash", "EyeBrow", "EyelidLine"] or name.begins_with("Mouth")
+		var unlit := clear or _is_iris(name) or name in ["Sclera", "EyeBrowAndlash", "EyeBrow", "EyelidLine"] or name.begins_with("Mouth") or name.begins_with("GearGlow")
 		if _is_iris(name): c = Color.WHITE
 		if name.begins_with("Blush"): c.a = 0.62
 		if name == "WingMembrane": c.a = 0.6
 		if name == "HatVisor": c.a = 0.17
 		var mat := ShaderMaterial.new()
 		mat.resource_name = name
-		mat.shader = _toon_clear if clear else _toon_iris if _is_iris(name) else _toon_white if name == "Sclera" else _toon
 		if _is_iris(name):
 			mat.render_priority = -1      # under the blush and the glass of a helmet
 		mat.set_shader_parameter("unlit", 1.0 if unlit else 0.0)
@@ -609,7 +659,74 @@ func _set_up_materials(m: MeshInstance3D, slot: String) -> void:
 			m.set_surface_override_material(i, mat)
 		var t := Tinted.new()
 		t.mesh = m; t.material = mat; t.channel = _channel_of(name, slot); t.original = c
+		t.surface = 3 if clear else 2 if _is_iris(name) else 1 if name == "Sclera" else 0
+		t.kind = SDVinylLook.kind_of(name, worn_id(slot) if slot != "" else "")
+		_dress(t)
 		_tinted.append(t)
+
+
+static func is_clear(m: ShaderMaterial) -> bool:
+	return m.shader == TOON[3] or m.shader == VINYL[3]
+
+
+func _dress(t: Tinted) -> void:
+	t.material.shader = (VINYL if vinyl else TOON)[t.surface]
+	if vinyl: t.material.set_shader_parameter("made_of", float(t.kind))
+	_soft_old = true
+
+
+## Works out anew what hair, hat and chin throw their shade on. Happens by itself while the character is processed; null in the toon look.
+func refresh_look(wait := true) -> SDVinylLook:
+	if not vinyl or not _body:
+		return null
+	if _soft == null:
+		_soft = SDVinylLook.new()
+	if _soft_old:
+		_soft_old = false
+		var head := []
+		var around := []
+		var eyes := []
+		for m: MeshInstance3D in _body.find_children("Head_Base", "MeshInstance3D", true, false):
+			head.append_array(SDVinylLook.shape_of(m))
+		for slot: String in _worn:
+			if slot in HAIR_SLOTS or slot == "Hat":
+				for m: MeshInstance3D in _worn[slot].meshes:
+					if m.visible: around.append_array(SDVinylLook.shape_of(m))
+		if _worn.has("Eyes"):
+			eyes = SDVinylLook.shape_of(_worn.Eyes.meshes[0], SDVinylLook.LASH)
+		_soft.start(head, around, eyes)
+	if wait:
+		_soft.finish()
+		_hand_shade()
+	return _soft
+
+
+# Hats and hair ties would lie in the shade they throw themselves.
+func _takes_shade(t: Tinted) -> bool:
+	return not t.channel.begins_with("Hat/") and t.channel != "HairTie"
+
+
+func _hand_shade() -> void:
+	_soft_box = SDVinylLook.box_of(skeleton)
+	for t in _tinted:
+		var on := _takes_shade(t)
+		t.material.set_shader_parameter("contact", 1.0 if on else 0.0)
+		if on:
+			t.material.set_shader_parameter("contact_map", _soft.volume)
+			t.material.set_shader_parameter("head_box", Projection(_soft_box))
+
+
+func _step_look() -> void:
+	if _soft_old and (_soft == null or not _soft.busy()):
+		refresh_look(false)
+	if _soft.poll():
+		_hand_shade()
+	elif _soft.volume:
+		var now := SDVinylLook.box_of(skeleton)      # moves with the head
+		if not now.is_equal_approx(_soft_box):
+			_soft_box = now
+			for t in _tinted:
+				if _takes_shade(t): t.material.set_shader_parameter("head_box", Projection(now))
 
 
 func _own_shape(mesh: Mesh) -> SDBodyShape:
@@ -804,7 +921,8 @@ func _apply_shapes(slot: String, reshape := true) -> void:
 		var lies := SDGear.place(skeleton, slot, catalog.modules(slot)[_worn[slot].index], func(key: String) -> float: return get_shape(slot, key))
 		for m: MeshInstance3D in _worn[slot].meshes:
 			m.skin.set_bind_pose(0, lies)
-		_player.held = _held()
+		_worn[slot].lies = lies
+		_update_held()
 	for m: MeshInstance3D in _worn[slot].meshes:
 		for p: Array in SHAPE_PAIRS:
 			var v := get_shape("HairTail" if slot == "HairTie" else slot, p[1])
@@ -815,6 +933,7 @@ func _apply_shapes(slot: String, reshape := true) -> void:
 				_set_weight(m, x, 1.0 if x == expression else 0.0)
 		if slot == "Eyes":
 			SDIris.look(m, get_look())
+	if reshape: _soft_old = true
 
 
 static func _set_weight(m: MeshInstance3D, shape: String, value: float) -> void:

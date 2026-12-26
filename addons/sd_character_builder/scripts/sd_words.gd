@@ -368,12 +368,9 @@ U자|U shape|U形|U字
 맞기|Get hit|受击|被弾
 권총 조준|Aim pistol|手枪瞄准|ピストルを構える
 권총 쏘기|Shoot pistol|手枪射击|ピストルを撃つ
-소총 조준|Aim rifle|步枪瞄准|ライフルを構える
-소총 쏘기|Shoot rifle|步枪射击|ライフルを撃つ
 검|Sword|剑|剣
 방패|Shield|盾牌|盾
 권총|Pistol|手枪|ピストル
-소총|Rifle|步枪|ライフル
 칼날|Blade|剑刃|刃
 손잡이|Grip|握把|グリップ
 장식|Ornament|装饰|飾り
@@ -498,4 +495,224 @@ GLB로 내보내기|Export as GLB|导出为GLB|GLBで書き出す
 접힌 단과 양말|Cuffs and socks|翻边和袜子|折り返しと靴下
 허리띠와 끈|Belt and laces|腰带和系带|ベルトとひも
 깃|Collar|衣领|襟
+라이플 조준|Aim rifle|步枪瞄准|ライフルを構える
+라이플 쏘기|Shoot rifle|步枪射击|ライフルを撃つ
+이동|Moving|移动|移動
+쉬기와 생활|Daily life|日常生活|休息と生活
+인사와 감정|Greetings and feelings|问候和情绪|あいさつと感情
+춤|Dances|舞蹈|ダンス
+작업|Work|工作|作業
+검과 방패|Sword and shield|剑和盾|剣と盾
+도끼와 망치|Axe and hammer|斧和锤|斧とハンマー
+창과 낫|Spear and scythe|长枪和镰刀|槍と大鎌
+지팡이와 마법|Staff and magic|法杖和魔法|杖と魔法
+활과 석궁|Bow and crossbow|弓和弩|弓とクロスボウ
+권총과 서브머신건|Pistol and SMG|手枪和冲锋枪|ピストルとサブマシンガン
+라이플과 샷건|Rifle and shotgun|步枪和霰弹枪|ライフルとショットガン
+로켓과 수류탄|Rocket and grenade|火箭筒和手榴弹|ロケットと手榴弾
+맨손|Bare hands|徒手|素手
+피하기와 쓰러지기|Dodging and falling|闪避和倒地|回避と転倒
+댄스|Dance|舞蹈|ダンス
+뒤로 걷기|Walk backward|后退走|後ろ歩き
+왼쪽으로 걷기|Walk left|向左走|左へ歩く
+오른쪽으로 걷기|Walk right|向右走|右へ歩く
+지친 걸음|Tired walk|疲惫行走|疲れた歩き
+살금살금|Sneak|蹑手蹑脚|忍び足
+깡충깡충 뛰기|Skip|蹦蹦跳跳|スキップ
+전력 질주|Sprint|全力冲刺|全力疾走
+닌자 달리기|Ninja run|忍者跑|忍者走り
+숙이고 있기|Crouch|弯腰待机|かがんで待つ
+숙여서 걷기|Crouch walk|弯腰行走|かがんで歩く
+포복|Crawl|匍匐前进|ほふく前進
+수영|Swim|游泳|泳ぐ
+물에 떠 있기|Tread water|踩水|立ち泳ぎ
+사다리 오르기|Climb a ladder|爬梯子|はしごを登る
+밀기|Push|推|押す
+슬라이딩|Slide|滑铲|スライディング
+떨어지기|Fall|下落|落ちる
+두리번거리기|Look around|四处张望|見回す
+줍기|Pick up|捡东西|拾う
+먹기|Eat|吃东西|食べる
+마시기|Drink|喝东西|飲む
+쪼그리기|Squat|蹲下|しゃがむ
+바닥에 앉기|Sit on the ground|坐在地上|床に座る
+의자에 앉기|Sit on a chair|坐椅子|椅子に座る
+무릎 꿇고 앉기|Kneel|跪坐|正座
+누워 자기|Sleep|躺着睡觉|寝る
+기지개 켜기|Stretch|伸懒腰|伸びをする
+허리 숙여 인사|Bow politely|鞠躬|おじぎ
+경례|Salute|敬礼|敬礼
+박수|Clap|鼓掌|拍手
+환호|Cheer|欢呼|歓声をあげる
+이야기하기|Chat|聊天|おしゃべり
+끄덕이기|Nod|点头|うなずく
+고개 젓기|Shake head|摇头|首を振る
+어깨 으쓱|Shrug|耸肩|肩をすくめる
+가리키기|Point|指向前方|指さす
+이리 오라고 손짓|Beckon|招手叫人|手招き
+생각하기|Think|思考|考える
+웃기|Laugh|大笑|笑う
+울기|Cry|哭泣|泣く
+화내기|Get angry|生气|怒る
+깜짝 놀라기|Jump in surprise|吓一跳|びっくりする
+부끄러워하기|Be shy|害羞|照れる
+싹싹 빌기|Beg|求饶|手を合わせて頼む
+추위에 떨기|Shiver|冷得发抖|寒さに震える
+허리에 손|Hands on hips|双手叉腰|腰に手
+브이|V sign|比耶|ピース
+손 하트|Heart hands|双手比心|手でハート
+손 키스|Blow a kiss|飞吻|投げキッス
+한 바퀴 돌기|Spin around|转一圈|くるっと回る
+대장장이 망치질|Smithing|打铁|鍛冶
+곡괭이질|Mining|挖矿|つるはしで掘る
+나무 베기|Chop wood|砍树|木を切る
+괭이질|Hoeing|锄地|くわで耕す
+물 주기|Watering|浇水|水やり
+씨 뿌리기|Sowing|播种|種まき
+나물 캐기|Gathering|采集|山菜採り
+낚싯대 던지기|Cast the line|抛竿|竿を振る
+낚시하기|Fishing|钓鱼|釣りをする
+낚아 올리기|Reel in|钓起来|釣り上げる
+짐 들고 걷기|Carry a load|搬东西走|荷物を運ぶ
+상자 열기|Open a chest|打开箱子|箱を開ける
+3연속 베기|Three slashes|三连斩|三連斬り
+내려치기|Overhead slash|下劈|振り下ろし
+회전 베기|Spinning slash|回旋斩|回転斬り
+검으로 막기|Sword block|用剑格挡|剣で防ぐ
+쳐내고 반격|Parry and strike|弹开反击|弾いて反撃
+방패 치기|Shield bash|盾击|盾で殴る
+빔 세이버 켜기|Ignite beam saber|启动光束军刀|ビームサーベル起動
+단검 자세|Dagger stance|匕首架势|短剣の構え
+단검 찌르기|Dagger stab|匕首突刺|短剣で突く
+단검 연속 공격|Dagger combo|匕首连击|短剣の連続攻撃
+대검 자세|Greatsword stance|大剑架势|大剣の構え
+대검 휘두르기|Greatsword swing|挥动大剑|大剣を振る
+대검 내려찍기|Greatsword smash|大剑下劈|大剣を振り下ろす
+대검 회전 베기|Greatsword spin|大剑回旋斩|大剣の回転斬り
+카타나 자세|Katana stance|武士刀架势|刀の構え
+카타나 베기|Katana slash|武士刀挥砍|刀で斬る
+발도 베기|Draw and slash|拔刀斩|居合斬り
+도끼 자세|Axe stance|斧头架势|斧の構え
+도끼 내려찍기|Axe chop|斧头下劈|斧を振り下ろす
+도끼 휘두르기|Axe swing|挥动斧头|斧を振る
+망치 메기|Shoulder hammer|扛起战锤|ハンマーを担ぐ
+망치 내려찍기|Hammer smash|战锤下砸|ハンマーを振り下ろす
+망치 휘두르기|Hammer swing|挥动战锤|ハンマーを振る
+창 자세|Spear stance|长枪架势|槍の構え
+창 찌르기|Spear thrust|长枪突刺|槍で突く
+창 휘두르기|Spear sweep|长枪横扫|槍を振る
+창 돌리기|Spear spin|旋转长枪|槍を回す
+큰 낫 베기|Scythe reap|镰刀收割|大鎌で刈る
+지팡이 짚기|Lean on staff|拄着法杖|杖をつく
+지팡이 마법|Staff magic|法杖施法|杖の魔法
+지팡이 들어 올리기|Raise staff|高举法杖|杖を掲げる
+요술봉 마법|Wand magic|魔法棒施法|ステッキの魔法
+맨손 마법|Hand magic|徒手施法|素手の魔法
+활 자세|Bow stance|持弓架势|弓の構え
+활 겨누기|Aim bow|拉弓瞄准|弓を引く
+활 쏘기|Shoot bow|射箭|弓を射る
+석궁 조준|Aim crossbow|弩瞄准|クロスボウを構える
+석궁 쏘기|Shoot crossbow|弩射击|クロスボウを撃つ
+권총 장전|Reload pistol|手枪换弹|ピストルをリロード
+라이플 내려 들기|Lower rifle|放低步枪|ライフルを下げる
+라이플 연사|Rifle burst|步枪连射|ライフル連射
+라이플 장전|Reload rifle|步枪换弹|ライフルをリロード
+샷건 조준|Aim shotgun|霰弹枪瞄准|ショットガンを構える
+샷건 쏘기|Shoot shotgun|霰弹枪射击|ショットガンを撃つ
+서브머신건 조준|Aim SMG|冲锋枪瞄准|サブマシンガンを構える
+서브머신건 연사|SMG burst|冲锋枪连射|サブマシンガン連射
+서브머신건 장전|Reload SMG|冲锋枪换弹|サブマシンガンをリロード
+로켓 조준|Aim launcher|火箭筒瞄准|ロケットを構える
+로켓 쏘기|Fire launcher|火箭筒发射|ロケットを撃つ
+수류탄 던지기|Throw grenade|投掷手榴弹|手榴弾を投げる
+맨손 자세|Fist stance|徒手架势|素手の構え
+원투 펀치|One-two punch|左右连拳|ワンツーパンチ
+어퍼컷|Uppercut|上勾拳|アッパーカット
+발차기|Front kick|前踢|前蹴り
+돌려차기|Roundhouse kick|回旋踢|回し蹴り
+맨손 막기|Arm block|徒手格挡|腕で防ぐ
+구르기|Roll|翻滚|転がる
+뒤로 피하기|Dodge back|后撤闪避|後ろに避ける
+넘어졌다 일어나기|Fall and get up|倒地起身|倒れて起きる
+뒤로 쓰러지기|Fall backward|向后倒下|後ろに倒れる
+앞으로 쓰러지기|Fall forward|向前倒下|前に倒れる
+어지러움|Dizzy|头晕|ふらふら
+라이플|Rifle|步枪|ライフル
+단검|Dagger|匕首|短剣
+대검|Greatsword|大剑|大剣
+카타나|Katana|武士刀|刀
+도끼|Axe|斧头|斧
+철퇴|Mace|钉头锤|メイス
+전투 망치|War hammer|战锤|ウォーハンマー
+창|Spear|长枪|槍
+큰 낫|Scythe|镰刀|大鎌
+지팡이|Staff|法杖|杖
+요술봉|Magic wand|魔法棒|魔法のステッキ
+활|Bow|弓|弓
+화살|Arrow|箭|矢
+석궁|Crossbow|弩|クロスボウ
+둥근 방패|Round shield|圆盾|丸盾
+어설트 라이플|Assault rifle|突击步枪|アサルトライフル
+군용 라이플|Military rifle|军用步枪|軍用ライフル
+카빈 라이플|Carbine|卡宾枪|カービン
+불펍 라이플|Bullpup rifle|无托步枪|ブルパップライフル
+불펍 서브머신건|Bullpup SMG|无托冲锋枪|ブルパップSMG
+서브머신건|Submachine gun|冲锋枪|サブマシンガン
+샷건|Shotgun|霰弹枪|ショットガン
+RPG 런처|RPG launcher|RPG火箭筒|RPGランチャー
+수류탄|Grenade|手榴弹|手榴弾
+화살통|Quiver|箭袋|矢筒
+빔 세이버|Beam saber|光束军刀|ビームサーベル
+쌍날 빔 세이버|Double beam saber|双刃光束军刀|両刃ビームサーベル
+빔 세이버 손잡이|Beam saber (off)|光束军刀（关闭）|ビームサーベル（オフ）
+레이저 권총|Laser pistol|激光手枪|レーザーピストル
+레이저 라이플|Laser rifle|激光步枪|レーザーライフル
+빔 캐논|Beam cannon|光束炮|ビームキャノン
+에너지 방패|Energy shield|能量盾|エネルギーシールド
+플라즈마 수류탄|Plasma grenade|等离子手雷|プラズマグレネード
+죽창|Bamboo spear|竹枪|竹槍
+청룡언월도|Green Dragon glaive|青龙偃月刀|青龍偃月刀
+방천화극|Crescent halberd|方天画戟|方天画戟
+장팔사모|Serpent spear|丈八蛇矛|蛇矛
+대장장이 망치|Smith's hammer|铁匠锤|鍛冶ハンマー
+집게와 달군 쇠|Tongs and hot iron|铁钳和热铁|火ばさみと熱い鉄
+곡괭이|Pickaxe|镐|つるはし
+괭이|Hoe|锄头|くわ
+낚싯대|Fishing rod|钓鱼竿|釣り竿
+물뿌리개|Watering can|洒水壶|じょうろ
+자루|Handle|柄|柄
+쇠 부분|Iron parts|铁质部分|鉄の部分
+손잡이 무늬|Grip pattern|握把花纹|グリップの模様
+망치 머리|Hammer head|锤头|ハンマーの頭
+창날|Spearhead|枪头|穂先
+술|Tassel|枪缨|房飾り
+이음쇠|Fitting|连接件|継ぎ手
+별|Star|星星|星
+활대|Limbs|弓臂|弓幹
+시위|String|弓弦|弦
+화살촉|Arrowhead|箭头|矢じり
+화살대|Shaft|箭杆|矢柄
+화살깃|Feathers|箭羽|矢羽
+무늬|Pattern|花纹|模様
+탄약|Shells|弹药|弾薬
+탄창|Magazine|弹匣|マガジン
+손잡이와 개머리판|Grips and stock|握把和枪托|グリップとストック
+탄두|Warhead|弹头|弾頭
+안전핀|Pin|保险销|安全ピン
+광선|Beam|光束|ビーム
+광선 가운데|Beam core|光束中心|ビームの芯
+대나무|Bamboo|竹子|竹
+마디|Joints|竹节|節
+잘린 면|Cut end|切口|切り口
+손잡이 끈|Grip cord|握把绳|握りのひも
+자루와 용 무늬|Shaft and dragon|长柄和龙纹|柄と龍の模様
+달군 쇠|Hot iron|烧红的铁|熱した鉄
+찌|Float|浮漂|ウキ
+몸통|Can body|壶身|本体
+꼭지|Spout|喷头|注ぎ口
+부드럽게|Soft look|柔和质感|ソフト
+프리팹으로 저장|Save as prefab|保存为预制体|プレハブとして保存
+합쳐서 프리팹으로 저장|Save as merged prefab|合并后保存为预制体|まとめてプレハブとして保存
+프리팹: {0}|Prefab: {0}|预制体：{0}|プレハブ：{0}
+FBX로 내보내기|Export as FBX|导出为FBX|FBXで書き出す
 """

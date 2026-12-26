@@ -38,6 +38,7 @@ func _run() -> void:
 	camera.position = Vector3(0, 0.74, 1.9)
 	view.add_child(camera)
 	var c := SDCharacter.new()
+	c.hair_swing = false      # pictures of the same moment; check_hair.gd looks at the swinging
 	view.add_child(c)
 	await process_frame
 	var failed := 0

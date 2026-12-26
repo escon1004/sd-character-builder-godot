@@ -7,7 +7,8 @@ import yaml
 
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
 SLOTS = "HairBase HairFront HairBack HairTail Eyes Mouth Blush EarSide EarTop Horn Wing EyeBrow Tail HairTie Inner Shoes HairSide HairExtra Upper Lower Hands Hat HandLeft HandRight Back Waist".split()
-LEAVE_OUT = ("Modern_21_", "Modern_22_", "Modern_23_", "Ears_13_Headset", "HairTie_02")          # not for release
+NOT_YET = ("Hat_10_Ballistic", "Hat_11_Ballistic")      # come down over the ears, which this version cannot cut off yet
+LEAVE_OUT = ("Modern_21_", "Modern_22_", "Modern_23_", "Ears_13_Headset", "HairTie_02", *NOT_YET)          # not for release
 
 files = {}
 for m in src.rglob("*.meta"):
@@ -52,6 +53,7 @@ def module(m, slot):
     if slot in SLOTS[22:]:
         t = m["gearTurn"]
         o["gear_move"] = vec(m["gearMove"]); o["gear_turn"] = [num(t["x"]), -num(t["y"]) + 0.0, -num(t["z"]) + 0.0]
+        if m["motionsOf"]: o["motions_of"] = m["motionsOf"]
     if m["covers"].strip(): o["unity_covers"] = len(m["covers"].strip()) // 8      # only a check for the converter
     return o
 
@@ -61,6 +63,7 @@ def support(m):      # where the free hand goes on a gun
 
 slots = []
 for s in cat["slots"]:
+    if int(s["id"]) >= len(SLOTS): print("unknown slot left out:", s["label"]); continue
     name = SLOTS[int(s["id"])]
     mods = [module(m, name) for m in s["modules"] if not m["id"].startswith(LEAVE_OUT)]
     if not mods: print("empty slot left out:", name); continue
@@ -75,11 +78,14 @@ result = {
     "irises": [{"label": i["label"], "texture": texture(i["texture"]), "swatch": color(i["swatch"])} for i in cat["irises"]],
     "pupils": [{"id": p["id"], "label": p["label"], "textures": [texture(t) for t in p["textures"]]} for p in cat["pupils"]],
     "textures": {t["material"]: texture(t["texture"]) for t in cat["textures"]},
-    "motions": [{"id": m["id"], "label": m["label"], "clip": asset(m["clip"]).stem, "fight": m["fight"] == "1", "item": m["item"] or "", "hand": SLOTS[int(m["hand"])], **support(m), "flap_time": num(m["flapTime"]), "flap_angle": num(m["flapAngle"])} for m in cat["motions"]],
+    "motions": [{"id": m["id"], "label": m["label"], "group": m["group"], "fight": m["fight"] == "1", "item": m["item"] or "", "other": m["other"] or "", "hand": SLOTS[int(m["hand"])], **support(m), "flap_time": num(m["flapTime"]), "flap_angle": num(m["flapAngle"])} for m in cat["motions"]],
 }
 # What convert_models.py found out stays, so that only new parts need converting.
 if (out / "catalog.json").exists():
-    old = {m["id"]: m for s in json.loads((out / "catalog.json").read_text(encoding="utf-8"))["slots"] for m in s["modules"]}
+    before = json.loads((out / "catalog.json").read_text(encoding="utf-8"))
+    old = {m["id"]: m for s in before["slots"] for m in s["modules"]}
+    items = {m["id"] for s in slots if s["id"] in SLOTS[22:] for m in s["modules"]}
+    result["item_parts"] = {k: v for k, v in before.get("item_parts", {}).items() if k in items}
     for s in slots:
         for m in s["modules"]:
             if m["id"] in old and "unity_covers" not in old[m["id"]]:

@@ -94,6 +94,18 @@ func _run() -> void:
 	await _press("동작")
 	await _press("걷기"); _check("walk", c.get_motion() != "")
 	await _press("정지"); _check("stop", c.get_motion() == "")
+	# A motion lends its item and gives back what was held before.
+	await _press("전투")
+	await _press("활 쏘기"); _check("bow lent", c.worn_id("HandLeft") == "Gear_15_Bow" and c.worn_id("HandRight") == "Gear_16_Arrow" and c.get_motion() == "Bow_Shoot")
+	await _shot("fight")
+	await _press("정지"); _check("own things back", c.worn_id("HandLeft") == "Gear_02_Shield" and c.worn_id("HandRight") == "Gear_01_Sword")
+	await _press("베기"); _check("own sword used", c._player.held.HandRight[0] == "Gear_01_Sword" and app._lent.is_empty())
+	await _press("베기"); _check("pressing again stops", c.get_motion() == "")
+	await _press("수류탄 던지기"); _check("grenade lent", c.worn_id("HandRight") == "Gear_27_Grenade")
+	await _press("저장"); _check("nothing lent is saved", c.worn_id("HandRight") == "Gear_01_Sword" and c.get_motion() == "")
+	await _press("동작")
+	await _press("부드럽게"); _check("soft look", c.vinyl); await _frames(60); await _shot("soft")
+	await _press("부드럽게"); _check("toon again", not c.vinyl)
 	for wear: Array in [["Upper", "Modern_02_Hoodie_Upper"], ["Lower", "Modern_04_Jeans_Lower"], ["Shoes", "Shoes_01_Sneaker"]]: c.equip_id(wear[0], wear[1])
 	var top := c.get_equipped("Upper")
 	for i in 8:

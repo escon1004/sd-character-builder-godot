@@ -11,7 +11,7 @@ const LOOKS := {
 	"knight": {"male": true, "wear": {"HairFront": "HairFront_06_Messy", "HairBack": "HairBack_09_SpikyLayers", "Eyes": "Eyes_03_Sharp", "EyeBrow": "Brows_03_Sharp", "Mouth": "Mouth_03_Sharp", "Upper": "Fantasy_01_Plate_Upper", "Lower": "Fantasy_01_Plate_Lower", "Shoes": "Fantasy_01_Plate_Feet", "Hands": "Fantasy_01_Plate_Hands", "HandRight": "Gear_01_Sword", "HandLeft": "Gear_02_Shield"}, "hair": "c84f3a", "iris": 3},
 }
 # picture, look, page, motion, part of the motion
-const SCREENS := [["1_hair", "school", "헤어"], ["2_hats", "witch", "모자"], ["3_eyes", "hoodie", "눈"], ["4_ears", "elf", "귀"], ["5_body", "knight", "몸"], ["6_motions", "hoodie", "일상", "Dance_01", 0.05], ["7_combat", "knight", "전투", "Sword_Slash", 0.45], ["8_save", "school", "저장"], ["9_gear", "knight", "오른손"]]
+const SCREENS := [["1_hair", "school", "헤어"], ["2_hats", "witch", "모자"], ["3_eyes", "hoodie", "눈"], ["4_ears", "elf", "귀"], ["5_body", "knight", "몸"], ["6_motions", "hoodie", "일상", "Dance_01", 0.05], ["7_combat", "knight", "전투", "Sword_Slash", 0.7], ["8_save", "school", "저장"], ["9_gear", "knight", "오른손"]]
 
 
 func _initialize() -> void:

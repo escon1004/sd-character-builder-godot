@@ -255,7 +255,7 @@ func _material(m: ShaderMaterial) -> int:
 	var l := c.srgb_to_linear()
 	pbr.baseColorFactor = [l.r, l.g, l.b, c.a]
 	var made := {"name": label, "doubleSided": true, "pbrMetallicRoughness": pbr}
-	if m.shader == SDCharacter._toon_clear: made.alphaMode = "BLEND"
+	if SDCharacter.is_clear(m): made.alphaMode = "BLEND"
 	if m.get_shader_parameter("unlit") > 0.5: made.extensions = {"KHR_materials_unlit": {}}
 	_materials.append(made)
 	_known[key] = _materials.size() - 1
