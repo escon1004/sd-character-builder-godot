@@ -1155,4 +1155,15 @@ FBX로 내보내기|Export as FBX|导出为FBX|FBXで書き出す
 로마 투창|Roman javelin|罗马标枪|ローマの投げ槍
 로마 사각방패|Roman shield|罗马方盾|ローマの大盾
 돌날|Stone blade|石刃|石の刃
+좀비|Zombie|僵尸|ゾンビ
+좀비로 만들기|Make a zombie|变成僵尸|ゾンビにする
+원래대로|Back to normal|恢复原样|元に戻す
+헤진 옷|Worn-out clothes|破旧衣服|ボロボロの服
+헤진 정도|Wear|破旧程度|ボロボロ具合
+풀린 눈|Dead eyes|呆滞的眼睛|うつろな目
+눈동자 따로 보기|Eyes apart|双眼分离|目の向きのずれ
+좀비 서기|Zombie stand|僵尸站立|ゾンビ立ち
+좀비 걷기|Zombie walk|僵尸行走|ゾンビ歩き
+좀비 할퀴기|Zombie claw|僵尸抓击|ゾンビひっかき
+좀비 달려들기|Zombie lunge|僵尸扑咬|ゾンビ飛びかかり
 """

@@ -1,9 +1,9 @@
 class_name SDIris
 extends RefCounted
 ## Makes the irises whole and lets them move. In the files they are cut off where the lids begin; here each becomes a full disc,
-## and the shaders show it only on the white of the eye. Four blend shapes move both irises along the skin of the face.
+## and the shaders show it only on the white of the eye. Five blend shapes move both irises along the skin of the face.
 
-const LOOKS: PackedStringArray = ["LookLeft", "LookRight", "LookUp", "LookDown"]      # left and right of the character
+const LOOKS: PackedStringArray = ["LookLeft", "LookRight", "LookUp", "LookDown", "LookApart"]      # left and right of the character; apart = the right eye out and up, the left one out and down
 const REACH := Vector2(0.022, 0.017)      # metres at the end of the sliders
 const HEIGHT := 0.0032                    # above the skin; the white of the eye lies at 0.002, the lashes higher
 const CORNERS := 32
@@ -60,19 +60,21 @@ static func add_looks(d: SDMeshData, iris: int, head: SDFaceWarp.HeadSurface) ->
 	for i in d.faces[iris]:
 		points[i] = head.unroll(d.points[i])
 	for s in LOOKS.size():
-		var way: Vector2 = [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP][s] * REACH      # Vector2.DOWN is +y
+		var way: Vector2 = [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP, Vector2(0.75, -0.35)][s] * REACH      # Vector2.DOWN is +y
 		var moves := PackedVector3Array()
 		var turns := PackedVector3Array()
 		moves.resize(d.points.size()); turns.resize(d.points.size())
 		for i: int in points:
-			moves[i] = head.roll(points[i] + Vector3(way.x, way.y, 0)) - d.points[i]
+			var to := -way if s == 4 and d.points[i].x < 0 else way
+			moves[i] = head.roll(points[i] + Vector3(to.x, to.y, 0)) - d.points[i]
 		d.shape_names.append(LOOKS[s]); d.shape_moves.append(moves); d.shape_turns.append(turns)
 
 
-## Shows a look: x -1 to 1 = to the right or left of the character, y -1 to 1 = down or up.
-static func look(m: MeshInstance3D, to: Vector2) -> void:
-	var weights := [maxf(0, to.x), maxf(0, -to.x), maxf(0, to.y), maxf(0, -to.y)]
+## Shows a look: x -1 to 1 = to the right or left of the character, y -1 to 1 = down or up; apart from 0 to 1, below 0 = as it is.
+static func look(m: MeshInstance3D, to: Vector2, apart := -1.0) -> void:
+	var weights := [maxf(0, to.x), maxf(0, -to.x), maxf(0, to.y), maxf(0, -to.y), apart]
 	for s in LOOKS.size():
+		if weights[s] < 0: continue
 		var i := m.find_blend_shape_by_name(LOOKS[s])
 		if i >= 0:
 			m.set_blend_shape_value(i, weights[s])

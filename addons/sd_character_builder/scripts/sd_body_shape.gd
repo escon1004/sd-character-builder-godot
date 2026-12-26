@@ -22,6 +22,18 @@ var _first: PackedInt32Array = []             # number of the first point of eac
 var _materials: Array[Material] = []
 var _tuck := PackedVector3Array()
 var _build := {}
+var _cloth := PackedFloat32Array()      # where each point lies on the body, for worn-out clothes
+
+# Where worn-out clothes tear: middle, half size, side (0 front, 1 back, 2 top of the arms). x to the right of the character. The same list is in sd_worn.gdshaderinc.
+const TEARS := [
+	[0.058, 0.235, 0.034, 0.022, 0], [-0.064, 0.318, 0.028, 0.013, 0], [-0.056, 0.165, 0.030, 0.016, 0], [0.066, 0.130, 0.020, 0.010, 0],
+	[0.062, 0.500, 0.034, 0.016, 0], [-0.105, 0.030, 0.030, 0.018, 2], [0.185, 0.030, 0.032, 0.015, 2], [-0.215, 0.030, 0.026, 0.013, 2],
+	[-0.045, 0.565, 0.036, 0.014, 1], [0.060, 0.285, 0.030, 0.014, 1], [-0.060, 0.200, 0.028, 0.015, 1], [0.040, 0.490, 0.026, 0.011, 1],
+	[-0.160, 0.600, 0.026, 0.012, 1],
+]
+const SLEEVE := 0.105
+const FRAYED := 0.055
+const CLOTH_FORMAT := Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
 
 
 func _init(source: Mesh) -> void:
@@ -55,6 +67,47 @@ func hide(covered: PackedByteArray) -> void:
 			if not (covered[first + t[i]] and covered[first + t[i + 1]] and covered[first + t[i + 2]]):
 				kept.append(t[i]); kept.append(t[i + 1]); kept.append(t[i + 2])
 		_arrays[s][Mesh.ARRAY_INDEX] = kept
+
+
+static func _on_arm(p: Vector3) -> bool:
+	return absf(p.x) > SLEEVE and p.y > 0.52
+
+
+## Ends of a garment in the modelled pose: x = how low it reaches, y = how far out its sleeves (0 = none).
+func ends() -> Vector2:
+	var low := INF
+	var sleeve := 0.0
+	for p in points:
+		if _on_arm(p): sleeve = maxf(sleeve, absf(p.x))
+		else: low = minf(low, p.y)
+	return Vector2(low, 0.0 if sleeve < SLEEVE + 0.02 else sleeve)
+
+
+## Notes in the mesh where the cloth lies on the body, for sd_worn.gdshaderinc. Without tears it only gets dirty. Call reapply afterwards.
+func mark_cloth(tears: bool) -> void:
+	var e := ends()
+	_cloth.resize(points.size() * 4)
+	for i in points.size():
+		var p := points[i]
+		_cloth[i * 4] = -p.x; _cloth[i * 4 + 1] = p.y; _cloth[i * 4 + 2] = p.z
+		_cloth[i * 4 + 3] = 10.0 if not tears else p.y - e.x if not _on_arm(p) else e.y - absf(p.x) if e.y > 0 else 1.0
+
+
+func is_marked() -> bool:
+	return not _cloth.is_empty()
+
+
+## True where a hole or frayed hem of worn-out clothes with these ends may show this place of the skin.
+static func bared(p: Vector3, e: Vector2) -> bool:
+	const MORE := 0.022
+	if (e.y > 0 and absf(p.x) > e.y - FRAYED) if _on_arm(p) else p.y < e.x + FRAYED + 0.01:
+		return true
+	for t: Array in TEARS:
+		if (p.z < MIDDLE - 0.01 or _on_arm(p)) if t[4] == 0 else p.z > MIDDLE + 0.01 if t[4] == 1 else p.y < 0.59:
+			continue
+		if absf(-p.x - t[0]) < t[2] + MORE and absf((p.z if t[4] == 2 else p.y) - t[1]) < t[3] + t[2] * 0.5 + MORE:
+			return true
+	return false
 
 
 ## Skin under the basic clothes goes in a little, so that it stays under their edge when arms and legs move. Call apply afterwards.
@@ -139,7 +192,9 @@ func apply(build: Dictionary) -> void:
 		a[Mesh.ARRAY_NORMAL] = n
 		if muscle_uv:
 			a[Mesh.ARRAY_TEX_UV] = uv
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		if _cloth:
+			a[Mesh.ARRAY_CUSTOM0] = _cloth.slice(_first[s] * 4, (_first[s] + v.size()) * 4)
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, CLOTH_FORMAT if _cloth else 0)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, _materials[s])
 
 

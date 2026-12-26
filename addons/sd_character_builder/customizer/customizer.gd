@@ -4,7 +4,7 @@ extends Control
 ## Drawn for a height of 1080 and scaled to the window.
 
 ## The number of this tool, shown at the bottom left. Keep it the same as on the store page.
-const VERSION := "0.2.3"
+const VERSION := "0.2.4"
 
 enum Shot {BODY, FACE, FEET}
 enum {HEAD, BODY, CLOTHES, GEAR, ACT, NO_GROUP = -1}
@@ -34,7 +34,7 @@ const CHANNEL_LABELS := {
 	"ShoeMain": "신발 색1", "ShoeSub": "신발 색2", "ShoeLace": "신발 끈색",
 }
 const BODY_LABELS := [["어깨 너비", "Body_Shoulders"], ["가슴 볼륨", "Body_Chest"], ["허리 너비", "Body_Waist"], ["골반 너비", "Body_Hips"], ["발목 바깥 각도", "Body_Ankles"], ["근육량", "Body_Muscle"]]
-const SKIN_COLORS := ["FFE9DC", "FBD9C6", "F0C2A6", "DDA27F", "B97C5A", "8A573D", "C9D6F2", "BFE3C4"]
+const SKIN_COLORS := ["FFE9DC", "FBD9C6", "F0C2A6", "DDA27F", "B97C5A", "8A573D", "C9D6F2", "BFE3C4", "BCCBA9"]
 const HAIR_COLORS := ["2B2630", "6B4433", "B97A45", "F7CD63", "F4EDE4", "A9B0C2", "E8587A", "FF9FC2", "8E6AD8", "4C7BE8", "55C7DE", "5DBB7A"]
 const ANY_COLORS := ["FFFFFF", "9AA0B0", "2B2A3A", "E5484D", "FF8A3D", "FFC93D", "5DBB7A", "3FC1C9", "4C7BE8", "8E6AD8", "FF8FB8", "7A4B35"]
 const BLUSH_COLORS := ["FF8A8A", "FF6B7F", "FF9FB8", "FF9A6B", "E0707F", "C98AE0"]
@@ -331,7 +331,7 @@ func open(index: int) -> void:
 	look(TABS[index][2])
 	_dirty = false
 	_rebuild()
-	_scroll.scroll_vertical = 0
+	_scroll.set_deferred("scroll_vertical", 0)      # after the one _rebuild() has asked for
 
 
 # ---------------------------------------------------------------- pages
@@ -383,6 +383,7 @@ func _parts(tab: Array) -> void:
 		_colors("Hair"); shown.append("Hair")
 	if "Horn" in horns:
 		_colors("Horn"); shown.append("Horn")
+	if "Upper" in slots or "Lower" in slots: _wear()
 	for slot: String in slots: _modules(slot)
 	if "HornAccent" in horns:
 		_colors("HornAccent"); shown.append("HornAccent")
@@ -399,6 +400,10 @@ func _parts(tab: Array) -> void:
 			var lo := 0.0 if s[1] == "Body_Muscle" else -1.0
 			_slider(s[0], lo, 1, character.get_body(s[1]), func(v: float) -> void: character.set_body(s[1], v))
 		_wide("체형 되돌리기", character.clear_body)
+		_heading("좀비")
+		_wide("좀비로 만들기", character.make_zombie)
+		_wide("원래대로", character.make_zombie.bind(false))
+		_wear()
 		_heading("자세")
 		_slider("목 길이", 0, 1, character.neck, func(v: float) -> void: character.neck = v)
 		_slider("팔 내리기", 0, 1, character.arms_down, func(v: float) -> void: character.arms_down = v)
@@ -424,6 +429,11 @@ func _parts(tab: Array) -> void:
 		if c in shown or (not CHANNEL_LABELS.has(c) and character.outfit_color_name(c) == "") or (c == "Face" and slots):
 			continue
 		_colors(c)
+
+
+func _wear() -> void:
+	_heading("헤진 옷")
+	_slider("헤진 정도", 0, 1, character.wear, func(v: float) -> void: character.wear = v)
 
 
 func _modules(slot: String) -> void:

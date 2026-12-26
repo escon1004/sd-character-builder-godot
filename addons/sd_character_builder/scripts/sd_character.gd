@@ -24,7 +24,7 @@ const SHAPE_PAIRS := [
 ## Done by moving the part along the skin of the face, see SDFaceWarp.
 const EYE_WARPS := [["위아래", "Warp_Up"], ["좌우 간격", "Warp_Spacing"], ["눈 전체 각도", "Warp_Angle"], ["윗속눈썹 각도", "Warp_Lid"], ["너비", "Warp_Length"], ["세로 크기", "Warp_Thickness"]]
 ## Moves the irises, see look().
-const GAZE := [["눈동자 좌우", "Gaze_X"], ["눈동자 위아래", "Gaze_Y"]]
+const GAZE := [["눈동자 좌우", "Gaze_X"], ["눈동자 위아래", "Gaze_Y"], ["눈동자 따로 보기", "Gaze_Apart"]]
 const BROW_WARPS := [["위아래", "Warp_Up"], ["좌우 간격", "Warp_Spacing"], ["각도", "Warp_Angle"], ["길이", "Warp_Length"], ["굵기", "Warp_Thickness"], ["휘어짐", "Warp_Arch"]]
 ## Done by turning bones.
 const TAIL_BENDS := [["위아래 각도", "Bend_Angle"], ["위아래 휘어짐", "Bend_Curve"]]
@@ -54,7 +54,7 @@ class Tinted:
 	var material: ShaderMaterial
 	var channel: String
 	var original: Color
-	var surface := 0                 # solid, white of the eye, iris or see-through, the order of TOON and VINYL
+	var surface := 0                 # solid, white of the eye, iris, see-through or worn-out cloth, the order of TOON and VINYL
 	var kind := SDVinylLook.Kind.CLOTH
 
 
@@ -101,6 +101,7 @@ var _body_colors := {}
 var _head: SDFaceWarp.HeadSurface
 var _cut_irises := false      # for files: other programs cannot hide the iris behind the lids
 var _hat: SDHatFit
+var _alive := {}           # what the character looked like before it became a zombie
 var _own_bones := 0        # bones of the body itself, wings and tails come after them
 var _player := SDMotionPlayer.new()
 var swing := SDHairSwing.new()      ## Call swing.settle() after putting the character somewhere else.
@@ -108,9 +109,10 @@ static var _toon: Shader = preload("res://addons/sd_character_builder/shaders/sd
 static var _toon_white: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_white.gdshader")
 static var _toon_iris: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_iris.gdshader")
 static var _toon_clear: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_clear.gdshader")
-static var TOON: Array[Shader] = [_toon, _toon_white, _toon_iris, _toon_clear]
+static var TOON: Array[Shader] = [_toon, _toon_white, _toon_iris, _toon_clear, preload("res://addons/sd_character_builder/shaders/sd_toon_worn.gdshader")]
 static var VINYL: Array[Shader] = [preload("res://addons/sd_character_builder/shaders/sd_vinyl.gdshader"), preload("res://addons/sd_character_builder/shaders/sd_vinyl_white.gdshader"),
-	preload("res://addons/sd_character_builder/shaders/sd_vinyl_iris.gdshader"), preload("res://addons/sd_character_builder/shaders/sd_vinyl_clear.gdshader")]
+	preload("res://addons/sd_character_builder/shaders/sd_vinyl_iris.gdshader"), preload("res://addons/sd_character_builder/shaders/sd_vinyl_clear.gdshader"),
+	preload("res://addons/sd_character_builder/shaders/sd_vinyl_worn.gdshader")]
 var _soft: SDVinylLook           # only in the soft look
 var _soft_old := false           # shapes have changed since
 var _soft_box := Transform3D()
@@ -275,6 +277,7 @@ func _wear(slot: String, index: int, module: Dictionary) -> void:
 			for t in _tinted:
 				if t.channel == slot + "/ClothAccent" or t.channel == slot + "/HatAccent":
 					t.material.set_shader_parameter("unlit", 1.0)
+	_wear_out(slot)
 	source.free()
 
 
@@ -310,7 +313,74 @@ func _adopt_bones(from: Skeleton3D) -> void:
 		skeleton.reset_bone_pose(b)
 
 
-# Skin under clothes is left out, so it can never show through them.
+# ---------------------------------------------------------------- worn-out clothes
+
+const WEAR_KEY := "Cloth_Worn"
+
+## 0 = new clothes, 1 = rags: frayed hems, tears and dirt on whatever is worn.
+var wear: float:
+	get: return _shapes.get(WEAR_KEY, 0.0)
+	set(v):
+		if v > 0: _shapes[WEAR_KEY] = minf(v, 1)
+		else: _shapes.erase(WEAR_KEY)
+		for slot: String in _worn: _wear_out(slot)
+		_hide_skin()
+
+
+## Pale green skin, clouded eyes that look past each other and ragged clothes on the character as it is; false gives it its own face, colours and clothes back.
+func make_zombie(dead := true) -> void:
+	var clouded: int = catalog.data.pupils.find_custom(func(x: Dictionary) -> bool: return x.id == "dead")
+	var parts := {"Eyes": "Eyes_08_Menhera", "Blush": "Blush_03_Band"}
+	# Without clothes there is nothing to tear: then a T-shirt and jeans.
+	var lent := {"Upper": "Modern_03_Tshirt_Upper", "Lower": "Modern_04_Jeans_Lower"}
+	if (get_equipped("Upper") < 0 and get_equipped("Lower") < 0) if dead else (_alive and (worn_id("Upper") == lent.Upper or worn_id("Lower") == lent.Lower)):
+		parts.merge(lent)
+	if dead and (_alive.is_empty() or pupil != clouded):
+		_alive = to_preset()
+	var colors := {}
+	for x: Dictionary in _alive.get("colors", []): colors[x.channel] = Color.html(x.color)
+	var shapes := {}
+	for x: Dictionary in _alive.get("shapes", []): shapes[x.key] = x.value
+	var worn := {}
+	for x: Dictionary in _alive.get("modules", []): worn[x.slot] = x.module
+	if dead:
+		colors = {SKIN: Color("#BCCBA9"), "Sclera": Color("#E9E6C8"), "Blush": Color("#6F6A78")}
+		shapes = {"EyesGaze_Apart": 1.0, "EyesGaze_Y": 0.2, WEAR_KEY: 0.8}
+	for channel: String in [SKIN, "Sclera", "Blush"]:
+		if colors.has(channel): _colors[channel] = colors[channel]
+		else: _colors.erase(channel)
+	for key: String in ["EyesGaze_Apart", "EyesGaze_Y"]:
+		if shapes.has(key): _shapes[key] = shapes[key]
+		else: _shapes.erase(key)
+	for slot: String in parts:
+		if dead: _attach(slot, catalog.find(slot, parts[slot]))
+		elif worn_id(slot) == parts[slot]: _attach(slot, catalog.find(slot, worn[slot]) if worn.has(slot) else catalog.default_for(slot, male))
+	pupil = clouded if dead else catalog.data.pupils.find_custom(func(x: Dictionary) -> bool: return x.id == _alive.get("pupil", ""))
+	wear = shapes.get(WEAR_KEY, 0.0)
+	var face: String = "Talk" if dead else _alive.get("expression", "")
+	if not dead: _alive = {}
+	_apply_colors()
+	set_expression(face)
+
+
+func _wear_out(slot: String) -> void:
+	var w: Worn = _worn[slot]
+	if w.fitted == null or slot not in ["Upper", "Lower", "Shoes"]:
+		return
+	var rags := wear > 0
+	if rags and not w.fitted.is_marked():
+		w.fitted.mark_cloth(slot != "Shoes")
+		w.fitted.reapply()
+	for t in _tinted:
+		if t.mesh not in w.meshes or t.surface not in [0, 4]:
+			continue
+		t.material.set_shader_parameter("worn", wear)
+		if rags != (t.surface == 4):
+			t.surface = 4 if rags else 0
+			_dress(t)
+
+
+# Skin under clothes is left out, so it can never show through them. Only behind the holes of worn-out ones it stays, a little deeper.
 func _hide_skin() -> void:
 	if _torso == null:
 		return
@@ -354,6 +424,14 @@ func _hide_skin() -> void:
 				if s >= z[0] and s <= z[1] and p.y >= z[2] and p.y <= z[3]:
 					covered[i] = 1
 					break
+	if wear > 0:
+		for slot: String in ["Upper", "Lower"]:
+			if _worn.has(slot) and _worn[slot].fitted:
+				var ends: Vector2 = _worn[slot].fitted.ends()
+				for i in covered.size():
+					if covered[i] and SDBodyShape.bared(_torso.points[i], ends):
+						covered[i] = 0
+						sunk[i] = 1
 	_torso.hide(covered)
 	_torso.sink(sunk)
 	var boots := get_equipped("Shoes")
@@ -971,7 +1049,7 @@ func _apply_shapes(slot: String, reshape := true) -> void:
 			if x != "":
 				_set_weight(m, x, 1.0 if x == expression else 0.0)
 		if slot == "Eyes":
-			SDIris.look(m, get_look())
+			SDIris.look(m, get_look(), maxf(0, get_shape("Eyes", "Gaze_Apart")))
 	if reshape: _soft_old = true
 
 

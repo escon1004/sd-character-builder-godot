@@ -19,6 +19,9 @@ varying vec4 shine;         // strength and tightness of the sheen, rim, glow th
 varying vec4 box;           // place in the volume, a = shade from the mesh
 varying flat float kind;
 varying vec2 made;          // for the light: how much shade lies here, how far the surface looks up
+#ifdef WORN
+varying vec3 rag;           // own colour with wear and dirt
+#endif
 
 // The look is worked out in linear colours. The Compatibility renderer takes light that way, but ALBEDO and EMISSION as sRGB.
 vec3 linear_of(vec3 c, bool srgb) {
@@ -67,23 +70,28 @@ float shade_at(vec4 where, float what) {
 
 void light() {
 	if (LIGHT_IS_DIRECTIONAL) {
+		vec3 own = tint.rgb;
 		vec3 dark = deep.rgb;
+#ifdef WORN
+		own = rag;
+		dark *= rag / max(tint.rgb, vec3(0.02));
+#endif
 		float shade = made.x;
 		float lit = clamp((dot(NORMAL, LIGHT) + deep.a) / (1.0 + deep.a), 0.0, 1.0);
 		float hair = kind > 1.5 && kind < 2.5 ? 1.0 : 0.0;
 		float face = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 		lit *= 1.0 - 0.55 * hair * (1.0 - face) * (1.0 - face);      // locks turn deeper towards their edges
 		// Hair: the shade near the head only deepens what is dark already, further off that gets lighter; the lit side stays clean.
-		dark = mix(dark, mix(mix(dark, tint.rgb, 0.08), dark * 0.62, shade), hair);
+		dark = mix(dark, mix(mix(dark, own, 0.08), dark * 0.62, shade), hair);
 		shade *= 1.0 - hair * lit;
 		lit = lit * (2.0 - lit) * (1.0 - shade);
-		vec3 col = mix(dark, tint.rgb, lit);
-		col.r += shine.w * lit * (1.0 - lit) * 4.0 * tint.r;
+		vec3 col = mix(dark, own, lit);
+		col.r += shine.w * lit * (1.0 - lit) * 4.0 * own.r;
 		float open = 1.0 - shade;
 		float edge = 1.0 - face;
 		edge *= edge * edge;
-		col += shine.x * pow(clamp(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0001, 1.0), shine.y) * open * (0.3 + 0.7 * tint.rgb);
-		col += shine.z * edge * (made.y * 0.5 + 0.5) * open * (0.35 + 0.65 * tint.rgb);
+		col += shine.x * pow(clamp(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0001, 1.0), shine.y) * open * (0.3 + 0.7 * own);
+		col += shine.z * edge * (made.y * 0.5 + 0.5) * open * (0.35 + 0.65 * own);
 		DIFFUSE_LIGHT = max(DIFFUSE_LIGHT, col);
 	}
 }

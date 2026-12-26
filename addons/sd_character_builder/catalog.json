@@ -18083,6 +18083,25 @@
     "textures/iris_snake_white_grey.png",
     "textures/iris_snake_white_grey.png"
    ]
+  },
+  {
+   "id": "dead",
+   "label": "풀린 눈",
+   "textures": [
+    "textures/iris_dead_blue.png",
+    "textures/iris_dead_sky.png",
+    "textures/iris_dead_teal.png",
+    "textures/iris_dead_green.png",
+    "textures/iris_dead_yellowgreen.png",
+    "textures/iris_dead_gold.png",
+    "textures/iris_dead_orange.png",
+    "textures/iris_dead_brown.png",
+    "textures/iris_dead_red.png",
+    "textures/iris_dead_pink.png",
+    "textures/iris_dead_purple.png",
+    "textures/iris_dead_grey.png",
+    "textures/iris_dead_grey.png"
+   ]
   }
  ],
  "textures": {
@@ -19802,6 +19821,50 @@
    "hand": "HandRight",
    "flap_time": 1.6,
    "flap_angle": 12.0
+  },
+  {
+   "id": "Zombie_Idle",
+   "label": "좀비 서기",
+   "group": "좀비",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Zombie_Walk",
+   "label": "좀비 걷기",
+   "group": "좀비",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 1.6,
+   "flap_angle": 12.0
+  },
+  {
+   "id": "Zombie_Claw",
+   "label": "좀비 할퀴기",
+   "group": "좀비",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
+  },
+  {
+   "id": "Zombie_Lunge",
+   "label": "좀비 달려들기",
+   "group": "좀비",
+   "fight": true,
+   "item": "",
+   "other": "",
+   "hand": "HandRight",
+   "flap_time": 0.6,
+   "flap_angle": 26.0
   },
   {
    "id": "Damage",

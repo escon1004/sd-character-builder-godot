@@ -20,7 +20,8 @@ https://github.com/user-attachments/assets/4a74d999-c7e1-43a3-81fc-a583f8a69865
 - Sliders for body shape, neck, arms, eyes, eyebrows, ears, horns, hair, wings and tails. Clothes follow the body. Muscles can be added
 - Gear for both hands, the back and the waist: 49 weapons, tools and shields from swords, spears and bows to rifles and beam sabers, with sliders for place, angle and size
 - Hair, long beards, animal ears and tails swing when the character moves
-- 7 expressions and 145 motions: 73 for everyday life and work, 72 for fights. In the customizer a motion lends the character its weapon or tool, and fight motions follow the hand that holds the weapon
+- 7 expressions and 149 motions: 73 for everyday life and work, 76 for fights. In the customizer a motion lends the character its weapon or tool, and fight motions follow the hand that holds the weapon
+- One button turns any character into a zombie: pale green skin, dead eyes, torn and dirty clothes (no blood), with four zombie motions. A slider wears out the clothes of any character
 - Save and load characters, and export them as GLB
 - Screen in English, Korean, Chinese and Japanese
 - Low poly, flat color toon look or a soft vinyl figure look, one shared skeleton
@@ -65,6 +66,8 @@ character.equip_id("Shoes", "Shoes_01_Sneaker")
 character.set_color("Hair", Color("8cc6e8"))
 character.set_expression("Smile")
 character.play_motion("Walk")
+character.make_zombie()      # make_zombie(false) = back to normal
+character.wear = 0.5      # 0 = new clothes, 1 = rags
 ```
 
 **Where the eyes look.** The irises move freely; their shape stays the same. In the customizer it is **Look sideways** and **Look up/down** under Eyes, in code:

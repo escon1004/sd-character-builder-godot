@@ -6,6 +6,7 @@ extends RefCounted
 
 static var _flat: ShaderMaterial      # the same for every character
 static var _flat_vinyl: ShaderMaterial
+static var NO_CLOTH := PackedFloat32Array([0, 0, 0, 99])
 
 
 ## What goes into one surface of the new mesh.
@@ -14,6 +15,7 @@ class Batch:
 	var normals := PackedVector3Array()
 	var uvs := PackedVector2Array()
 	var colors := PackedColorArray()
+	var cloth := PackedFloat32Array()      # for worn-out clothes, see sd_worn.gdshaderinc
 	var bones := PackedInt32Array()
 	var weights := PackedFloat32Array()
 	var faces := PackedInt32Array()
@@ -28,6 +30,7 @@ var _binds := {}               # bone -> numbers in the new skin
 var _names := PackedStringArray()      # expressions of this face
 var _batches: Array[Batch] = []
 var _look: SDVinylLook         # null in the toon look
+var _worn := 0.0               # how worn-out the clothes are
 
 
 ## The character as it looks now, as a new node next to it. The source is not changed: hide or free it.
@@ -78,7 +81,7 @@ static func merge(source: SDCharacter, name := "") -> SDMergedCharacter:
 	to.add_child(made.body)
 	made.body.skeleton = NodePath("..")
 	made.set_expression(source.expression)
-	made.look(source.get_look())
+	SDIris.look(made.body, source.get_look(), maxf(0, source.get_shape("Eyes", "Gaze_Apart")))
 
 	# Each item stays a node of its own, so it can be put away or thrown.
 	for slot: String in items:
@@ -131,7 +134,7 @@ func _join(parts: Array[MeshInstance3D], skeleton: Skeleton3D, name: String, ski
 	for x in _names:
 		mesh.add_blend_shape(x)
 	for b in _batches:
-		_write(mesh, b, skinned, look != null)
+		_write(mesh, b, skinned, look != null, _worn)
 	var m := MeshInstance3D.new()
 	m.name = name
 	m.mesh = mesh
@@ -199,6 +202,8 @@ func _add(m: MeshInstance3D) -> void:
 		var tone: Color = mat.get_shader_parameter("base_color")
 		tone.a = 1.0 - mat.get_shader_parameter("unlit")
 		var uv = a[Mesh.ARRAY_TEX_UV]
+		var rag := mat.shader in [SDCharacter.TOON[4], SDCharacter.VINYL[4]]
+		if rag: _worn = mat.get_shader_parameter("worn")
 		var bones: PackedInt32Array = a[Mesh.ARRAY_BONES]
 		var weights: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
 		# In the soft look the unused UV of plain colours says what they are made of and how much light hair and chin take away.
@@ -212,6 +217,8 @@ func _add(m: MeshInstance3D) -> void:
 			b.uvs.append(uv[p] if uv and picture else made[at] if made else Vector2.ZERO)
 			at += 1
 			b.colors.append(tone)
+			if rag: b.cloth.append_array(a[Mesh.ARRAY_CUSTOM0].slice(p * 4, p * 4 + 4))
+			else: b.cloth.append_array(NO_CLOTH)
 			for j in range(p * 4, p * 4 + 4):
 				b.bones.append(number[bones[j]] if weights[j] > 0 else 0)
 				b.weights.append(weights[j])
@@ -258,7 +265,7 @@ func _made(m: MeshInstance3D, mat: ShaderMaterial, v: PackedVector3Array, n: Pac
 
 
 func _batch_for(mat: ShaderMaterial, picture: Texture2D) -> Batch:
-	var plain := not picture and mat.shader in [SDCharacter.TOON[0], SDCharacter.VINYL[0]]      # the white of the eye marks where the iris shows, so it stays apart
+	var plain := not picture and mat.shader in [SDCharacter.TOON[0], SDCharacter.VINYL[0], SDCharacter.TOON[4], SDCharacter.VINYL[4]]      # the white of the eye marks where the iris shows, so it stays apart
 	for b in _batches:
 		if plain and not b.material:
 			return b
@@ -292,7 +299,7 @@ func _bind(skin: Skin, i: int) -> int:
 	return list[-1]
 
 
-static func _write(mesh: ArrayMesh, b: Batch, skinned: bool, vinyl: bool) -> void:
+static func _write(mesh: ArrayMesh, b: Batch, skinned: bool, vinyl: bool, worn: float) -> void:
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
 	a[Mesh.ARRAY_VERTEX] = b.points; a[Mesh.ARRAY_NORMAL] = b.normals; a[Mesh.ARRAY_INDEX] = b.faces
@@ -302,17 +309,25 @@ static func _write(mesh: ArrayMesh, b: Batch, skinned: bool, vinyl: bool) -> voi
 		a[Mesh.ARRAY_COLOR] = b.colors
 	if skinned:
 		a[Mesh.ARRAY_BONES] = b.bones; a[Mesh.ARRAY_WEIGHTS] = b.weights
+	if worn > 0:
+		a[Mesh.ARRAY_CUSTOM0] = b.cloth
 	var shapes: Array[Array] = []
 	for k in b.moved.size():
 		var sa := []
 		sa.resize(Mesh.ARRAY_MAX)
 		sa[Mesh.ARRAY_VERTEX] = b.moved[k]; sa[Mesh.ARRAY_NORMAL] = b.turned[k]
 		shapes.append(sa)
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, shapes)
-	mesh.surface_set_material(mesh.get_surface_count() - 1, b.material if b.material else _plain(vinyl))
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, shapes, {}, SDBodyShape.CLOTH_FORMAT if worn > 0 else 0)
+	mesh.surface_set_material(mesh.get_surface_count() - 1, b.material if b.material else _plain(vinyl, worn))
 
 
-static func _plain(vinyl: bool) -> ShaderMaterial:
+static func _plain(vinyl: bool, worn: float) -> ShaderMaterial:
+	if worn > 0:      # each character may be worn-out in its own way
+		var rags := ShaderMaterial.new()
+		rags.resource_name = "Merged"
+		rags.shader = load("res://addons/sd_character_builder/shaders/%s_merged_worn.gdshader" % ("sd_vinyl" if vinyl else "sd_toon"))
+		rags.set_shader_parameter("worn", worn)
+		return rags
 	var m := _flat_vinyl if vinyl else _flat
 	if not m:
 		m = ShaderMaterial.new()
