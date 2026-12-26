@@ -686,6 +686,21 @@
    ]
   },
   {
+   "id": "Beard",
+   "label": "수염",
+   "optional": true,
+   "default": -1,
+   "male_default": -1,
+   "modules": [
+    {
+     "id": "Beard_01_Full",
+     "label": "풀비어드",
+     "model": "Beard_01_Full",
+     "thumbnail": "thumbnails/Beard_01_Full.png"
+    }
+   ]
+  },
+  {
    "id": "Blush",
    "label": "볼 홍조",
    "optional": true,
@@ -5844,6 +5859,16 @@
     0.533333,
     1.0
    ]
+  },
+  {
+   "label": "스틸 회색",
+   "texture": "textures/iris_steel.png",
+   "swatch": [
+    0.32,
+    0.36,
+    0.42,
+    1.0
+   ]
   }
  ],
  "pupils": [
@@ -5862,6 +5887,7 @@
     "textures/iris_snake_black_red.png",
     "textures/iris_snake_black_pink.png",
     "textures/iris_snake_black_purple.png",
+    "textures/iris_snake_black_grey.png",
     "textures/iris_snake_black_grey.png"
    ]
   },
@@ -5880,6 +5906,7 @@
     "textures/iris_snake_gold_red.png",
     "textures/iris_snake_gold_pink.png",
     "textures/iris_snake_gold_purple.png",
+    "textures/iris_snake_gold_grey.png",
     "textures/iris_snake_gold_grey.png"
    ]
   },
@@ -5898,6 +5925,7 @@
     "textures/iris_snake_white_red.png",
     "textures/iris_snake_white_pink.png",
     "textures/iris_snake_white_purple.png",
+    "textures/iris_snake_white_grey.png",
     "textures/iris_snake_white_grey.png"
    ]
   }

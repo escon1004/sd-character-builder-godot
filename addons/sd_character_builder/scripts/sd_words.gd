@@ -493,4 +493,10 @@ GLB로 내보내기|Export as GLB|导出为GLB|GLBで書き出す
 접힌 단과 양말|Cuffs and socks|翻边和袜子|折り返しと靴下
 허리띠와 끈|Belt and laces|腰带和系带|ベルトとひも
 깃|Collar|衣领|襟
+수염|Beard|胡须|ひげ
+풀비어드|Full beard|络腮胡|フルビアード
+각진 턱선|Angular jaw|方下颌|角張った顎
+근육량|Muscle definition|肌肉线条|筋肉量
+눈꺼풀 선|Eyelid crease|双眼皮线|まぶたの線
+스틸 회색|Steel grey|钢灰|スチールグレー
 """

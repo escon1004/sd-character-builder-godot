@@ -10,7 +10,7 @@ const IRIS := "Eye"
 const EXPRESSIONS: PackedStringArray = ["", "Smile", "Talk", "Sad", "Blink", "><", "O_O"]
 const GARMENTS: PackedStringArray = ["Inner", "Upper", "Lower", "Hands"]
 ## Build sliders and where male characters start.
-const BODY_SLIDERS := {"Body_Shoulders": 0.6, "Body_Chest": -0.8, "Body_Waist": 0.6, "Body_Hips": -0.7, "Body_Ankles": 0.7}
+const BODY_SLIDERS := {"Body_Shoulders": 0.6, "Body_Chest": -0.8, "Body_Waist": 0.6, "Body_Hips": -0.7, "Body_Ankles": 0.7, "Body_Jaw": 0.0, "Body_Muscle": 0.0}
 ## Sliders made of two opposite blend shapes: label, shape above 0, shape below 0.
 const SHAPE_PAIRS := [
 	["길이", "Ear_Longer", "Ear_Shorter"], ["위아래 각도", "Ear_Up", "Ear_Down"], ["뒤로 젖힘", "Ear_Back", "Ear_Forward"],
@@ -38,6 +38,7 @@ class Worn:
 	var index := -1
 	var meshes: Array[MeshInstance3D] = []
 	var fitted: SDBodyShape      # clothes that follow the build of the body
+	var head_fitted: SDHeadShape # facial hair that follows the jawline
 	var full: Array[ArrayMesh] = []      # as in the file, before a hat or a slider changed them
 	var warp: SDFaceWarp
 
@@ -68,6 +69,9 @@ var expression := ""
 var _body: Node3D
 var _torso: SDBodyShape
 var _torso_numbers: PackedInt32Array
+var _head_shape: SDHeadShape
+var _torso_mat: ShaderMaterial
+var _head_mat: ShaderMaterial
 var _worn := {}            # slot -> Worn
 var _colors := {}          # channel -> Color
 var _shapes := {}          # key -> float
@@ -85,6 +89,8 @@ var _time := 0.0
 var _beat := 0.0
 static var _toon: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon.gdshader")
 static var _toon_clear: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_clear.gdshader")
+static var _muscle_tex: Texture2D
+static var _face_shade_tex: Texture2D
 
 
 func _ready() -> void:
@@ -101,6 +107,7 @@ func build() -> void:
 	if _body:
 		_body.free()
 	_worn.clear(); _tinted.clear(); _body_colors.clear()
+	_torso_mat = null; _head_mat = null; _head_shape = null
 	_body = SDCatalog.model(catalog.data.body).instantiate()
 	add_child(_body)
 	skeleton = _body.find_children("*", "Skeleton3D", true, false)[0]
@@ -108,12 +115,19 @@ func build() -> void:
 	for m: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
 		if m.name == "RoundBody":
 			_torso = SDBodyShape.new(m.mesh)
+			_torso.muscle_uv = true
 			_torso_numbers = _torso.point_numbers()
 			m.mesh = _torso.mesh
 			_torso.apply(_current_build())
 		elif m.name == "Head_Base":
 			_head = SDFaceWarp.HeadSurface.new(m.mesh)
+			_head_shape = SDHeadShape.new(m.mesh, true)
+			m.mesh = _head_shape.mesh
 		_set_up_materials(m, "")
+		if m.name == "RoundBody" and not _tinted.is_empty():
+			_torso_mat = _tinted[-1].material
+		elif m.name == "Head_Base" and not _tinted.is_empty():
+			_head_mat = _tinted[-1].material
 	for t in _tinted:
 		_body_colors[t.channel] = t.original
 	reset_all()
@@ -231,6 +245,10 @@ func _wear(slot: String, index: int, module: Dictionary) -> void:
 			w.fitted = SDBodyShape.new(m.mesh)
 			m.mesh = w.fitted.mesh
 			w.fitted.apply(_current_build())
+		elif slot == "Beard":
+			w.head_fitted = SDHeadShape.new(m.mesh, false)
+			m.mesh = w.head_fitted.mesh
+			w.head_fitted.apply(_jaw_value())
 		_set_up_materials(m, slot)
 		if module.get("glows", false):
 			for t in _tinted:
@@ -430,16 +448,45 @@ func clear_body() -> void:
 	changed.emit()
 
 
+func _jaw_value() -> float:
+	return clampf(_body_value("Body_Jaw"), 0.0, 1.0)
+
+
+func _muscle_value() -> float:
+	return clampf(_body_value("Body_Muscle"), 0.0, 1.0)
+
+
 func _current_build() -> Dictionary:
 	var chest := maxf(_body_value("Body_Chest"), -1.2)      # flatter than this caves in
 	return {
 		"shoulders": _body_value("Body_Shoulders") * SHOULDER_STEP, "chest": chest * (0.32 if chest < 0 else 0.022),
 		"waist": _body_value("Body_Waist") * 0.14, "hips": _body_value("Body_Hips") * 0.16,
+		"muscle": _muscle_value(),
 	}
 
 
 func _apply_body() -> void:
 	_apply_pose()
+	var jaw := _jaw_value()
+	var muscle := _muscle_value()
+	if _head_shape != null:
+		_head_shape.apply(jaw)
+	if _head_mat != null:
+		if jaw > 0.001:
+			if _face_shade_tex == null:
+				_face_shade_tex = SDCatalog.texture("textures/face_jaw_shade.png")
+			_head_mat.set_shader_parameter("base_map", _face_shade_tex)
+			_head_mat.set_shader_parameter("map_strength", jaw)
+		else:
+			_head_mat.set_shader_parameter("map_strength", 0.0)
+	if _torso_mat != null:
+		if muscle > 0.001:
+			if _muscle_tex == null:
+				_muscle_tex = SDCatalog.texture("textures/body_muscle_shade.png")
+			_torso_mat.set_shader_parameter("base_map", _muscle_tex)
+			_torso_mat.set_shader_parameter("map_strength", muscle)
+		else:
+			_torso_mat.set_shader_parameter("map_strength", 0.0)
 	if _torso == null:
 		return
 	var b := _current_build()
@@ -447,6 +494,8 @@ func _apply_body() -> void:
 	for w: Worn in _worn.values():
 		if w.fitted:
 			w.fitted.apply(b)
+		if w.head_fitted:
+			w.head_fitted.apply(jaw)
 
 
 # Always starts from the modelled T-pose, so it can be called any number of times.
@@ -644,12 +693,16 @@ func _set_up_materials(m: MeshInstance3D, slot: String) -> void:
 		_tinted.append(t)
 
 
-func _own_shape(mesh: Mesh) -> SDBodyShape:
+func _own_shape(mesh: Mesh) -> RefCounted:
 	if _torso and _torso.mesh == mesh:
 		return _torso
+	if _head_shape and _head_shape.mesh == mesh:
+		return _head_shape
 	for w: Worn in _worn.values():
 		if w.fitted and w.fitted.mesh == mesh:
 			return w.fitted
+		if w.head_fitted and w.head_fitted.mesh == mesh:
+			return w.head_fitted
 	return null
 
 
@@ -926,7 +979,7 @@ func apply_preset(p: Dictionary) -> void:
 func randomize_look() -> void:
 	for slot: String in catalog.slots:
 		var count := catalog.modules(slot).size()
-		if count == 0 or slot in ["HairBase", "Hat"] or slot in GARMENTS or slot in SDGear.SLOTS:
+		if count == 0 or slot in ["HairBase", "Hat", "Beard"] or slot in GARMENTS or slot in SDGear.SLOTS:
 			continue
 		var none: bool = catalog.slots[slot].optional and slot not in ["EarSide", "EyeBrow", "HairTie"] and randf() < 0.5
 		_attach(slot, -1 if none else randi() % count)
