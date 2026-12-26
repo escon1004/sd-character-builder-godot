@@ -4196,6 +4196,1372 @@
       "ClothAccent": "빛나는 무늬",
       "ClothExtra": "어두운 부분"
      }
+    },
+    {
+     "id": "SA_01_Hunter_Feet",
+     "label": "원시인 사냥꾼",
+     "model": "SA_01_Hunter_Feet",
+     "thumbnail": "thumbnails/SA_01_Hunter_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.14
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽신",
+      "ClothSub": "가죽끈",
+      "ClothAccent": "발목 털"
+     }
+    },
+    {
+     "id": "SA_02_IceHunter_Feet",
+     "label": "빙하기 사냥꾼",
+     "model": "SA_02_IceHunter_Feet",
+     "thumbnail": "thumbnails/SA_02_IceHunter_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.14
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽신",
+      "ClothSub": "털",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "SA_03_Woman_Feet",
+     "label": "원시인 원피스",
+     "model": "SA_03_Woman_Feet",
+     "thumbnail": "thumbnails/SA_03_Woman_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.045
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽신",
+      "ClothSub": "가죽끈"
+     }
+    },
+    {
+     "id": "SA_04_Chief_Feet",
+     "label": "원시인 족장",
+     "model": "SA_04_Chief_Feet",
+     "thumbnail": "thumbnails/SA_04_Chief_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.14
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽신",
+      "ClothSub": "털"
+     }
+    },
+    {
+     "id": "SA_05_WomanTwoPiece_Feet",
+     "label": "원시인 투피스",
+     "model": "SA_05_WomanTwoPiece_Feet",
+     "thumbnail": "thumbnails/SA_05_WomanTwoPiece_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "샌들"
+     }
+    },
+    {
+     "id": "RM_01_Legion_Feet",
+     "label": "로마 군단병",
+     "model": "RM_01_Legion_Feet",
+     "thumbnail": "thumbnails/RM_01_Legion_Feet.png",
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "샌들"
+     }
+    },
+    {
+     "id": "RM_02_Mail_Feet",
+     "label": "로마 사슬 갑옷",
+     "model": "RM_02_Mail_Feet",
+     "thumbnail": "thumbnails/RM_02_Mail_Feet.png",
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "샌들"
+     }
+    },
+    {
+     "id": "RM_03_Blue_Feet",
+     "label": "파랑 군단병",
+     "model": "RM_03_Blue_Feet",
+     "thumbnail": "thumbnails/RM_03_Blue_Feet.png",
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "샌들"
+     }
+    },
+    {
+     "id": "RM_04_Centurion_Feet",
+     "label": "백인대장",
+     "model": "RM_04_Centurion_Feet",
+     "thumbnail": "thumbnails/RM_04_Centurion_Feet.png",
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "샌들",
+      "ClothSub": "정강이받이",
+      "ClothAccent": "금테"
+     }
+    },
+    {
+     "id": "RM_05_GeneralGold_Feet",
+     "label": "금빛 장군",
+     "model": "RM_05_GeneralGold_Feet",
+     "thumbnail": "thumbnails/RM_05_GeneralGold_Feet.png",
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "샌들"
+     }
+    },
+    {
+     "id": "RM_06_General_Feet",
+     "label": "로마 장군",
+     "model": "RM_06_General_Feet",
+     "thumbnail": "thumbnails/RM_06_General_Feet.png",
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "샌들"
+     }
+    },
+    {
+     "id": "RM_07_GeneralBlack_Feet",
+     "label": "검은 갑옷 장군",
+     "model": "RM_07_GeneralBlack_Feet",
+     "thumbnail": "thumbnails/RM_07_GeneralBlack_Feet.png",
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "샌들"
+     }
+    },
+    {
+     "id": "RM_08_GeneralCloak_Feet",
+     "label": "망토 장군",
+     "model": "RM_08_GeneralCloak_Feet",
+     "thumbnail": "thumbnails/RM_08_GeneralCloak_Feet.png",
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "샌들"
+     }
+    },
+    {
+     "id": "TK_01_Green_Feet",
+     "label": "초록 장수",
+     "model": "TK_01_Green_Feet",
+     "thumbnail": "thumbnails/TK_01_Green_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_02_Blue_Feet",
+     "label": "파랑 장수",
+     "model": "TK_02_Blue_Feet",
+     "thumbnail": "thumbnails/TK_02_Blue_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_03_Red_Feet",
+     "label": "빨강 장수",
+     "model": "TK_03_Red_Feet",
+     "thumbnail": "thumbnails/TK_03_Red_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_04_White_Feet",
+     "label": "흰 옷 장수",
+     "model": "TK_04_White_Feet",
+     "thumbnail": "thumbnails/TK_04_White_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_05_Beast_Feet",
+     "label": "짐승 어깨 장수",
+     "model": "TK_05_Beast_Feet",
+     "thumbnail": "thumbnails/TK_05_Beast_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_06_Discs_Feet",
+     "label": "둥근 쇠판 장수",
+     "model": "TK_06_Discs_Feet",
+     "thumbnail": "thumbnails/TK_06_Discs_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_07_Soldier_Feet",
+     "label": "삼국지 병사",
+     "model": "TK_07_Soldier_Feet",
+     "thumbnail": "thumbnails/TK_07_Soldier_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_08_Lady_Feet",
+     "label": "은빛 여장수",
+     "model": "TK_08_Lady_Feet",
+     "thumbnail": "thumbnails/TK_08_Lady_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_09_TurbanFarmer_Feet",
+     "label": "황건적 농민",
+     "model": "TK_09_TurbanFarmer_Feet",
+     "thumbnail": "thumbnails/TK_09_TurbanFarmer_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.066,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "짚신",
+      "ClothSub": "감개 천",
+      "ClothAccent": "감개 줄"
+     }
+    },
+    {
+     "id": "TK_10_TurbanBrown_Feet",
+     "label": "갈색 황건적",
+     "model": "TK_10_TurbanBrown_Feet",
+     "thumbnail": "thumbnails/TK_10_TurbanBrown_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_11_TurbanLeader_Feet",
+     "label": "황건적 두목",
+     "model": "TK_11_TurbanLeader_Feet",
+     "thumbnail": "thumbnails/TK_11_TurbanLeader_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_12_RattanBrown_Feet",
+     "label": "갈색 등갑병",
+     "model": "TK_12_RattanBrown_Feet",
+     "thumbnail": "thumbnails/TK_12_RattanBrown_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_13_RattanGold_Feet",
+     "label": "금빛 등갑병",
+     "model": "TK_13_RattanGold_Feet",
+     "thumbnail": "thumbnails/TK_13_RattanGold_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_14_RattanCaptain_Feet",
+     "label": "등갑병 대장",
+     "model": "TK_14_RattanCaptain_Feet",
+     "thumbnail": "thumbnails/TK_14_RattanCaptain_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_15_EmperorBlack_Feet",
+     "label": "검은 곤룡포",
+     "model": "TK_15_EmperorBlack_Feet",
+     "thumbnail": "thumbnails/TK_15_EmperorBlack_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_16_EmperorYellow_Feet",
+     "label": "노란 용포",
+     "model": "TK_16_EmperorYellow_Feet",
+     "thumbnail": "thumbnails/TK_16_EmperorYellow_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_17_TaoistYellow_Feet",
+     "label": "노란 도사",
+     "model": "TK_17_TaoistYellow_Feet",
+     "thumbnail": "thumbnails/TK_17_TaoistYellow_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_18_TaoistWhite_Feet",
+     "label": "흰 도사",
+     "model": "TK_18_TaoistWhite_Feet",
+     "thumbnail": "thumbnails/TK_18_TaoistWhite_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_19_StrategistWhite_Feet",
+     "label": "흰 책사",
+     "model": "TK_19_StrategistWhite_Feet",
+     "thumbnail": "thumbnails/TK_19_StrategistWhite_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_20_StrategistTeal_Feet",
+     "label": "옥색 책사",
+     "model": "TK_20_StrategistTeal_Feet",
+     "thumbnail": "thumbnails/TK_20_StrategistTeal_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_21_Farmer_Feet",
+     "label": "농부",
+     "model": "TK_21_Farmer_Feet",
+     "thumbnail": "thumbnails/TK_21_Farmer_Feet.png",
+     "lift": 0.012,
+     "color_names": {
+      "ClothMain": "짚신"
+     }
+    },
+    {
+     "id": "TK_22_VillageGirl_Feet",
+     "label": "마을 처녀",
+     "model": "TK_22_VillageGirl_Feet",
+     "thumbnail": "thumbnails/TK_22_VillageGirl_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "버선",
+      "ClothSub": "신발"
+     }
+    },
+    {
+     "id": "TK_23_Scholar_Feet",
+     "label": "선비",
+     "model": "TK_23_Scholar_Feet",
+     "thumbnail": "thumbnails/TK_23_Scholar_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_24_NobleLady_Feet",
+     "label": "귀부인",
+     "model": "TK_24_NobleLady_Feet",
+     "thumbnail": "thumbnails/TK_24_NobleLady_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_25_Merchant_Feet",
+     "label": "상인",
+     "model": "TK_25_Merchant_Feet",
+     "thumbnail": "thumbnails/TK_25_Merchant_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "바지"
+     }
+    },
+    {
+     "id": "TK_27_FierceGeneral_Feet",
+     "label": "검은 맹장",
+     "model": "TK_27_FierceGeneral_Feet",
+     "thumbnail": "thumbnails/TK_27_FierceGeneral_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "금 단"
+     }
+    },
+    {
+     "id": "TK_28_CourtDancer_Feet",
+     "label": "분홍 궁중 옷",
+     "model": "TK_28_CourtDancer_Feet",
+     "thumbnail": "thumbnails/TK_28_CourtDancer_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_29_WarriorLady_Feet",
+     "label": "붉은 여장수",
+     "model": "TK_29_WarriorLady_Feet",
+     "thumbnail": "thumbnails/TK_29_WarriorLady_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화"
+     }
+    },
+    {
+     "id": "TK_30_TribalKing_Feet",
+     "label": "남쪽 부족 왕",
+     "model": "TK_30_TribalKing_Feet",
+     "thumbnail": "thumbnails/TK_30_TribalKing_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "털"
+     }
+    },
+    {
+     "id": "TK_31_Chancellor_Feet",
+     "label": "재상",
+     "model": "TK_31_Chancellor_Feet",
+     "thumbnail": "thumbnails/TK_31_Chancellor_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "TK_32_Physician_Feet",
+     "label": "의원",
+     "model": "TK_32_Physician_Feet",
+     "thumbnail": "thumbnails/TK_32_Physician_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "신발"
+     }
+    },
+    {
+     "id": "MD_01_Surcoat_Feet",
+     "label": "흰 겉옷 기사",
+     "model": "MD_01_Surcoat_Feet",
+     "thumbnail": "thumbnails/MD_01_Surcoat_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "사슬 신발",
+      "ClothSub": "사슬 무늬와 선",
+      "ClothAccent": "가죽 끈"
+     }
+    },
+    {
+     "id": "MD_02_Parti_Feet",
+     "label": "빨강 노랑 병사",
+     "model": "MD_02_Parti_Feet",
+     "thumbnail": "thumbnails/MD_02_Parti_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "MD_03_Norman_Feet",
+     "label": "노르만 병사",
+     "model": "MD_03_Norman_Feet",
+     "thumbnail": "thumbnails/MD_03_Norman_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "MD_04_BlueKnight_Feet",
+     "label": "파랑 기사",
+     "model": "MD_04_BlueKnight_Feet",
+     "thumbnail": "thumbnails/MD_04_BlueKnight_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "쇠 신발",
+      "ClothSub": "어두운 선"
+     }
+    },
+    {
+     "id": "MD_05_Gothic_Feet",
+     "label": "고딕 판금",
+     "model": "MD_05_Gothic_Feet",
+     "thumbnail": "thumbnails/MD_05_Gothic_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "쇠 신발",
+      "ClothSub": "어두운 선"
+     }
+    },
+    {
+     "id": "MD_06_Milanese_Feet",
+     "label": "밀라노 판금",
+     "model": "MD_06_Milanese_Feet",
+     "thumbnail": "thumbnails/MD_06_Milanese_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "쇠 신발",
+      "ClothSub": "어두운 선"
+     }
+    },
+    {
+     "id": "MD_07_Gambeson_Feet",
+     "label": "누비 갑옷 보병",
+     "model": "MD_07_Gambeson_Feet",
+     "thumbnail": "thumbnails/MD_07_Gambeson_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "장화 목",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "MD_08_Brigandine_Feet",
+     "label": "브리건딘 병사",
+     "model": "MD_08_Brigandine_Feet",
+     "thumbnail": "thumbnails/MD_08_Brigandine_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "장화 목",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "CR_01_RedCross_Feet",
+     "label": "붉은 십자 기사",
+     "model": "CR_01_RedCross_Feet",
+     "thumbnail": "thumbnails/CR_01_RedCross_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "CR_02_BlackCloak_Feet",
+     "label": "검은 망토 기사",
+     "model": "CR_02_BlackCloak_Feet",
+     "thumbnail": "thumbnails/CR_02_BlackCloak_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "CR_03_BlackCross_Feet",
+     "label": "검은 십자 기사",
+     "model": "CR_03_BlackCross_Feet",
+     "thumbnail": "thumbnails/CR_03_BlackCross_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "CR_04_Squire_Feet",
+     "label": "십자군 종자",
+     "model": "CR_04_Squire_Feet",
+     "thumbnail": "thumbnails/CR_04_Squire_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "장화 목",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "CR_05_GreenLamellar_Feet",
+     "label": "녹색 외투 전사",
+     "model": "CR_05_GreenLamellar_Feet",
+     "thumbnail": "thumbnails/CR_05_GreenLamellar_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "CR_06_YellowGuard_Feet",
+     "label": "노란 외투 호위병",
+     "model": "CR_06_YellowGuard_Feet",
+     "thumbnail": "thumbnails/CR_06_YellowGuard_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "CR_07_NavyQuilt_Feet",
+     "label": "남색 누비 전사",
+     "model": "CR_07_NavyQuilt_Feet",
+     "thumbnail": "thumbnails/CR_07_NavyQuilt_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "CR_08_Commander_Feet",
+     "label": "붉은 외투 지휘관",
+     "model": "CR_08_Commander_Feet",
+     "thumbnail": "thumbnails/CR_08_Commander_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "SJ_01_SamuraiNavy_Feet",
+     "label": "남색 사무라이",
+     "model": "SJ_01_SamuraiNavy_Feet",
+     "thumbnail": "thumbnails/SJ_01_SamuraiNavy_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "정강이받이와 신발",
+      "ClothSub": "어두운 선",
+      "ClothAccent": "끈",
+      "ClothExtra": "짚신 바닥"
+     }
+    },
+    {
+     "id": "SJ_02_SamuraiBlack_Feet",
+     "label": "검은 사무라이",
+     "model": "SJ_02_SamuraiBlack_Feet",
+     "thumbnail": "thumbnails/SJ_02_SamuraiBlack_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "정강이받이와 신발",
+      "ClothSub": "어두운 선",
+      "ClothAccent": "끈",
+      "ClothExtra": "짚신 바닥"
+     }
+    },
+    {
+     "id": "SJ_03_SamuraiGreen_Feet",
+     "label": "초록 사무라이",
+     "model": "SJ_03_SamuraiGreen_Feet",
+     "thumbnail": "thumbnails/SJ_03_SamuraiGreen_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "정강이받이와 신발",
+      "ClothSub": "어두운 선",
+      "ClothAccent": "끈",
+      "ClothExtra": "짚신 바닥"
+     }
+    },
+    {
+     "id": "SJ_04_Kimono_Feet",
+     "label": "평상복 사무라이",
+     "model": "SJ_04_Kimono_Feet",
+     "thumbnail": "thumbnails/SJ_04_Kimono_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.1
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "버선",
+      "ClothSub": "나무 바닥",
+      "ClothAccent": "끈",
+      "ClothExtra": "버선 선"
+     }
+    },
+    {
+     "id": "SJ_05_JoseonRed_Feet",
+     "label": "붉은 두정갑",
+     "model": "SJ_05_JoseonRed_Feet",
+     "thumbnail": "thumbnails/SJ_05_JoseonRed_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "SJ_06_JoseonNavy_Feet",
+     "label": "남색 두정갑",
+     "model": "SJ_06_JoseonNavy_Feet",
+     "thumbnail": "thumbnails/SJ_06_JoseonNavy_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "SJ_07_JoseonLamellar_Feet",
+     "label": "조선 미늘 갑옷",
+     "model": "SJ_07_JoseonLamellar_Feet",
+     "thumbnail": "thumbnails/SJ_07_JoseonLamellar_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "SJ_08_JoseonCheollik_Feet",
+     "label": "푸른 철릭",
+     "model": "SJ_08_JoseonCheollik_Feet",
+     "thumbnail": "thumbnails/SJ_08_JoseonCheollik_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "SJ_09_NinjaNavy_Feet",
+     "label": "남색 닌자",
+     "model": "SJ_09_NinjaNavy_Feet",
+     "thumbnail": "thumbnails/SJ_09_NinjaNavy_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "각반과 버선",
+      "ClothSub": "감은 선",
+      "ClothAccent": "끈",
+      "ClothExtra": "짚신 바닥"
+     }
+    },
+    {
+     "id": "SJ_10_NinjaBlack_Feet",
+     "label": "검은 닌자",
+     "model": "SJ_10_NinjaBlack_Feet",
+     "thumbnail": "thumbnails/SJ_10_NinjaBlack_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "각반과 버선",
+      "ClothSub": "감은 선",
+      "ClothAccent": "끈",
+      "ClothExtra": "짚신 바닥"
+     }
+    },
+    {
+     "id": "SJ_11_KunoichiPurple_Feet",
+     "label": "보라 쿠노이치",
+     "model": "SJ_11_KunoichiPurple_Feet",
+     "thumbnail": "thumbnails/SJ_11_KunoichiPurple_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "각반",
+      "ClothSub": "버선과 선",
+      "ClothAccent": "끈",
+      "ClothExtra": "짚신 바닥"
+     }
+    },
+    {
+     "id": "SJ_12_KunoichiRed_Feet",
+     "label": "붉은 띠 쿠노이치",
+     "model": "SJ_12_KunoichiRed_Feet",
+     "thumbnail": "thumbnails/SJ_12_KunoichiRed_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "각반과 버선",
+      "ClothSub": "감은 선",
+      "ClothAccent": "끈",
+      "ClothExtra": "짚신 바닥"
+     }
+    },
+    {
+     "id": "RY_01_King_Feet",
+     "label": "국왕",
+     "model": "RY_01_King_Feet",
+     "thumbnail": "thumbnails/RY_01_King_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "RY_02_Queen_Feet",
+     "label": "왕비",
+     "model": "RY_02_Queen_Feet",
+     "thumbnail": "thumbnails/RY_02_Queen_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "구두",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "RY_03_Princess_Feet",
+     "label": "공주",
+     "model": "RY_03_Princess_Feet",
+     "thumbnail": "thumbnails/RY_03_Princess_Feet.png",
+     "female_only": true,
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "구두",
+      "ClothAccent": "밑창"
+     }
+    },
+    {
+     "id": "RY_04_Prince_Feet",
+     "label": "왕자",
+     "model": "RY_04_Prince_Feet",
+     "thumbnail": "thumbnails/RY_04_Prince_Feet.png",
+     "lift": 0.012,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       -1.0,
+       0.155
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장화",
+      "ClothSub": "파란 선",
+      "ClothAccent": "밑창"
+     }
     }
    ]
   },
@@ -4838,6 +6204,2362 @@
       "ClothAccent": "빛나는 무늬",
       "ClothExtra": "어두운 부분"
      }
+    },
+    {
+     "id": "SA_01_Hunter_Upper",
+     "label": "원시인 사냥꾼",
+     "model": "SA_01_Hunter_Upper",
+     "thumbnail": "thumbnails/SA_01_Hunter_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.545
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽옷",
+      "ClothSub": "얼룩",
+      "ClothAccent": "가죽 끝"
+     }
+    },
+    {
+     "id": "SA_02_IceHunter_Upper",
+     "label": "빙하기 사냥꾼",
+     "model": "SA_02_IceHunter_Upper",
+     "thumbnail": "thumbnails/SA_02_IceHunter_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.2,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽",
+      "ClothSub": "검은 털",
+      "ClothAccent": "소매",
+      "ClothExtra": "힘줄 실밥"
+     }
+    },
+    {
+     "id": "SA_03_Woman_Upper",
+     "label": "원시인 원피스",
+     "model": "SA_03_Woman_Upper",
+     "thumbnail": "thumbnails/SA_03_Woman_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.545
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽옷",
+      "ClothSub": "어깨 털",
+      "ClothAccent": "짐승 이빨",
+      "ClothExtra": "목걸이 끈"
+     }
+    },
+    {
+     "id": "SA_04_Chief_Upper",
+     "label": "원시인 족장",
+     "model": "SA_04_Chief_Upper",
+     "thumbnail": "thumbnails/SA_04_Chief_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.545
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽옷",
+      "ClothSub": "어깨 털",
+      "ClothAccent": "짐승 이빨",
+      "ClothExtra": "털 망토와 덧댄 가죽"
+     }
+    },
+    {
+     "id": "SA_05_WomanTwoPiece_Upper",
+     "label": "원시인 투피스",
+     "model": "SA_05_WomanTwoPiece_Upper",
+     "thumbnail": "thumbnails/SA_05_WomanTwoPiece_Upper.png",
+     "female_only": true,
+     "color_names": {
+      "ClothMain": "가죽 윗도리",
+      "ClothSub": "어깨 털",
+      "ClothAccent": "짐승 이빨",
+      "ClothExtra": "목걸이 끈"
+     }
+    },
+    {
+     "id": "RM_01_Legion_Upper",
+     "label": "로마 군단병",
+     "model": "RM_01_Legion_Upper",
+     "thumbnail": "thumbnails/RM_01_Legion_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "띠 사이 선",
+      "ClothAccent": "판갑"
+     }
+    },
+    {
+     "id": "RM_02_Mail_Upper",
+     "label": "로마 사슬 갑옷",
+     "model": "RM_02_Mail_Upper",
+     "thumbnail": "thumbnails/RM_02_Mail_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "사슬 바탕과 어깨판",
+      "ClothAccent": "사슬",
+      "ClothExtra": "금테"
+     }
+    },
+    {
+     "id": "RM_03_Blue_Upper",
+     "label": "파랑 군단병",
+     "model": "RM_03_Blue_Upper",
+     "thumbnail": "thumbnails/RM_03_Blue_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "띠 사이 선",
+      "ClothAccent": "판갑"
+     }
+    },
+    {
+     "id": "RM_04_Centurion_Upper",
+     "label": "백인대장",
+     "model": "RM_04_Centurion_Upper",
+     "thumbnail": "thumbnails/RM_04_Centurion_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "비늘 바탕과 등 띠",
+      "ClothAccent": "비늘과 어깨판",
+      "ClothExtra": "금테"
+     }
+    },
+    {
+     "id": "RM_05_GeneralGold_Upper",
+     "label": "금빛 장군",
+     "model": "RM_05_GeneralGold_Upper",
+     "thumbnail": "thumbnails/RM_05_GeneralGold_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "등의 흰 띠",
+      "ClothAccent": "금 갑옷",
+      "ClothExtra": "금장식"
+     }
+    },
+    {
+     "id": "RM_06_General_Upper",
+     "label": "로마 장군",
+     "model": "RM_06_General_Upper",
+     "thumbnail": "thumbnails/RM_06_General_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "보라 단",
+      "ClothAccent": "근육 갑옷",
+      "ClothExtra": "금장식"
+     }
+    },
+    {
+     "id": "RM_07_GeneralBlack_Upper",
+     "label": "검은 갑옷 장군",
+     "model": "RM_07_GeneralBlack_Upper",
+     "thumbnail": "thumbnails/RM_07_GeneralBlack_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "근육 줄",
+      "ClothAccent": "검은 갑옷",
+      "ClothExtra": "금장식"
+     }
+    },
+    {
+     "id": "RM_08_GeneralCloak_Upper",
+     "label": "망토 장군",
+     "model": "RM_08_GeneralCloak_Upper",
+     "thumbnail": "thumbnails/RM_08_GeneralCloak_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷과 망토",
+      "ClothSub": "망토 안쪽",
+      "ClothAccent": "금 갑옷",
+      "ClothExtra": "금장식"
+     }
+    },
+    {
+     "id": "TK_01_Green_Upper",
+     "label": "초록 장수",
+     "model": "TK_01_Green_Upper",
+     "thumbnail": "thumbnails/TK_01_Green_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "깃과 어두운 선",
+      "ClothAccent": "갑옷",
+      "ClothExtra": "장식"
+     }
+    },
+    {
+     "id": "TK_02_Blue_Upper",
+     "label": "파랑 장수",
+     "model": "TK_02_Blue_Upper",
+     "thumbnail": "thumbnails/TK_02_Blue_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "깃과 어두운 선",
+      "ClothAccent": "갑옷",
+      "ClothExtra": "장식"
+     }
+    },
+    {
+     "id": "TK_03_Red_Upper",
+     "label": "빨강 장수",
+     "model": "TK_03_Red_Upper",
+     "thumbnail": "thumbnails/TK_03_Red_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "깃과 어두운 선",
+      "ClothAccent": "갑옷"
+     }
+    },
+    {
+     "id": "TK_04_White_Upper",
+     "label": "흰 옷 장수",
+     "model": "TK_04_White_Upper",
+     "thumbnail": "thumbnails/TK_04_White_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "깃과 어두운 선",
+      "ClothAccent": "갑옷",
+      "ClothExtra": "장식"
+     }
+    },
+    {
+     "id": "TK_05_Beast_Upper",
+     "label": "짐승 어깨 장수",
+     "model": "TK_05_Beast_Upper",
+     "thumbnail": "thumbnails/TK_05_Beast_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "깃과 어두운 선",
+      "ClothAccent": "갑옷",
+      "ClothExtra": "장식"
+     }
+    },
+    {
+     "id": "TK_06_Discs_Upper",
+     "label": "둥근 쇠판 장수",
+     "model": "TK_06_Discs_Upper",
+     "thumbnail": "thumbnails/TK_06_Discs_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "깃과 어두운 선",
+      "ClothAccent": "갑옷",
+      "ClothExtra": "장식"
+     }
+    },
+    {
+     "id": "TK_07_Soldier_Upper",
+     "label": "삼국지 병사",
+     "model": "TK_07_Soldier_Upper",
+     "thumbnail": "thumbnails/TK_07_Soldier_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "깃과 어두운 선",
+      "ClothAccent": "갑옷",
+      "ClothExtra": "장식"
+     }
+    },
+    {
+     "id": "TK_08_Lady_Upper",
+     "label": "은빛 여장수",
+     "model": "TK_08_Lady_Upper",
+     "thumbnail": "thumbnails/TK_08_Lady_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "깃과 어두운 선",
+      "ClothAccent": "갑옷"
+     }
+    },
+    {
+     "id": "TK_09_TurbanFarmer_Upper",
+     "label": "황건적 농민",
+     "model": "TK_09_TurbanFarmer_Upper",
+     "thumbnail": "thumbnails/TK_09_TurbanFarmer_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "저고리",
+      "ClothSub": "속옷 줄",
+      "ClothAccent": "속옷",
+      "ClothExtra": "허리띠"
+     }
+    },
+    {
+     "id": "TK_10_TurbanBrown_Upper",
+     "label": "갈색 황건적",
+     "model": "TK_10_TurbanBrown_Upper",
+     "thumbnail": "thumbnails/TK_10_TurbanBrown_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "저고리",
+      "ClothSub": "깃과 소매 끝, 허리띠",
+      "ClothAccent": "가슴 천",
+      "ClothExtra": "속옷"
+     }
+    },
+    {
+     "id": "TK_11_TurbanLeader_Upper",
+     "label": "황건적 두목",
+     "model": "TK_11_TurbanLeader_Upper",
+     "thumbnail": "thumbnails/TK_11_TurbanLeader_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "어두운 선",
+      "ClothAccent": "어깨 가죽과 허리띠",
+      "ClothExtra": "단추"
+     }
+    },
+    {
+     "id": "TK_12_RattanBrown_Upper",
+     "label": "갈색 등갑병",
+     "model": "TK_12_RattanBrown_Upper",
+     "thumbnail": "thumbnails/TK_12_RattanBrown_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "등나무 틈과 허리띠",
+      "ClothAccent": "등나무 줄기",
+      "ClothExtra": "깃과 소매 끝"
+     }
+    },
+    {
+     "id": "TK_13_RattanGold_Upper",
+     "label": "금빛 등갑병",
+     "model": "TK_13_RattanGold_Upper",
+     "thumbnail": "thumbnails/TK_13_RattanGold_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "허리띠와 매듭",
+      "ClothAccent": "등나무 줄기",
+      "ClothExtra": "등나무 틈"
+     }
+    },
+    {
+     "id": "TK_14_RattanCaptain_Upper",
+     "label": "등갑병 대장",
+     "model": "TK_14_RattanCaptain_Upper",
+     "thumbnail": "thumbnails/TK_14_RattanCaptain_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "등나무 틈",
+      "ClothAccent": "등나무 줄기와 어깨",
+      "ClothExtra": "짚 허리띠"
+     }
+    },
+    {
+     "id": "TK_15_EmperorBlack_Upper",
+     "label": "검은 곤룡포",
+     "model": "TK_15_EmperorBlack_Upper",
+     "thumbnail": "thumbnails/TK_15_EmperorBlack_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "곤룡포",
+      "ClothSub": "금 단과 무늬",
+      "ClothAccent": "허리띠",
+      "ClothExtra": "안감"
+     }
+    },
+    {
+     "id": "TK_16_EmperorYellow_Upper",
+     "label": "노란 용포",
+     "model": "TK_16_EmperorYellow_Upper",
+     "thumbnail": "thumbnails/TK_16_EmperorYellow_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "용포",
+      "ClothSub": "깃",
+      "ClothAccent": "안감",
+      "ClothExtra": "허리띠"
+     }
+    },
+    {
+     "id": "TK_17_TaoistYellow_Upper",
+     "label": "노란 도사",
+     "model": "TK_17_TaoistYellow_Upper",
+     "thumbnail": "thumbnails/TK_17_TaoistYellow_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "깃과 단",
+      "ClothAccent": "속옷"
+     }
+    },
+    {
+     "id": "TK_18_TaoistWhite_Upper",
+     "label": "흰 도사",
+     "model": "TK_18_TaoistWhite_Upper",
+     "thumbnail": "thumbnails/TK_18_TaoistWhite_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "깃과 허리띠",
+      "ClothAccent": "어깨에 두른 천",
+      "ClothExtra": "안감"
+     }
+    },
+    {
+     "id": "TK_19_StrategistWhite_Upper",
+     "label": "흰 책사",
+     "model": "TK_19_StrategistWhite_Upper",
+     "thumbnail": "thumbnails/TK_19_StrategistWhite_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "학창의",
+      "ClothSub": "깃과 단",
+      "ClothAccent": "안감"
+     }
+    },
+    {
+     "id": "TK_20_StrategistTeal_Upper",
+     "label": "옥색 책사",
+     "model": "TK_20_StrategistTeal_Upper",
+     "thumbnail": "thumbnails/TK_20_StrategistTeal_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "깃과 단",
+      "ClothAccent": "옥색 소매"
+     }
+    },
+    {
+     "id": "TK_21_Farmer_Upper",
+     "label": "농부",
+     "model": "TK_21_Farmer_Upper",
+     "thumbnail": "thumbnails/TK_21_Farmer_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "저고리",
+      "ClothSub": "깃과 허리띠",
+      "ClothAccent": "허리띠 줄",
+      "ClothExtra": "속옷"
+     }
+    },
+    {
+     "id": "TK_22_VillageGirl_Upper",
+     "label": "마을 처녀",
+     "model": "TK_22_VillageGirl_Upper",
+     "thumbnail": "thumbnails/TK_22_VillageGirl_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "저고리",
+      "ClothSub": "깃",
+      "ClothAccent": "끈과 안쪽 깃",
+      "ClothExtra": "허리띠"
+     }
+    },
+    {
+     "id": "TK_23_Scholar_Upper",
+     "label": "선비",
+     "model": "TK_23_Scholar_Upper",
+     "thumbnail": "thumbnails/TK_23_Scholar_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "깃과 허리띠",
+      "ClothAccent": "속옷",
+      "ClothExtra": "소매 안쪽과 허리띠 줄"
+     }
+    },
+    {
+     "id": "TK_24_NobleLady_Upper",
+     "label": "귀부인",
+     "model": "TK_24_NobleLady_Upper",
+     "thumbnail": "thumbnails/TK_24_NobleLady_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "어깨 덮개와 허리띠",
+      "ClothAccent": "금 단",
+      "ClothExtra": "흰 속옷"
+     }
+    },
+    {
+     "id": "TK_25_Merchant_Upper",
+     "label": "상인",
+     "model": "TK_25_Merchant_Upper",
+     "thumbnail": "thumbnails/TK_25_Merchant_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "깃",
+      "ClothAccent": "조끼",
+      "ClothExtra": "허리띠"
+     }
+    },
+    {
+     "id": "TK_27_FierceGeneral_Upper",
+     "label": "검은 맹장",
+     "model": "TK_27_FierceGeneral_Upper",
+     "thumbnail": "thumbnails/TK_27_FierceGeneral_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "붉은 옷",
+      "ClothSub": "갑옷",
+      "ClothAccent": "금 단",
+      "ClothExtra": "띠 장식과 비늘"
+     }
+    },
+    {
+     "id": "TK_28_CourtDancer_Upper",
+     "label": "분홍 궁중 옷",
+     "model": "TK_28_CourtDancer_Upper",
+     "thumbnail": "thumbnails/TK_28_CourtDancer_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "저고리",
+      "ClothSub": "깃과 소매 안쪽",
+      "ClothAccent": "소매 끝",
+      "ClothExtra": "허리띠"
+     }
+    },
+    {
+     "id": "TK_29_WarriorLady_Upper",
+     "label": "붉은 여장수",
+     "model": "TK_29_WarriorLady_Upper",
+     "thumbnail": "thumbnails/TK_29_WarriorLady_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "깃",
+      "ClothAccent": "허리띠와 팔 보호대",
+      "ClothExtra": "버클과 안쪽 깃"
+     }
+    },
+    {
+     "id": "TK_30_TribalKing_Upper",
+     "label": "남쪽 부족 왕",
+     "model": "TK_30_TribalKing_Upper",
+     "thumbnail": "thumbnails/TK_30_TribalKing_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷",
+      "ClothSub": "털가죽",
+      "ClothAccent": "허리띠",
+      "ClothExtra": "뼈 장식"
+     }
+    },
+    {
+     "id": "TK_31_Chancellor_Upper",
+     "label": "재상",
+     "model": "TK_31_Chancellor_Upper",
+     "thumbnail": "thumbnails/TK_31_Chancellor_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "깃과 허리띠",
+      "ClothAccent": "금 단",
+      "ClothExtra": "속옷"
+     }
+    },
+    {
+     "id": "TK_32_Physician_Upper",
+     "label": "의원",
+     "model": "TK_32_Physician_Upper",
+     "thumbnail": "thumbnails/TK_32_Physician_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "깃과 허리띠",
+      "ClothAccent": "허리띠 줄",
+      "ClothExtra": "속옷"
+     }
+    },
+    {
+     "id": "MD_01_Surcoat_Upper",
+     "label": "흰 겉옷 기사",
+     "model": "MD_01_Surcoat_Upper",
+     "thumbnail": "thumbnails/MD_01_Surcoat_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "흰 겉옷",
+      "ClothSub": "사슬 무늬와 선",
+      "ClothAccent": "사슬",
+      "ClothExtra": "가죽 띠"
+     }
+    },
+    {
+     "id": "MD_02_Parti_Upper",
+     "label": "빨강 노랑 병사",
+     "model": "MD_02_Parti_Upper",
+     "thumbnail": "thumbnails/MD_02_Parti_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "빨강 겉옷",
+      "ClothSub": "노랑 겉옷",
+      "ClothAccent": "사슬",
+      "ClothExtra": "사슬 무늬와 선"
+     }
+    },
+    {
+     "id": "MD_03_Norman_Upper",
+     "label": "노르만 병사",
+     "model": "MD_03_Norman_Upper",
+     "thumbnail": "thumbnails/MD_03_Norman_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "사슬",
+      "ClothSub": "사슬 무늬와 선"
+     }
+    },
+    {
+     "id": "MD_04_BlueKnight_Upper",
+     "label": "파랑 기사",
+     "model": "MD_04_BlueKnight_Upper",
+     "thumbnail": "thumbnails/MD_04_BlueKnight_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "파랑 겉옷",
+      "ClothSub": "사슬과 어두운 선",
+      "ClothAccent": "쇠",
+      "ClothExtra": "금장식"
+     }
+    },
+    {
+     "id": "MD_05_Gothic_Upper",
+     "label": "고딕 판금",
+     "model": "MD_05_Gothic_Upper",
+     "thumbnail": "thumbnails/MD_05_Gothic_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "판금",
+      "ClothSub": "검은 속옷",
+      "ClothAccent": "어두운 선",
+      "ClothExtra": "금테"
+     }
+    },
+    {
+     "id": "MD_06_Milanese_Upper",
+     "label": "밀라노 판금",
+     "model": "MD_06_Milanese_Upper",
+     "thumbnail": "thumbnails/MD_06_Milanese_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "판금",
+      "ClothSub": "검은 속옷",
+      "ClothAccent": "어두운 선",
+      "ClothExtra": "가죽 띠"
+     }
+    },
+    {
+     "id": "MD_07_Gambeson_Upper",
+     "label": "누비 갑옷 보병",
+     "model": "MD_07_Gambeson_Upper",
+     "thumbnail": "thumbnails/MD_07_Gambeson_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "누비 천",
+      "ClothSub": "바느질 선",
+      "ClothAccent": "쇠 어깨판",
+      "ClothExtra": "소매 끝"
+     }
+    },
+    {
+     "id": "MD_08_Brigandine_Upper",
+     "label": "브리건딘 병사",
+     "model": "MD_08_Brigandine_Upper",
+     "thumbnail": "thumbnails/MD_08_Brigandine_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "조끼",
+      "ClothSub": "금 징",
+      "ClothAccent": "사슬",
+      "ClothExtra": "사슬 무늬와 선"
+     }
+    },
+    {
+     "id": "CR_01_RedCross_Upper",
+     "label": "붉은 십자 기사",
+     "model": "CR_01_RedCross_Upper",
+     "thumbnail": "thumbnails/CR_01_RedCross_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "십자와 줄",
+      "ClothAccent": "사슬과 쇠",
+      "ClothExtra": "사슬 무늬와 선"
+     }
+    },
+    {
+     "id": "CR_02_BlackCloak_Upper",
+     "label": "검은 망토 기사",
+     "model": "CR_02_BlackCloak_Upper",
+     "thumbnail": "thumbnails/CR_02_BlackCloak_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "십자와 줄",
+      "ClothAccent": "사슬과 쇠",
+      "ClothExtra": "사슬 무늬와 선"
+     }
+    },
+    {
+     "id": "CR_03_BlackCross_Upper",
+     "label": "검은 십자 기사",
+     "model": "CR_03_BlackCross_Upper",
+     "thumbnail": "thumbnails/CR_03_BlackCross_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "십자와 줄",
+      "ClothAccent": "사슬과 쇠",
+      "ClothExtra": "사슬 무늬와 선"
+     }
+    },
+    {
+     "id": "CR_04_Squire_Upper",
+     "label": "십자군 종자",
+     "model": "CR_04_Squire_Upper",
+     "thumbnail": "thumbnails/CR_04_Squire_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "십자와 줄",
+      "ClothAccent": "사슬과 쇠",
+      "ClothExtra": "사슬 무늬와 선"
+     }
+    },
+    {
+     "id": "CR_05_GreenLamellar_Upper",
+     "label": "녹색 외투 전사",
+     "model": "CR_05_GreenLamellar_Upper",
+     "thumbnail": "thumbnails/CR_05_GreenLamellar_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "외투",
+      "ClothSub": "갑옷 속",
+      "ClothAccent": "작은 쇠판",
+      "ClothExtra": "금장식"
+     }
+    },
+    {
+     "id": "CR_06_YellowGuard_Upper",
+     "label": "노란 외투 호위병",
+     "model": "CR_06_YellowGuard_Upper",
+     "thumbnail": "thumbnails/CR_06_YellowGuard_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "외투",
+      "ClothSub": "붉은 띠",
+      "ClothAccent": "흰 목도리",
+      "ClothExtra": "무늬와 선"
+     }
+    },
+    {
+     "id": "CR_07_NavyQuilt_Upper",
+     "label": "남색 누비 전사",
+     "model": "CR_07_NavyQuilt_Upper",
+     "thumbnail": "thumbnails/CR_07_NavyQuilt_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "누비 천",
+      "ClothSub": "바느질 선",
+      "ClothAccent": "사슬",
+      "ClothExtra": "소매 끝과 고리"
+     }
+    },
+    {
+     "id": "CR_08_Commander_Upper",
+     "label": "붉은 외투 지휘관",
+     "model": "CR_08_Commander_Upper",
+     "thumbnail": "thumbnails/CR_08_Commander_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.235,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "외투",
+      "ClothSub": "갑옷 속",
+      "ClothAccent": "작은 금판",
+      "ClothExtra": "금장식"
+     }
+    },
+    {
+     "id": "SJ_01_SamuraiNavy_Upper",
+     "label": "남색 사무라이",
+     "model": "SJ_01_SamuraiNavy_Upper",
+     "thumbnail": "thumbnails/SJ_01_SamuraiNavy_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.262,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "속옷",
+      "ClothSub": "어두운 선과 가죽",
+      "ClothAccent": "쇠판",
+      "ClothExtra": "끈"
+     }
+    },
+    {
+     "id": "SJ_02_SamuraiBlack_Upper",
+     "label": "검은 사무라이",
+     "model": "SJ_02_SamuraiBlack_Upper",
+     "thumbnail": "thumbnails/SJ_02_SamuraiBlack_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.262,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "속옷",
+      "ClothSub": "어두운 선과 가죽",
+      "ClothAccent": "쇠판",
+      "ClothExtra": "끈"
+     }
+    },
+    {
+     "id": "SJ_03_SamuraiGreen_Upper",
+     "label": "초록 사무라이",
+     "model": "SJ_03_SamuraiGreen_Upper",
+     "thumbnail": "thumbnails/SJ_03_SamuraiGreen_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.262,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "속옷",
+      "ClothSub": "어두운 선과 가죽",
+      "ClothAccent": "쇠판",
+      "ClothExtra": "끈"
+     }
+    },
+    {
+     "id": "SJ_04_Kimono_Upper",
+     "label": "평상복 사무라이",
+     "model": "SJ_04_Kimono_Upper",
+     "thumbnail": "thumbnails/SJ_04_Kimono_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "기모노",
+      "ClothSub": "기모노 선과 안쪽",
+      "ClothAccent": "허리띠",
+      "ClothExtra": "속깃"
+     }
+    },
+    {
+     "id": "SJ_05_JoseonRed_Upper",
+     "label": "붉은 두정갑",
+     "model": "SJ_05_JoseonRed_Upper",
+     "thumbnail": "thumbnails/SJ_05_JoseonRed_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "허리띠와 소매 안",
+      "ClothAccent": "털",
+      "ClothExtra": "못과 쇠 장식"
+     }
+    },
+    {
+     "id": "SJ_06_JoseonNavy_Upper",
+     "label": "남색 두정갑",
+     "model": "SJ_06_JoseonNavy_Upper",
+     "thumbnail": "thumbnails/SJ_06_JoseonNavy_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "허리띠와 소매 안",
+      "ClothAccent": "털",
+      "ClothExtra": "못과 팔 가리개"
+     }
+    },
+    {
+     "id": "SJ_07_JoseonLamellar_Upper",
+     "label": "조선 미늘 갑옷",
+     "model": "SJ_07_JoseonLamellar_Upper",
+     "thumbnail": "thumbnails/SJ_07_JoseonLamellar_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "속옷과 허리띠",
+      "ClothSub": "쇠판 바탕",
+      "ClothAccent": "쇠판",
+      "ClothExtra": "끈과 테두리"
+     }
+    },
+    {
+     "id": "SJ_08_JoseonCheollik_Upper",
+     "label": "푸른 철릭",
+     "model": "SJ_08_JoseonCheollik_Upper",
+     "thumbnail": "thumbnails/SJ_08_JoseonCheollik_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "철릭",
+      "ClothSub": "선과 고름",
+      "ClothAccent": "실띠",
+      "ClothExtra": "속옷"
+     }
+    },
+    {
+     "id": "SJ_09_NinjaNavy_Upper",
+     "label": "남색 닌자",
+     "model": "SJ_09_NinjaNavy_Upper",
+     "thumbnail": "thumbnails/SJ_09_NinjaNavy_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "윗옷",
+      "ClothSub": "허리띠와 선",
+      "ClothAccent": "손등 가리개 끈"
+     }
+    },
+    {
+     "id": "SJ_10_NinjaBlack_Upper",
+     "label": "검은 닌자",
+     "model": "SJ_10_NinjaBlack_Upper",
+     "thumbnail": "thumbnails/SJ_10_NinjaBlack_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "조끼와 사슬 무늬",
+      "ClothSub": "사슬 옷 바탕과 선",
+      "ClothAccent": "가죽 어깨판과 끈",
+      "ClothExtra": "허리띠와 팔 끈"
+     }
+    },
+    {
+     "id": "SJ_11_KunoichiPurple_Upper",
+     "label": "보라 쿠노이치",
+     "model": "SJ_11_KunoichiPurple_Upper",
+     "thumbnail": "thumbnails/SJ_11_KunoichiPurple_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겹옷",
+      "ClothSub": "망사와 속옷",
+      "ClothAccent": "허리띠",
+      "ClothExtra": "손등 가리개"
+     }
+    },
+    {
+     "id": "SJ_12_KunoichiRed_Upper",
+     "label": "붉은 띠 쿠노이치",
+     "model": "SJ_12_KunoichiRed_Upper",
+     "thumbnail": "thumbnails/SJ_12_KunoichiRed_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겹옷",
+      "ClothSub": "망사와 속옷",
+      "ClothAccent": "깃과 허리띠"
+     }
+    },
+    {
+     "id": "RY_01_King_Upper",
+     "label": "국왕",
+     "model": "RY_01_King_Upper",
+     "thumbnail": "thumbnails/RY_01_King_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷과 망토",
+      "ClothSub": "망토 안과 깃",
+      "ClothAccent": "금장식",
+      "ClothExtra": "흰 털"
+     }
+    },
+    {
+     "id": "RY_02_Queen_Upper",
+     "label": "왕비",
+     "model": "RY_02_Queen_Upper",
+     "thumbnail": "thumbnails/RY_02_Queen_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "드레스",
+      "ClothSub": "어깨 망토",
+      "ClothAccent": "금장식",
+      "ClothExtra": "보석"
+     }
+    },
+    {
+     "id": "RY_03_Princess_Upper",
+     "label": "공주",
+     "model": "RY_03_Princess_Upper",
+     "thumbnail": "thumbnails/RY_03_Princess_Upper.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "드레스 몸판",
+      "ClothSub": "리본과 깃",
+      "ClothAccent": "볼록 소매",
+      "ClothExtra": "브로치 테"
+     }
+    },
+    {
+     "id": "RY_04_Prince_Upper",
+     "label": "왕자",
+     "model": "RY_04_Prince_Upper",
+     "thumbnail": "thumbnails/RY_04_Prince_Upper.png",
+     "hides": [
+      [
+       0.0,
+       0.12,
+       0.428,
+       0.625
+      ],
+      [
+       0.075,
+       0.12,
+       0.55,
+       9.0
+      ],
+      [
+       0.12,
+       0.165,
+       0.5,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "예복",
+      "ClothSub": "파란 천과 망토",
+      "ClothAccent": "금장식"
+     }
     }
    ]
   },
@@ -5328,6 +9050,1471 @@
       "ClothAccent": "빛나는 무늬",
       "ClothExtra": "어두운 부분"
      }
+    },
+    {
+     "id": "SA_01_Hunter_Lower",
+     "label": "원시인 사냥꾼",
+     "model": "SA_01_Hunter_Lower",
+     "thumbnail": "thumbnails/SA_01_Hunter_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.33,
+       0.43
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽 치마",
+      "ClothSub": "얼룩과 속천",
+      "ClothAccent": "가죽끈"
+     }
+    },
+    {
+     "id": "SA_02_IceHunter_Lower",
+     "label": "빙하기 사냥꾼",
+     "model": "SA_02_IceHunter_Lower",
+     "thumbnail": "thumbnails/SA_02_IceHunter_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.175,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "털 자락",
+      "ClothSub": "가죽 바지",
+      "ClothAccent": "허리띠",
+      "ClothExtra": "묶은 끈"
+     }
+    },
+    {
+     "id": "SA_03_Woman_Lower",
+     "label": "원시인 원피스",
+     "model": "SA_03_Woman_Lower",
+     "thumbnail": "thumbnails/SA_03_Woman_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.33,
+       0.43
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽 치마",
+      "ClothSub": "속천",
+      "ClothAccent": "꼰 가죽끈"
+     }
+    },
+    {
+     "id": "SA_04_Chief_Lower",
+     "label": "원시인 족장",
+     "model": "SA_04_Chief_Lower",
+     "thumbnail": "thumbnails/SA_04_Chief_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.33,
+       0.43
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽 치마",
+      "ClothSub": "얼룩과 속천",
+      "ClothAccent": "허리띠"
+     }
+    },
+    {
+     "id": "SA_05_WomanTwoPiece_Lower",
+     "label": "원시인 투피스",
+     "model": "SA_05_WomanTwoPiece_Lower",
+     "thumbnail": "thumbnails/SA_05_WomanTwoPiece_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.33,
+       0.43
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "가죽 치마",
+      "ClothSub": "속천",
+      "ClothAccent": "가죽끈"
+     }
+    },
+    {
+     "id": "RM_01_Legion_Lower",
+     "label": "로마 군단병",
+     "model": "RM_01_Legion_Lower",
+     "thumbnail": "thumbnails/RM_01_Legion_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마",
+      "ClothSub": "가죽 띠와 허리띠",
+      "ClothAccent": "금장식",
+      "ClothExtra": "징"
+     }
+    },
+    {
+     "id": "RM_02_Mail_Lower",
+     "label": "로마 사슬 갑옷",
+     "model": "RM_02_Mail_Lower",
+     "thumbnail": "thumbnails/RM_02_Mail_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마",
+      "ClothSub": "가죽 띠와 허리띠",
+      "ClothAccent": "금장식"
+     }
+    },
+    {
+     "id": "RM_03_Blue_Lower",
+     "label": "파랑 군단병",
+     "model": "RM_03_Blue_Lower",
+     "thumbnail": "thumbnails/RM_03_Blue_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마",
+      "ClothSub": "가죽 띠와 허리띠",
+      "ClothAccent": "쇠 띠와 버클",
+      "ClothExtra": "징"
+     }
+    },
+    {
+     "id": "RM_04_Centurion_Lower",
+     "label": "백인대장",
+     "model": "RM_04_Centurion_Lower",
+     "thumbnail": "thumbnails/RM_04_Centurion_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마",
+      "ClothSub": "가죽 띠와 허리띠",
+      "ClothAccent": "금 징"
+     }
+    },
+    {
+     "id": "RM_05_GeneralGold_Lower",
+     "label": "금빛 장군",
+     "model": "RM_05_GeneralGold_Lower",
+     "thumbnail": "thumbnails/RM_05_GeneralGold_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마",
+      "ClothSub": "가죽 띠",
+      "ClothAccent": "금 징",
+      "ClothExtra": "흰 허리천"
+     }
+    },
+    {
+     "id": "RM_06_General_Lower",
+     "label": "로마 장군",
+     "model": "RM_06_General_Lower",
+     "thumbnail": "thumbnails/RM_06_General_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마와 흰 띠",
+      "ClothSub": "보라 단",
+      "ClothAccent": "쇠 띠",
+      "ClothExtra": "금장식"
+     }
+    },
+    {
+     "id": "RM_07_GeneralBlack_Lower",
+     "label": "검은 갑옷 장군",
+     "model": "RM_07_GeneralBlack_Lower",
+     "thumbnail": "thumbnails/RM_07_GeneralBlack_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마",
+      "ClothSub": "검은 띠",
+      "ClothAccent": "금장식",
+      "ClothExtra": "흰 허리천"
+     }
+    },
+    {
+     "id": "RM_08_GeneralCloak_Lower",
+     "label": "망토 장군",
+     "model": "RM_08_GeneralCloak_Lower",
+     "thumbnail": "thumbnails/RM_08_GeneralCloak_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마",
+      "ClothSub": "가죽 띠",
+      "ClothAccent": "금 징",
+      "ClothExtra": "흰 허리천"
+     }
+    },
+    {
+     "id": "TK_01_Green_Lower",
+     "label": "초록 장수",
+     "model": "TK_01_Green_Lower",
+     "thumbnail": "thumbnails/TK_01_Green_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "미늘",
+      "ClothSub": "미늘 사이 선",
+      "ClothAccent": "테두리",
+      "ClothExtra": "바지"
+     }
+    },
+    {
+     "id": "TK_02_Blue_Lower",
+     "label": "파랑 장수",
+     "model": "TK_02_Blue_Lower",
+     "thumbnail": "thumbnails/TK_02_Blue_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "미늘",
+      "ClothSub": "미늘 사이 선",
+      "ClothAccent": "테두리",
+      "ClothExtra": "바지"
+     }
+    },
+    {
+     "id": "TK_03_Red_Lower",
+     "label": "빨강 장수",
+     "model": "TK_03_Red_Lower",
+     "thumbnail": "thumbnails/TK_03_Red_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "미늘",
+      "ClothSub": "미늘 사이 선",
+      "ClothAccent": "테두리",
+      "ClothExtra": "바지"
+     }
+    },
+    {
+     "id": "TK_04_White_Lower",
+     "label": "흰 옷 장수",
+     "model": "TK_04_White_Lower",
+     "thumbnail": "thumbnails/TK_04_White_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "미늘",
+      "ClothSub": "미늘 사이 선",
+      "ClothAccent": "테두리",
+      "ClothExtra": "바지"
+     }
+    },
+    {
+     "id": "TK_05_Beast_Lower",
+     "label": "짐승 어깨 장수",
+     "model": "TK_05_Beast_Lower",
+     "thumbnail": "thumbnails/TK_05_Beast_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "미늘",
+      "ClothSub": "미늘 사이 선",
+      "ClothAccent": "테두리",
+      "ClothExtra": "바지"
+     }
+    },
+    {
+     "id": "TK_06_Discs_Lower",
+     "label": "둥근 쇠판 장수",
+     "model": "TK_06_Discs_Lower",
+     "thumbnail": "thumbnails/TK_06_Discs_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바탕",
+      "ClothSub": "미늘",
+      "ClothAccent": "테두리",
+      "ClothExtra": "바지"
+     }
+    },
+    {
+     "id": "TK_07_Soldier_Lower",
+     "label": "삼국지 병사",
+     "model": "TK_07_Soldier_Lower",
+     "thumbnail": "thumbnails/TK_07_Soldier_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "미늘",
+      "ClothSub": "미늘 사이 선",
+      "ClothAccent": "테두리",
+      "ClothExtra": "바지"
+     }
+    },
+    {
+     "id": "TK_08_Lady_Lower",
+     "label": "은빛 여장수",
+     "model": "TK_08_Lady_Lower",
+     "thumbnail": "thumbnails/TK_08_Lady_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "미늘",
+      "ClothSub": "미늘 사이 선",
+      "ClothAccent": "테두리",
+      "ClothExtra": "바지"
+     }
+    },
+    {
+     "id": "TK_09_TurbanFarmer_Lower",
+     "label": "황건적 농민",
+     "model": "TK_09_TurbanFarmer_Lower",
+     "thumbnail": "thumbnails/TK_09_TurbanFarmer_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지"
+     }
+    },
+    {
+     "id": "TK_10_TurbanBrown_Lower",
+     "label": "갈색 황건적",
+     "model": "TK_10_TurbanBrown_Lower",
+     "thumbnail": "thumbnails/TK_10_TurbanBrown_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지"
+     }
+    },
+    {
+     "id": "TK_11_TurbanLeader_Lower",
+     "label": "황건적 두목",
+     "model": "TK_11_TurbanLeader_Lower",
+     "thumbnail": "thumbnails/TK_11_TurbanLeader_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "어두운 선"
+     }
+    },
+    {
+     "id": "TK_12_RattanBrown_Lower",
+     "label": "갈색 등갑병",
+     "model": "TK_12_RattanBrown_Lower",
+     "thumbnail": "thumbnails/TK_12_RattanBrown_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "등나무 틈",
+      "ClothAccent": "등나무 줄기"
+     }
+    },
+    {
+     "id": "TK_13_RattanGold_Lower",
+     "label": "금빛 등갑병",
+     "model": "TK_13_RattanGold_Lower",
+     "thumbnail": "thumbnails/TK_13_RattanGold_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "등나무 틈",
+      "ClothAccent": "등나무 줄기"
+     }
+    },
+    {
+     "id": "TK_14_RattanCaptain_Lower",
+     "label": "등갑병 대장",
+     "model": "TK_14_RattanCaptain_Lower",
+     "thumbnail": "thumbnails/TK_14_RattanCaptain_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "등나무 틈",
+      "ClothAccent": "등나무 줄기"
+     }
+    },
+    {
+     "id": "TK_15_EmperorBlack_Lower",
+     "label": "검은 곤룡포",
+     "model": "TK_15_EmperorBlack_Lower",
+     "thumbnail": "thumbnails/TK_15_EmperorBlack_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "곤룡포",
+      "ClothSub": "금 단",
+      "ClothAccent": "앞 천",
+      "ClothExtra": "붉은 속치마"
+     }
+    },
+    {
+     "id": "TK_16_EmperorYellow_Lower",
+     "label": "노란 용포",
+     "model": "TK_16_EmperorYellow_Lower",
+     "thumbnail": "thumbnails/TK_16_EmperorYellow_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "용포",
+      "ClothSub": "구름 줄",
+      "ClothAccent": "구름 바탕",
+      "ClothExtra": "흰 줄"
+     }
+    },
+    {
+     "id": "TK_17_TaoistYellow_Lower",
+     "label": "노란 도사",
+     "model": "TK_17_TaoistYellow_Lower",
+     "thumbnail": "thumbnails/TK_17_TaoistYellow_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "단"
+     }
+    },
+    {
+     "id": "TK_18_TaoistWhite_Lower",
+     "label": "흰 도사",
+     "model": "TK_18_TaoistWhite_Lower",
+     "thumbnail": "thumbnails/TK_18_TaoistWhite_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothAccent": "앞 천",
+      "ClothExtra": "단"
+     }
+    },
+    {
+     "id": "TK_19_StrategistWhite_Lower",
+     "label": "흰 책사",
+     "model": "TK_19_StrategistWhite_Lower",
+     "thumbnail": "thumbnails/TK_19_StrategistWhite_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "학창의",
+      "ClothSub": "단",
+      "ClothAccent": "옆 천",
+      "ClothExtra": "주름 선"
+     }
+    },
+    {
+     "id": "TK_20_StrategistTeal_Lower",
+     "label": "옥색 책사",
+     "model": "TK_20_StrategistTeal_Lower",
+     "thumbnail": "thumbnails/TK_20_StrategistTeal_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "단",
+      "ClothAccent": "앞 천"
+     }
+    },
+    {
+     "id": "TK_21_Farmer_Lower",
+     "label": "농부",
+     "model": "TK_21_Farmer_Lower",
+     "thumbnail": "thumbnails/TK_21_Farmer_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지"
+     }
+    },
+    {
+     "id": "TK_22_VillageGirl_Lower",
+     "label": "마을 처녀",
+     "model": "TK_22_VillageGirl_Lower",
+     "thumbnail": "thumbnails/TK_22_VillageGirl_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마"
+     }
+    },
+    {
+     "id": "TK_23_Scholar_Lower",
+     "label": "선비",
+     "model": "TK_23_Scholar_Lower",
+     "thumbnail": "thumbnails/TK_23_Scholar_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포"
+     }
+    },
+    {
+     "id": "TK_24_NobleLady_Lower",
+     "label": "귀부인",
+     "model": "TK_24_NobleLady_Lower",
+     "thumbnail": "thumbnails/TK_24_NobleLady_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothAccent": "금 단",
+      "ClothExtra": "흰 치마"
+     }
+    },
+    {
+     "id": "TK_25_Merchant_Lower",
+     "label": "상인",
+     "model": "TK_25_Merchant_Lower",
+     "thumbnail": "thumbnails/TK_25_Merchant_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포"
+     }
+    },
+    {
+     "id": "TK_27_FierceGeneral_Lower",
+     "label": "검은 맹장",
+     "model": "TK_27_FierceGeneral_Lower",
+     "thumbnail": "thumbnails/TK_27_FierceGeneral_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "붉은 치마",
+      "ClothSub": "갑옷",
+      "ClothAccent": "금 단",
+      "ClothExtra": "비늘"
+     }
+    },
+    {
+     "id": "TK_28_CourtDancer_Lower",
+     "label": "분홍 궁중 옷",
+     "model": "TK_28_CourtDancer_Lower",
+     "thumbnail": "thumbnails/TK_28_CourtDancer_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마",
+      "ClothSub": "주름 선"
+     }
+    },
+    {
+     "id": "TK_29_WarriorLady_Lower",
+     "label": "붉은 여장수",
+     "model": "TK_29_WarriorLady_Lower",
+     "thumbnail": "thumbnails/TK_29_WarriorLady_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지"
+     }
+    },
+    {
+     "id": "TK_30_TribalKing_Lower",
+     "label": "남쪽 부족 왕",
+     "model": "TK_30_TribalKing_Lower",
+     "thumbnail": "thumbnails/TK_30_TribalKing_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지"
+     }
+    },
+    {
+     "id": "TK_31_Chancellor_Lower",
+     "label": "재상",
+     "model": "TK_31_Chancellor_Lower",
+     "thumbnail": "thumbnails/TK_31_Chancellor_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "앞 천",
+      "ClothAccent": "금 단"
+     }
+    },
+    {
+     "id": "TK_32_Physician_Lower",
+     "label": "의원",
+     "model": "TK_32_Physician_Lower",
+     "thumbnail": "thumbnails/TK_32_Physician_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "도포",
+      "ClothSub": "끈",
+      "ClothAccent": "병",
+      "ClothExtra": "병 띠"
+     }
+    },
+    {
+     "id": "MD_01_Surcoat_Lower",
+     "label": "흰 겉옷 기사",
+     "model": "MD_01_Surcoat_Lower",
+     "thumbnail": "thumbnails/MD_01_Surcoat_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "흰 겉옷",
+      "ClothSub": "사슬 무늬와 선",
+      "ClothAccent": "사슬"
+     }
+    },
+    {
+     "id": "MD_02_Parti_Lower",
+     "label": "빨강 노랑 병사",
+     "model": "MD_02_Parti_Lower",
+     "thumbnail": "thumbnails/MD_02_Parti_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "빨강 겉옷",
+      "ClothSub": "노랑 겉옷",
+      "ClothAccent": "바지",
+      "ClothExtra": "가죽 띠"
+     }
+    },
+    {
+     "id": "MD_03_Norman_Lower",
+     "label": "노르만 병사",
+     "model": "MD_03_Norman_Lower",
+     "thumbnail": "thumbnails/MD_03_Norman_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "사슬",
+      "ClothSub": "사슬 무늬와 선",
+      "ClothAccent": "바지"
+     }
+    },
+    {
+     "id": "MD_04_BlueKnight_Lower",
+     "label": "파랑 기사",
+     "model": "MD_04_BlueKnight_Lower",
+     "thumbnail": "thumbnails/MD_04_BlueKnight_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "파랑 겉옷",
+      "ClothSub": "사슬과 어두운 선",
+      "ClothAccent": "쇠",
+      "ClothExtra": "짙은 쇠"
+     }
+    },
+    {
+     "id": "MD_05_Gothic_Lower",
+     "label": "고딕 판금",
+     "model": "MD_05_Gothic_Lower",
+     "thumbnail": "thumbnails/MD_05_Gothic_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "판금",
+      "ClothSub": "검은 속옷",
+      "ClothAccent": "어두운 선"
+     }
+    },
+    {
+     "id": "MD_06_Milanese_Lower",
+     "label": "밀라노 판금",
+     "model": "MD_06_Milanese_Lower",
+     "thumbnail": "thumbnails/MD_06_Milanese_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "판금",
+      "ClothSub": "검은 속옷",
+      "ClothAccent": "어두운 선",
+      "ClothExtra": "가죽 띠"
+     }
+    },
+    {
+     "id": "MD_07_Gambeson_Lower",
+     "label": "누비 갑옷 보병",
+     "model": "MD_07_Gambeson_Lower",
+     "thumbnail": "thumbnails/MD_07_Gambeson_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "누비 천과 버클",
+      "ClothSub": "바느질 선",
+      "ClothAccent": "바지",
+      "ClothExtra": "가죽 띠"
+     }
+    },
+    {
+     "id": "MD_08_Brigandine_Lower",
+     "label": "브리건딘 병사",
+     "model": "MD_08_Brigandine_Lower",
+     "thumbnail": "thumbnails/MD_08_Brigandine_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지"
+     }
+    },
+    {
+     "id": "CR_01_RedCross_Lower",
+     "label": "붉은 십자 기사",
+     "model": "CR_01_RedCross_Lower",
+     "thumbnail": "thumbnails/CR_01_RedCross_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "십자와 줄",
+      "ClothAccent": "사슬",
+      "ClothExtra": "가죽 띠"
+     }
+    },
+    {
+     "id": "CR_02_BlackCloak_Lower",
+     "label": "검은 망토 기사",
+     "model": "CR_02_BlackCloak_Lower",
+     "thumbnail": "thumbnails/CR_02_BlackCloak_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "가장자리",
+      "ClothAccent": "사슬"
+     }
+    },
+    {
+     "id": "CR_03_BlackCross_Lower",
+     "label": "검은 십자 기사",
+     "model": "CR_03_BlackCross_Lower",
+     "thumbnail": "thumbnails/CR_03_BlackCross_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "십자와 줄",
+      "ClothAccent": "사슬",
+      "ClothExtra": "가죽 띠"
+     }
+    },
+    {
+     "id": "CR_04_Squire_Lower",
+     "label": "십자군 종자",
+     "model": "CR_04_Squire_Lower",
+     "thumbnail": "thumbnails/CR_04_Squire_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷",
+      "ClothSub": "버클",
+      "ClothAccent": "바지",
+      "ClothExtra": "가죽 띠"
+     }
+    },
+    {
+     "id": "CR_05_GreenLamellar_Lower",
+     "label": "녹색 외투 전사",
+     "model": "CR_05_GreenLamellar_Lower",
+     "thumbnail": "thumbnails/CR_05_GreenLamellar_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "외투",
+      "ClothSub": "갑옷 속",
+      "ClothAccent": "작은 쇠판",
+      "ClothExtra": "허리천"
+     }
+    },
+    {
+     "id": "CR_06_YellowGuard_Lower",
+     "label": "노란 외투 호위병",
+     "model": "CR_06_YellowGuard_Lower",
+     "thumbnail": "thumbnails/CR_06_YellowGuard_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "외투",
+      "ClothSub": "붉은 허리천",
+      "ClothAccent": "속옷",
+      "ClothExtra": "무늬와 선"
+     }
+    },
+    {
+     "id": "CR_07_NavyQuilt_Lower",
+     "label": "남색 누비 전사",
+     "model": "CR_07_NavyQuilt_Lower",
+     "thumbnail": "thumbnails/CR_07_NavyQuilt_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "누비 천",
+      "ClothSub": "바느질 선",
+      "ClothAccent": "바지"
+     }
+    },
+    {
+     "id": "CR_08_Commander_Lower",
+     "label": "붉은 외투 지휘관",
+     "model": "CR_08_Commander_Lower",
+     "thumbnail": "thumbnails/CR_08_Commander_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.15,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "외투",
+      "ClothSub": "갑옷 속",
+      "ClothAccent": "작은 금판",
+      "ClothExtra": "금장식"
+     }
+    },
+    {
+     "id": "SJ_01_SamuraiNavy_Lower",
+     "label": "남색 사무라이",
+     "model": "SJ_01_SamuraiNavy_Lower",
+     "thumbnail": "thumbnails/SJ_01_SamuraiNavy_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "속옷",
+      "ClothSub": "어두운 선과 가죽",
+      "ClothAccent": "쇠판",
+      "ClothExtra": "끈"
+     }
+    },
+    {
+     "id": "SJ_02_SamuraiBlack_Lower",
+     "label": "검은 사무라이",
+     "model": "SJ_02_SamuraiBlack_Lower",
+     "thumbnail": "thumbnails/SJ_02_SamuraiBlack_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "속옷",
+      "ClothSub": "어두운 선과 가죽",
+      "ClothAccent": "쇠판",
+      "ClothExtra": "끈"
+     }
+    },
+    {
+     "id": "SJ_03_SamuraiGreen_Lower",
+     "label": "초록 사무라이",
+     "model": "SJ_03_SamuraiGreen_Lower",
+     "thumbnail": "thumbnails/SJ_03_SamuraiGreen_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "속옷",
+      "ClothSub": "어두운 선과 가죽",
+      "ClothAccent": "쇠판",
+      "ClothExtra": "끈"
+     }
+    },
+    {
+     "id": "SJ_04_Kimono_Lower",
+     "label": "평상복 사무라이",
+     "model": "SJ_04_Kimono_Lower",
+     "thumbnail": "thumbnails/SJ_04_Kimono_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "하카마",
+      "ClothSub": "주름 선",
+      "ClothAccent": "옆트임 속 옷"
+     }
+    },
+    {
+     "id": "SJ_05_JoseonRed_Lower",
+     "label": "붉은 두정갑",
+     "model": "SJ_05_JoseonRed_Lower",
+     "thumbnail": "thumbnails/SJ_05_JoseonRed_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷 자락",
+      "ClothSub": "바지",
+      "ClothAccent": "털",
+      "ClothExtra": "못"
+     }
+    },
+    {
+     "id": "SJ_06_JoseonNavy_Lower",
+     "label": "남색 두정갑",
+     "model": "SJ_06_JoseonNavy_Lower",
+     "thumbnail": "thumbnails/SJ_06_JoseonNavy_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "겉옷 자락",
+      "ClothSub": "바지",
+      "ClothAccent": "털",
+      "ClothExtra": "못"
+     }
+    },
+    {
+     "id": "SJ_07_JoseonLamellar_Lower",
+     "label": "조선 미늘 갑옷",
+     "model": "SJ_07_JoseonLamellar_Lower",
+     "thumbnail": "thumbnails/SJ_07_JoseonLamellar_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "주름치마",
+      "ClothSub": "쇠판 바탕과 바지",
+      "ClothAccent": "쇠판",
+      "ClothExtra": "주름 선"
+     }
+    },
+    {
+     "id": "SJ_08_JoseonCheollik_Lower",
+     "label": "푸른 철릭",
+     "model": "SJ_08_JoseonCheollik_Lower",
+     "thumbnail": "thumbnails/SJ_08_JoseonCheollik_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "철릭 치마",
+      "ClothSub": "주름 선과 바지"
+     }
+    },
+    {
+     "id": "SJ_09_NinjaNavy_Lower",
+     "label": "남색 닌자",
+     "model": "SJ_09_NinjaNavy_Lower",
+     "thumbnail": "thumbnails/SJ_09_NinjaNavy_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "주름 선"
+     }
+    },
+    {
+     "id": "SJ_10_NinjaBlack_Lower",
+     "label": "검은 닌자",
+     "model": "SJ_10_NinjaBlack_Lower",
+     "thumbnail": "thumbnails/SJ_10_NinjaBlack_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지",
+      "ClothSub": "주름 선"
+     }
+    },
+    {
+     "id": "SJ_11_KunoichiPurple_Lower",
+     "label": "보라 쿠노이치",
+     "model": "SJ_11_KunoichiPurple_Lower",
+     "thumbnail": "thumbnails/SJ_11_KunoichiPurple_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마 자락",
+      "ClothSub": "망사와 속바지"
+     }
+    },
+    {
+     "id": "SJ_12_KunoichiRed_Lower",
+     "label": "붉은 띠 쿠노이치",
+     "model": "SJ_12_KunoichiRed_Lower",
+     "thumbnail": "thumbnails/SJ_12_KunoichiRed_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.3,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마 자락",
+      "ClothSub": "망사와 속바지",
+      "ClothAccent": "치마의 띠"
+     }
+    },
+    {
+     "id": "RY_01_King_Lower",
+     "label": "국왕",
+     "model": "RY_01_King_Lower",
+     "thumbnail": "thumbnails/RY_01_King_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "옷자락",
+      "ClothSub": "바지",
+      "ClothAccent": "금장식"
+     }
+    },
+    {
+     "id": "RY_02_Queen_Lower",
+     "label": "왕비",
+     "model": "RY_02_Queen_Lower",
+     "thumbnail": "thumbnails/RY_02_Queen_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "드레스 치마",
+      "ClothSub": "속치마",
+      "ClothAccent": "금장식"
+     }
+    },
+    {
+     "id": "RY_03_Princess_Lower",
+     "label": "공주",
+     "model": "RY_03_Princess_Lower",
+     "thumbnail": "thumbnails/RY_03_Princess_Lower.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "치마",
+      "ClothSub": "치마 선",
+      "ClothAccent": "겉자락"
+     }
+    },
+    {
+     "id": "RY_04_Prince_Lower",
+     "label": "왕자",
+     "model": "RY_04_Prince_Lower",
+     "thumbnail": "thumbnails/RY_04_Prince_Lower.png",
+     "hides": [
+      [
+       0.0,
+       0.16,
+       0.165,
+       0.434
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "바지와 옷자락",
+      "ClothSub": "파란 선"
+     }
     }
    ]
   },
@@ -5418,6 +10605,106 @@
       "ClothSub": "바디슈트",
       "ClothAccent": "빛나는 무늬",
       "ClothExtra": "어두운 부분"
+     }
+    },
+    {
+     "id": "SA_05_WomanTwoPiece_Hands",
+     "label": "원시인 투피스",
+     "model": "SA_05_WomanTwoPiece_Hands",
+     "thumbnail": "thumbnails/SA_05_WomanTwoPiece_Hands.png",
+     "female_only": true,
+     "color_names": {
+      "ClothMain": "손목 끈"
+     }
+    },
+    {
+     "id": "MD_01_Surcoat_Hands",
+     "label": "흰 겉옷 기사",
+     "model": "MD_01_Surcoat_Hands",
+     "thumbnail": "thumbnails/MD_01_Surcoat_Hands.png",
+     "hides": [
+      [
+       0.262,
+       9.0,
+       0.45,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "사슬 장갑",
+      "ClothAccent": "가죽 끈"
+     }
+    },
+    {
+     "id": "MD_04_BlueKnight_Hands",
+     "label": "파랑 기사",
+     "model": "MD_04_BlueKnight_Hands",
+     "thumbnail": "thumbnails/MD_04_BlueKnight_Hands.png",
+     "hides": [
+      [
+       0.285,
+       9.0,
+       0.45,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "쇠 장갑",
+      "ClothAccent": "금테"
+     }
+    },
+    {
+     "id": "MD_05_Gothic_Hands",
+     "label": "고딕 판금",
+     "model": "MD_05_Gothic_Hands",
+     "thumbnail": "thumbnails/MD_05_Gothic_Hands.png",
+     "hides": [
+      [
+       0.285,
+       9.0,
+       0.45,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "쇠 장갑",
+      "ClothAccent": "금테"
+     }
+    },
+    {
+     "id": "MD_06_Milanese_Hands",
+     "label": "밀라노 판금",
+     "model": "MD_06_Milanese_Hands",
+     "thumbnail": "thumbnails/MD_06_Milanese_Hands.png",
+     "hides": [
+      [
+       0.285,
+       9.0,
+       0.45,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "쇠 장갑",
+      "ClothSub": "어두운 선"
+     }
+    },
+    {
+     "id": "RY_03_Princess_Hands",
+     "label": "공주",
+     "model": "RY_03_Princess_Hands",
+     "thumbnail": "thumbnails/RY_03_Princess_Hands.png",
+     "female_only": true,
+     "hides": [
+      [
+       0.2,
+       9.0,
+       0.45,
+       9.0
+      ]
+     ],
+     "color_names": {
+      "ClothMain": "장갑"
      }
     }
    ]
@@ -5964,6 +11251,3357 @@
       "n": 2.25,
       "m": 2.4
      }
+    },
+    {
+     "id": "Hat_SA_02_IceHunter",
+     "label": "빙하기 사냥꾼 모자",
+     "model": "Hat_SA_02_IceHunter",
+     "thumbnail": "thumbnails/Hat_SA_02_IceHunter.png",
+     "color_names": {
+      "HatMain": "검은 털모자",
+      "HatSub": "앞 털",
+      "HatAccent": "붉은 끈"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.203,
+      "back": 0.196,
+      "top": 0.205,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 3.0
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.203,
+      "back": 0.196,
+      "top": 0.205,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 3.0
+     }
+    },
+    {
+     "id": "Hat_SA_04_Chief",
+     "label": "원시인 족장 머리띠",
+     "model": "Hat_SA_04_Chief",
+     "thumbnail": "thumbnails/Hat_SA_04_Chief.png",
+     "color_names": {
+      "HatMain": "머리띠",
+      "HatSub": "뼈"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_RM_01_Legion",
+     "label": "로마 군단병 투구",
+     "model": "Hat_RM_01_Legion",
+     "thumbnail": "thumbnails/Hat_RM_01_Legion.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_RM_01_LegionCrest",
+     "label": "깃 달린 군단병 투구",
+     "model": "Hat_RM_01_LegionCrest",
+     "thumbnail": "thumbnails/Hat_RM_01_LegionCrest.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "붉은 깃",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_RM_02_Mail",
+     "label": "로마 사슬 갑옷 투구",
+     "model": "Hat_RM_02_Mail",
+     "thumbnail": "thumbnails/Hat_RM_02_Mail.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_RM_04_Centurion",
+     "label": "백인대장 투구",
+     "model": "Hat_RM_04_Centurion",
+     "thumbnail": "thumbnails/Hat_RM_04_Centurion.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "붉은 깃",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_RM_05_GeneralGold",
+     "label": "금빛 장군 투구",
+     "model": "Hat_RM_05_GeneralGold",
+     "thumbnail": "thumbnails/Hat_RM_05_GeneralGold.png",
+     "color_names": {
+      "HatMain": "금 투구",
+      "HatSub": "붉은 깃",
+      "HatAccent": "어두운 금 무늬"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_RM_08_GeneralCloak",
+     "label": "망토 장군 투구",
+     "model": "Hat_RM_08_GeneralCloak",
+     "thumbnail": "thumbnails/Hat_RM_08_GeneralCloak.png",
+     "color_names": {
+      "HatMain": "금 투구",
+      "HatSub": "붉은 깃",
+      "HatAccent": "어두운 금 무늬"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.195,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.215,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_TK_01_Green",
+     "label": "초록 장수 투구",
+     "model": "Hat_TK_01_Green",
+     "thumbnail": "thumbnails/Hat_TK_01_Green.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "술",
+      "HatAccent": "금 장식과 미늘"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_TK_02_Blue",
+     "label": "파랑 장수 투구",
+     "model": "Hat_TK_02_Blue",
+     "thumbnail": "thumbnails/Hat_TK_02_Blue.png",
+     "color_names": {
+      "HatMain": "투구와 미늘",
+      "HatSub": "미늘 사이 선과 안쪽",
+      "HatAccent": "술"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_TK_03_Red",
+     "label": "빨강 장수 투구",
+     "model": "Hat_TK_03_Red",
+     "thumbnail": "thumbnails/Hat_TK_03_Red.png",
+     "color_names": {
+      "HatMain": "투구와 미늘",
+      "HatSub": "미늘 사이 선과 안쪽",
+      "HatAccent": "술 과 테두리"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_TK_04_White",
+     "label": "흰 옷 장수 투구",
+     "model": "Hat_TK_04_White",
+     "thumbnail": "thumbnails/Hat_TK_04_White.png",
+     "color_names": {
+      "HatMain": "투구와 미늘",
+      "HatSub": "미늘 사이 선과 안쪽",
+      "HatAccent": "술"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_TK_23_Scholar",
+     "label": "선비 두건",
+     "model": "Hat_TK_23_Scholar",
+     "thumbnail": "thumbnails/Hat_TK_23_Scholar.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "주름과 안쪽"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9627,
+      -0.2706,
+      0.763
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_24_NobleLady",
+     "label": "귀부인 머리 장식",
+     "model": "Hat_TK_24_NobleLady",
+     "thumbnail": "thumbnails/Hat_TK_24_NobleLady.png",
+     "color_names": {
+      "HatMain": "금장식",
+      "HatSub": "올린 머리",
+      "HatAccent": "구슬"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_25_Merchant",
+     "label": "상인 모자",
+     "model": "Hat_TK_25_Merchant",
+     "thumbnail": "thumbnails/Hat_TK_25_Merchant.png",
+     "color_names": {
+      "HatMain": "관",
+      "HatSub": "어두운 선"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9848,
+      -0.1736,
+      0.801
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_27_FierceGeneral",
+     "label": "검은 맹장 관",
+     "model": "Hat_TK_27_FierceGeneral",
+     "thumbnail": "thumbnails/Hat_TK_27_FierceGeneral.png",
+     "color_names": {
+      "HatMain": "금관",
+      "HatSub": "붉은 보석과 깃 끝",
+      "HatAccent": "흰 깃"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_30_TribalKing",
+     "label": "남쪽 부족 왕 머리띠",
+     "model": "Hat_TK_30_TribalKing",
+     "thumbnail": "thumbnails/Hat_TK_30_TribalKing.png",
+     "color_names": {
+      "HatMain": "털가죽",
+      "HatSub": "눈구멍",
+      "HatAccent": "금장식"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_31_Chancellor",
+     "label": "재상 관",
+     "model": "Hat_TK_31_Chancellor",
+     "thumbnail": "thumbnails/Hat_TK_31_Chancellor.png",
+     "color_names": {
+      "HatMain": "관",
+      "HatSub": "어두운 선"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9848,
+      -0.1736,
+      0.801
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_32_Physician",
+     "label": "의원 두건",
+     "model": "Hat_TK_32_Physician",
+     "thumbnail": "thumbnails/Hat_TK_32_Physician.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "주름과 안쪽"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9627,
+      -0.2706,
+      0.763
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_15_EmperorBlack",
+     "label": "검은 곤룡포 관",
+     "model": "Hat_TK_15_EmperorBlack",
+     "thumbnail": "thumbnails/Hat_TK_15_EmperorBlack.png",
+     "color_names": {
+      "HatMain": "금테와 금판",
+      "HatSub": "관",
+      "HatAccent": "구슬 줄"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9903,
+      -0.1392,
+      0.876
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_16_EmperorYellow",
+     "label": "노란 용포 관",
+     "model": "Hat_TK_16_EmperorYellow",
+     "thumbnail": "thumbnails/Hat_TK_16_EmperorYellow.png",
+     "color_names": {
+      "HatMain": "금관",
+      "HatSub": "상투",
+      "HatAccent": "테두리"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_17_TaoistYellow",
+     "label": "노란 도사 두건",
+     "model": "Hat_TK_17_TaoistYellow",
+     "thumbnail": "thumbnails/Hat_TK_17_TaoistYellow.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "주름과 안쪽"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9627,
+      -0.2706,
+      0.763
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_18_TaoistWhite",
+     "label": "흰 도사 두건",
+     "model": "Hat_TK_18_TaoistWhite",
+     "thumbnail": "thumbnails/Hat_TK_18_TaoistWhite.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "주름과 안쪽"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9627,
+      -0.2706,
+      0.763
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_19_StrategistWhite",
+     "label": "흰 책사 관",
+     "model": "Hat_TK_19_StrategistWhite",
+     "thumbnail": "thumbnails/Hat_TK_19_StrategistWhite.png",
+     "color_names": {
+      "HatMain": "관",
+      "HatSub": "하늘색 띠",
+      "HatAccent": "별 장식"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9848,
+      -0.1736,
+      0.801
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_20_StrategistTeal",
+     "label": "옥색 책사 관",
+     "model": "Hat_TK_20_StrategistTeal",
+     "thumbnail": "thumbnails/Hat_TK_20_StrategistTeal.png",
+     "color_names": {
+      "HatMain": "관",
+      "HatSub": "붉은 보석",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9848,
+      -0.1736,
+      0.801
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_09_TurbanFarmer",
+     "label": "황건적 농민 두건",
+     "model": "Hat_TK_09_TurbanFarmer",
+     "thumbnail": "thumbnails/Hat_TK_09_TurbanFarmer.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "주름과 안쪽"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9627,
+      -0.2706,
+      0.763
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_10_TurbanBrown",
+     "label": "갈색 황건적 두건",
+     "model": "Hat_TK_10_TurbanBrown",
+     "thumbnail": "thumbnails/Hat_TK_10_TurbanBrown.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "주름과 안쪽"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9627,
+      -0.2706,
+      0.763
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_11_TurbanLeader",
+     "label": "황건적 두목 두건",
+     "model": "Hat_TK_11_TurbanLeader",
+     "thumbnail": "thumbnails/Hat_TK_11_TurbanLeader.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "주름과 안쪽"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9627,
+      -0.2706,
+      0.763
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_12_RattanBrown",
+     "label": "갈색 등갑병 투구",
+     "model": "Hat_TK_12_RattanBrown",
+     "thumbnail": "thumbnails/Hat_TK_12_RattanBrown.png",
+     "color_names": {
+      "HatMain": "테",
+      "HatSub": "등나무 틈",
+      "HatAccent": "등나무 줄기"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_TK_13_RattanGold",
+     "label": "금빛 등갑병 투구",
+     "model": "Hat_TK_13_RattanGold",
+     "thumbnail": "thumbnails/Hat_TK_13_RattanGold.png",
+     "color_names": {
+      "HatMain": "등나무 줄기",
+      "HatSub": "등나무 틈과 안쪽",
+      "HatAccent": "테와 살"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "HairFront_13_Pompadour",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01",
+      "Horn_01_DemonSmall",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle"
+     ],
+     "hair_above": [
+      0.0,
+      0.9613,
+      -0.2756,
+      0.838
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_TK_14_RattanCaptain",
+     "label": "등갑병 대장 투구",
+     "model": "Hat_TK_14_RattanCaptain",
+     "thumbnail": "thumbnails/Hat_TK_14_RattanCaptain.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선",
+      "HatAccent": "등나무 줄기와 장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.2,
+      "top": 0.225,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_MD_01_Surcoat",
+     "label": "흰 겉옷 기사 투구",
+     "model": "Hat_MD_01_Surcoat",
+     "thumbnail": "thumbnails/Hat_MD_01_Surcoat.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_MD_02_Parti",
+     "label": "빨강 노랑 병사 투구",
+     "model": "Hat_MD_02_Parti",
+     "thumbnail": "thumbnails/Hat_MD_02_Parti.png",
+     "color_names": {
+      "HatMain": "사슬 두건",
+      "HatSub": "사슬 무늬",
+      "HatAccent": "얼굴 테"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_MD_03_Norman",
+     "label": "노르만 병사 투구",
+     "model": "Hat_MD_03_Norman",
+     "thumbnail": "thumbnails/Hat_MD_03_Norman.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선",
+      "HatAccent": "사슬 두건"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_MD_07_Gambeson",
+     "label": "누비 갑옷 보병 투구",
+     "model": "Hat_MD_07_Gambeson",
+     "thumbnail": "thumbnails/Hat_MD_07_Gambeson.png",
+     "color_names": {
+      "HatMain": "투구와 두건",
+      "HatSub": "어두운 선",
+      "HatAccent": "턱끈"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_MD_04_BlueKnight",
+     "label": "파랑 기사 투구",
+     "model": "Hat_MD_04_BlueKnight",
+     "thumbnail": "thumbnails/Hat_MD_04_BlueKnight.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_MD_05_Gothic",
+     "label": "고딕 판금 투구",
+     "model": "Hat_MD_05_Gothic",
+     "thumbnail": "thumbnails/Hat_MD_05_Gothic.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_MD_06_Milanese",
+     "label": "밀라노 판금 투구",
+     "model": "Hat_MD_06_Milanese",
+     "thumbnail": "thumbnails/Hat_MD_06_Milanese.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_CR_01_RedCross",
+     "label": "붉은 십자 기사 투구",
+     "model": "Hat_CR_01_RedCross",
+     "thumbnail": "thumbnails/Hat_CR_01_RedCross.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_CR_02_BlackCloak",
+     "label": "검은 망토 기사 투구",
+     "model": "Hat_CR_02_BlackCloak",
+     "thumbnail": "thumbnails/Hat_CR_02_BlackCloak.png",
+     "color_names": {
+      "HatMain": "천 두건",
+      "HatSub": "얼굴 테"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_CR_03_BlackCross",
+     "label": "검은 십자 기사 투구",
+     "model": "Hat_CR_03_BlackCross",
+     "thumbnail": "thumbnails/Hat_CR_03_BlackCross.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_CR_04_Squire",
+     "label": "십자군 종자 두건",
+     "model": "Hat_CR_04_Squire",
+     "thumbnail": "thumbnails/Hat_CR_04_Squire.png",
+     "color_names": {
+      "HatMain": "투구와 두건",
+      "HatSub": "어두운 선",
+      "HatAccent": "턱끈"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_CR_05_GreenLamellar",
+     "label": "녹색 외투 전사 투구",
+     "model": "Hat_CR_05_GreenLamellar",
+     "thumbnail": "thumbnails/Hat_CR_05_GreenLamellar.png",
+     "color_names": {
+      "HatMain": "터번",
+      "HatSub": "천 주름",
+      "HatAccent": "가운데 쇠 투구"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.6,
+       0.022
+      ],
+      "side": 0.208,
+      "front": 0.212,
+      "back": 0.205,
+      "top": 0.217,
+      "bottom": 2.0,
+      "n": 2.0,
+      "m": 12.0
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.6,
+       0.022
+      ],
+      "side": 0.208,
+      "front": 0.212,
+      "back": 0.205,
+      "top": 0.217,
+      "bottom": 2.0,
+      "n": 2.0,
+      "m": 12.0
+     }
+    },
+    {
+     "id": "Hat_CR_06_YellowGuard",
+     "label": "노란 외투 호위병 터번",
+     "model": "Hat_CR_06_YellowGuard",
+     "thumbnail": "thumbnails/Hat_CR_06_YellowGuard.png",
+     "color_names": {
+      "HatMain": "터번",
+      "HatSub": "천 주름",
+      "HatAccent": "붉은 모자"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.6,
+       0.022
+      ],
+      "side": 0.208,
+      "front": 0.212,
+      "back": 0.205,
+      "top": 0.217,
+      "bottom": 2.0,
+      "n": 2.0,
+      "m": 12.0
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.6,
+       0.022
+      ],
+      "side": 0.208,
+      "front": 0.212,
+      "back": 0.205,
+      "top": 0.217,
+      "bottom": 2.0,
+      "n": 2.0,
+      "m": 12.0
+     }
+    },
+    {
+     "id": "Hat_CR_07_NavyQuilt",
+     "label": "남색 누비 전사 투구",
+     "model": "Hat_CR_07_NavyQuilt",
+     "thumbnail": "thumbnails/Hat_CR_07_NavyQuilt.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "어두운 선",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.188,
+      "front": 0.194,
+      "back": 0.186,
+      "top": 0.165,
+      "bottom": 2.5,
+      "n": 2.0,
+      "m": 1.6
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.188,
+      "front": 0.194,
+      "back": 0.186,
+      "top": 0.165,
+      "bottom": 2.5,
+      "n": 2.0,
+      "m": 1.6
+     }
+    },
+    {
+     "id": "Hat_CR_08_Commander",
+     "label": "붉은 외투 지휘관 투구",
+     "model": "Hat_CR_08_Commander",
+     "thumbnail": "thumbnails/Hat_CR_08_Commander.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "사슬 드림과 선",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.196,
+      "front": 0.205,
+      "back": 0.194,
+      "top": 0.2,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_SJ_01_SamuraiNavy",
+     "label": "남색 사무라이 투구",
+     "model": "Hat_SJ_01_SamuraiNavy",
+     "thumbnail": "thumbnails/Hat_SJ_01_SamuraiNavy.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "끈",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.204,
+      "back": 0.194,
+      "top": 0.212,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.204,
+      "back": 0.194,
+      "top": 0.212,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_SJ_02_SamuraiBlack",
+     "label": "검은 사무라이 투구",
+     "model": "Hat_SJ_02_SamuraiBlack",
+     "thumbnail": "thumbnails/Hat_SJ_02_SamuraiBlack.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "끈",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.204,
+      "back": 0.194,
+      "top": 0.212,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.204,
+      "back": 0.194,
+      "top": 0.212,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_SJ_05_JoseonRed",
+     "label": "붉은 두정갑 투구",
+     "model": "Hat_SJ_05_JoseonRed",
+     "thumbnail": "thumbnails/Hat_SJ_05_JoseonRed.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "드림과 상모",
+      "HatAccent": "금장식"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.204,
+      "back": 0.194,
+      "top": 0.212,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.204,
+      "back": 0.194,
+      "top": 0.212,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_SJ_07_JoseonLamellar",
+     "label": "조선 미늘 갑옷 투구",
+     "model": "Hat_SJ_07_JoseonLamellar",
+     "thumbnail": "thumbnails/Hat_SJ_07_JoseonLamellar.png",
+     "color_names": {
+      "HatMain": "투구",
+      "HatSub": "상모와 끈",
+      "HatAccent": "쇠 장식과 쇠판"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.204,
+      "back": 0.194,
+      "top": 0.212,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.194,
+      "front": 0.204,
+      "back": 0.194,
+      "top": 0.212,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_SJ_08_JoseonCheollik",
+     "label": "푸른 철릭 전립",
+     "model": "Hat_SJ_08_JoseonCheollik",
+     "thumbnail": "thumbnails/Hat_SJ_08_JoseonCheollik.png",
+     "color_names": {
+      "HatMain": "전립",
+      "HatSub": "상모와 테두리",
+      "HatAccent": "구슬과 금띠"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.6,
+       0.022
+      ],
+      "side": 0.245,
+      "front": 0.245,
+      "back": 0.235,
+      "top": 0.217,
+      "bottom": 2.0,
+      "n": 2.0,
+      "m": 12.0
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.6,
+       0.022
+      ],
+      "side": 0.245,
+      "front": 0.245,
+      "back": 0.235,
+      "top": 0.217,
+      "bottom": 2.0,
+      "n": 2.0,
+      "m": 12.0
+     }
+    },
+    {
+     "id": "Hat_SJ_09_NinjaNavy",
+     "label": "남색 닌자 두건",
+     "model": "Hat_SJ_09_NinjaNavy",
+     "thumbnail": "thumbnails/Hat_SJ_09_NinjaNavy.png",
+     "color_names": {
+      "HatMain": "두건",
+      "HatSub": "눈 테와 주름"
+     },
+     "hide_modules": [
+      "Ears_10_Android",
+      "Ears_11_AndroidShort",
+      "Ears_12_AndroidPod",
+      "Ears_20_CatTop",
+      "Ears_21_CatSide",
+      "Ears_22_DogTop",
+      "Ears_24_RabbitTop",
+      "Ears_25_CowSide",
+      "Ears_26_RabbitUp",
+      "Ears_27_RabbitFold",
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Horn_01_DemonSmall",
+      "Horn_02_DemonCurved",
+      "Horn_03_OniPair",
+      "Horn_04_OniSingle",
+      "Horn_05_Horizontal",
+      "Horn_06_UShape",
+      "Horn_07_Ram",
+      "Horn_08_Goat",
+      "Horn_09_Antler",
+      "Horn_10_Cow"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     },
+     "ear_room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.1,
+      "front": 0.1,
+      "back": 0.1,
+      "top": 0.1,
+      "bottom": 0.1,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_SJ_10_NinjaBlack",
+     "label": "검은 닌자 머리띠",
+     "model": "Hat_SJ_10_NinjaBlack",
+     "thumbnail": "thumbnails/Hat_SJ_10_NinjaBlack.png",
+     "color_names": {
+      "HatMain": "머리띠",
+      "HatSub": "선과 못",
+      "HatAccent": "쇠판"
+     },
+     "hide_modules": [
+      "HairExtra_01_Sprout",
+      "HairExtra_02_Loop",
+      "HairExtra_03_Forelock",
+      "HairExtra_04_CrownTuft",
+      "HairExtra_05_SideTuft",
+      "Ears_21_CatSide",
+      "Ears_25_CowSide"
+     ],
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_RY_01_King",
+     "label": "국왕 왕관",
+     "model": "Hat_RY_01_King",
+     "thumbnail": "thumbnails/Hat_RY_01_King.png",
+     "color_names": {
+      "HatMain": "왕관",
+      "HatSub": "빨간 보석",
+      "HatAccent": "청록 보석"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ],
+     "room": {
+      "center": [
+       0.0,
+       0.8,
+       0.022
+      ],
+      "side": 0.214,
+      "front": 0.222,
+      "back": 0.214,
+      "top": 0.19,
+      "bottom": 2.5,
+      "n": 2.1,
+      "m": 2.4
+     }
+    },
+    {
+     "id": "Hat_RY_02_Queen",
+     "label": "왕비 왕관",
+     "model": "Hat_RY_02_Queen",
+     "thumbnail": "thumbnails/Hat_RY_02_Queen.png",
+     "color_names": {
+      "HatMain": "작은 왕관",
+      "HatSub": "보석"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_RY_03_Princess",
+     "label": "공주 티아라",
+     "model": "Hat_RY_03_Princess",
+     "thumbnail": "thumbnails/Hat_RY_03_Princess.png",
+     "color_names": {
+      "HatMain": "티아라",
+      "HatSub": "하트 보석"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
+    },
+    {
+     "id": "Hat_RY_04_Prince",
+     "label": "왕자 머리띠",
+     "model": "Hat_RY_04_Prince",
+     "thumbnail": "thumbnails/Hat_RY_04_Prince.png",
+     "color_names": {
+      "HatMain": "금 머리띠",
+      "HatSub": "보석"
+     },
+     "hair_above": [
+      0.0,
+      1.0,
+      0.0,
+      9.0
+     ],
+     "pivot": [
+      0.0,
+      0.862,
+      0.022
+     ]
     }
    ]
   },
@@ -6981,6 +15619,75 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "id": "Gear_SA_StoneSpear",
+     "label": "돌창",
+     "model": "Gear_SA_StoneSpear",
+     "thumbnail": "thumbnails/Gear_SA_StoneSpear.png",
+     "color_names": {
+      "GearMain": "돌날",
+      "GearSub": "자루",
+      "GearAccent": "묶은 끈",
+      "GearExtra": "어두운 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_RM_Pilum",
+     "label": "로마 투창",
+     "model": "Gear_RM_Pilum",
+     "thumbnail": "thumbnails/Gear_RM_Pilum.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_RM_Scutum",
+     "label": "로마 사각방패",
+     "model": "Gear_RM_Scutum",
+     "thumbnail": "thumbnails/Gear_RM_Scutum.png",
+     "color_names": {
+      "GearMain": "앞면",
+      "GearSub": "테두리",
+      "GearAccent": "무늬",
+      "GearExtra": "뒷면"
+     },
+     "gear_move": [
+      0.024,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      0.0,
+      -270.0,
+      -290.0
+     ],
+     "motions_of": "Gear_02_Shield"
     }
    ]
   },
@@ -7998,6 +16705,75 @@
       0.0,
       0.0
      ]
+    },
+    {
+     "id": "Gear_SA_StoneSpear",
+     "label": "돌창",
+     "model": "Gear_SA_StoneSpear",
+     "thumbnail": "thumbnails/Gear_SA_StoneSpear.png",
+     "color_names": {
+      "GearMain": "돌날",
+      "GearSub": "자루",
+      "GearAccent": "묶은 끈",
+      "GearExtra": "어두운 부분"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_RM_Pilum",
+     "label": "로마 투창",
+     "model": "Gear_RM_Pilum",
+     "thumbnail": "thumbnails/Gear_RM_Pilum.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      75.0,
+      0.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_RM_Scutum",
+     "label": "로마 사각방패",
+     "model": "Gear_RM_Scutum",
+     "thumbnail": "thumbnails/Gear_RM_Scutum.png",
+     "color_names": {
+      "GearMain": "앞면",
+      "GearSub": "테두리",
+      "GearAccent": "무늬",
+      "GearExtra": "뒷면"
+     },
+     "gear_move": [
+      -0.024,
+      0.0,
+      0.0
+     ],
+     "gear_turn": [
+      0.0,
+      -90.0,
+      -70.000015
+     ],
+     "motions_of": "Gear_02_Shield"
     }
    ]
   },
@@ -8726,6 +17502,75 @@
       -90.0,
       0.0
      ]
+    },
+    {
+     "id": "Gear_SA_StoneSpear",
+     "label": "돌창",
+     "model": "Gear_SA_StoneSpear",
+     "thumbnail": "thumbnails/Gear_SA_StoneSpear.png",
+     "color_names": {
+      "GearMain": "돌날",
+      "GearSub": "자루",
+      "GearAccent": "묶은 끈",
+      "GearExtra": "어두운 부분"
+     },
+     "gear_move": [
+      0.22,
+      -0.15,
+      -0.055
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_RM_Pilum",
+     "label": "로마 투창",
+     "model": "Gear_RM_Pilum",
+     "thumbnail": "thumbnails/Gear_RM_Pilum.png",
+     "color_names": {
+      "GearMain": "쇠 부분",
+      "GearSub": "자루",
+      "GearAccent": "장식",
+      "GearExtra": "손잡이 끈"
+     },
+     "gear_move": [
+      0.22,
+      -0.15,
+      -0.055
+     ],
+     "gear_turn": [
+      58.000008,
+      -90.0,
+      0.0
+     ],
+     "motions_of": "Gear_11_Spear"
+    },
+    {
+     "id": "Gear_RM_Scutum",
+     "label": "로마 사각방패",
+     "model": "Gear_RM_Scutum",
+     "thumbnail": "thumbnails/Gear_RM_Scutum.png",
+     "color_names": {
+      "GearMain": "앞면",
+      "GearSub": "테두리",
+      "GearAccent": "무늬",
+      "GearExtra": "뒷면"
+     },
+     "gear_move": [
+      0.0,
+      -0.02,
+      -0.045
+     ],
+     "gear_turn": [
+      0.0,
+      -180.0,
+      0.0
+     ],
+     "motions_of": "Gear_02_Shield"
     }
    ]
   },
@@ -11341,6 +20186,28 @@
    "Blade": [
     0.0,
     0.064,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_SA_StoneSpear": {
+   "Pole": [
+    0.0,
+    0.0,
+    0.0,
+    -0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ]
+  },
+  "Gear_RM_Pilum": {
+   "Pole": [
+    0.0,
+    0.0,
     0.0,
     -0.707107,
     0.0,
