@@ -33,6 +33,8 @@ static func glb(character: SDCharacter, name: String) -> String:
 
 
 static func write(character: SDCharacter, name: String, path: String) -> Error:
+	var merged := character.is_merged()
+	character.unmerge()      # the file keeps the parts
 	var motion := character.get_motion()
 	var arms := character.arms_down
 	if motion != "":
@@ -42,6 +44,8 @@ static func write(character: SDCharacter, name: String, path: String) -> Error:
 	character.arms_down = arms
 	if motion != "":
 		character.play_motion(motion)
+	if merged:
+		character.merge()
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null:
 		return FileAccess.get_open_error()

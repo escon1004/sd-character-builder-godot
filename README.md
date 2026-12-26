@@ -68,6 +68,14 @@ character.set_expression("Smile")
 character.play_motion("Walk")
 ```
 
+**Many characters on screen, or on phones.** A dressed character takes about 20 to 26 draw calls. `merge()` joins its parts into about 2 to 5, and it looks the same:
+
+```gdscript
+character.merge()      # about 15 ms on a PC, best done while loading
+```
+
+Motions, expressions, neck and arms go on working. When you change a part, a color or a slider, the character goes back to its parts by itself; call `merge()` again when you are done. For a saved character, turn on `merge_on_start` on the `SDCharacter` node. With 20 walking characters on our test PC, the CPU time for drawing went from 6.4 ms to 0.7 ms. We have not measured it on a phone yet. In the customizer, **Merge into one** in the Save tab shows the effect.
+
 **As a model.** Export as GLB in the Save tab. The model has the skeleton and the expressions as blend shapes. Motions are not in the GLB.
 
 ## Requirements
@@ -87,5 +95,7 @@ Made and tested with Godot 4.8 and the Compatibility renderer on Windows. Other 
 - You may use the characters you make and the built-in parts commercially, without credit.
 - You may put the tool in your game as a character customization feature and offer it to your players, also in commercial games and also with changed features. Just give credit; you do not have to publish your source code.
 - The tool itself is not for sale. A modified tool, meaning one whose features were changed so that it is no longer compatible with the original tool, may not be redistributed commercially either. We want an open source ecosystem to grow around the original tool.
+
+Ideas for new features and bug fixes are welcome as [pull requests](https://github.com/escon1004/sd-character-builder-godot/pulls).
 
 The text of the license applies, not this summary. The Noto fonts are under the SIL Open Font License 1.1, see [Third-Party Notices](Third-Party%20Notices.txt).

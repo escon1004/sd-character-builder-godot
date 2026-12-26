@@ -564,6 +564,11 @@ func _saves() -> void:
 	_wide("GLB로 내보내기", func() -> void:
 		var path := SDExporter.glb(character, _file_name)
 		_say("GLB: " + path if path else SDWords.t("실패했습니다: {0}", SDExporter.folder())))
+	_wide("합치기 풀기" if character.is_merged() else "하나로 합치기", func() -> void:
+		var before := character.draw_count()
+		if character.is_merged(): character.unmerge()
+		else: character.merge()
+		_say(SDWords.t("그리기 횟수: {0}", "%d → %d" % [before, character.draw_count()])))
 	_wide("내보낸 폴더 열기", func() -> void:
 		DirAccess.make_dir_recursive_absolute(SDExporter.folder())
 		OS.shell_open(SDExporter.folder())

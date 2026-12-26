@@ -68,6 +68,14 @@ character.set_expression("Smile")
 character.play_motion("Walk")
 ```
 
+**多个角色同屏或手机游戏。** 一个穿好衣服的角色大约需要 20 到 26 次绘制。`merge()` 会把部件合并成大约 2 到 5 次，外观不变：
+
+```gdscript
+character.merge()      # 在电脑上约 15 毫秒，建议在加载时调用
+```
+
+合并后动作、表情、脖子长度和手臂位置照常可用。更换部件、颜色或滑块时，角色会自动恢复为单独的部件，改完后请再次调用 `merge()`。对于已保存的角色，请打开 `SDCharacter` 节点的 `merge_on_start`。在我们的测试电脑上，20 个行走的角色用于绘制的 CPU 时间从 6.4 毫秒降到 0.7 毫秒。尚未在手机上测量。在自定义界面中，可以用保存页的 **合并为一体** 查看效果。
+
 **作为模型。** 在保存页面导出为 GLB。模型包含骨骼和表情(混合形状)。GLB 中不含动作。
 
 ## 运行环境
@@ -87,5 +95,7 @@ character.play_motion("Walk")
 - 您制作的角色和内置部件可用于商业用途，无需署名。
 - 可以把工具作为角色自定义功能放进游戏并提供给玩家，商业游戏和修改了功能的工具也可以。只需署名，无需公开源代码。
 - 工具本身不得出售。修改版工具，即功能发生任何变化而不再与原版兼容的工具，也不得进行商业再分发。这是因为我们希望围绕原版工具形成开源生态。
+
+欢迎通过 [Pull Request](https://github.com/escon1004/sd-character-builder-godot/pulls) 提交新功能建议和错误修复。
 
 以许可证原文为准，而非此概要。Noto 字体采用 SIL Open Font License 1.1，参见 [Third-Party Notices](Third-Party%20Notices.txt)。

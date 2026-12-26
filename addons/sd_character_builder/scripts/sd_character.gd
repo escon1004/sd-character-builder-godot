@@ -51,6 +51,8 @@ class Tinted:
 
 ## A character saved in the customizer. It is put on when the scene starts.
 @export_file("*.json") var preset := ""
+## Joins the parts once the character stands: about 3 draw calls instead of about 25. For characters whose look stays the same, see merge().
+@export var merge_on_start := false
 ## 0 = chin on the shoulders, 1 = longest neck.
 @export_range(0, 1) var neck := 0.5:
 	set(v): neck = clampf(v, 0, 1); _apply_pose()
@@ -83,6 +85,8 @@ var _clip: Animation
 var _tracks: Array = []
 var _time := 0.0
 var _beat := 0.0
+var _merged: Array[MeshInstance3D] = []
+var _parts_off: Array[MeshInstance3D] = []      # what the merged meshes stand for
 static var _toon: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon.gdshader")
 static var _toon_clear: Shader = preload("res://addons/sd_character_builder/shaders/sd_toon_clear.gdshader")
 
@@ -95,9 +99,12 @@ func _ready() -> void:
 			push_warning("Cannot read the character " + preset)
 		else:
 			apply_preset(p)
+	if merge_on_start:
+		merge()
 
 
 func build() -> void:
+	unmerge()
 	if _body:
 		_body.free()
 	_worn.clear(); _tinted.clear(); _body_colors.clear()
@@ -121,6 +128,7 @@ func build() -> void:
 
 ## Default parts, original colours, neutral face. Male or female stays as chosen.
 func reset_all() -> void:
+	unmerge()
 	_colors.clear(); _shapes.clear()
 	iris = 0; pupil = -1; expression = ""
 	neck = 0.5; arms_down = 0.8
@@ -183,6 +191,7 @@ func _set_male(value: bool) -> void:
 
 
 func _attach(slot: String, index: int) -> void:
+	unmerge()
 	_detach(slot)
 	if slot == "Hat":
 		_hat = null
@@ -419,6 +428,7 @@ func get_body(key: String) -> float:
 
 ## -1 to 1, 0 is the usual build of the chosen sex. Keys: BODY_SLIDERS.
 func set_body(key: String, value: float) -> void:
+	unmerge()
 	_shapes[key] = clampf(value, -1, 1)
 	_apply_body()
 
@@ -439,6 +449,7 @@ func _current_build() -> Dictionary:
 
 
 func _apply_body() -> void:
+	unmerge()
 	_apply_pose()
 	if _torso == null:
 		return
@@ -757,6 +768,7 @@ func _same(c: Color, channel: String) -> bool:
 
 
 func _apply_colors() -> void:
+	unmerge()
 	for t in _tinted:
 		t.material.set_shader_parameter("base_color", _resolve(t))
 		if _is_iris(t.channel):
@@ -810,10 +822,13 @@ func set_expression(shape: String) -> void:
 	expression = shape
 	for slot: String in ["Eyes", "EyeBrow", "Mouth"]:
 		_apply_shapes(slot, false)
+	_show_expression()
 	changed.emit()
 
 
 func _apply_shapes(slot: String, reshape := true) -> void:
+	if reshape:
+		unmerge()
 	if slot == "HairTail":
 		_apply_shapes("HairTie", reshape)
 	if reshape and slot in ["Eyes", "EyeBrow"]:
@@ -871,6 +886,61 @@ func _apply_warp(slot: String) -> void:
 		"thickness": pow(3.0 if brow else 1.3, get_shape(slot, "Warp_Thickness")),
 		"arch": 1 + get_shape(slot, "Warp_Arch") * 2,
 	})
+
+
+# ---------------------------------------------------------------- merging
+
+## Joins all parts into a few meshes, so that many characters can be on screen. Motions, expressions, neck and arms go on working.
+## Any other change goes back to the parts by itself; merge again when it is done. Takes a moment, so do it while loading.
+func merge() -> void:
+	if is_merged() or skeleton == null:
+		return
+	for m: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
+		if m.visible and m.mesh and m.skin:
+			_parts_off.append(m)
+	_merged = SDMerger.merge(_parts_off, skeleton)
+	for m in _parts_off:
+		m.visible = false
+		m.skeleton = NodePath()      # else the skeleton would go on moving them
+	for m in _merged:
+		skeleton.add_child(m)
+		m.skeleton = NodePath("..")
+	_show_expression()
+	changed.emit()
+
+
+## Back to the single parts.
+func unmerge() -> void:
+	if not is_merged():
+		return
+	for m in _merged:
+		skeleton.remove_child(m)
+		m.queue_free()
+	_merged = []
+	for m in _parts_off:
+		m.skeleton = m.get_path_to(skeleton)
+		m.visible = true
+	_parts_off = []
+
+
+func is_merged() -> bool:
+	return not _merged.is_empty()
+
+
+## Draw calls this character takes now.
+func draw_count() -> int:
+	var count := 0
+	for m: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
+		if m.visible and m.mesh:
+			count += m.mesh.get_surface_count()
+	return count
+
+
+func _show_expression() -> void:
+	for m in _merged:
+		for x in EXPRESSIONS:
+			if x != "":
+				_set_weight(m, x, 1.0 if x == expression else 0.0)
 
 
 # ---------------------------------------------------------------- saving
