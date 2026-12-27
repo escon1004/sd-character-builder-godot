@@ -6,6 +6,7 @@ extends RefCounted
 const WALL := 1.00001        # a little play, so that rounding does not shorten moves along the wall
 
 var center: Vector3
+var _from: Vector4           # hats open at the top: only what lies above this plane is cut
 var _side: float
 var _front: float
 var _back: float
@@ -19,13 +20,15 @@ var _known := {}
 var _caps := {}              # corners that belong to the lid on a cut
 
 
-func _init(room: Dictionary) -> void:
+func _init(room: Dictionary, from := Vector4.ZERO) -> void:
+	_from = from
 	center = Vector3(room.center[0], room.center[1], room.center[2])
 	_side = room.side; _front = room.front; _back = room.back; _top = room.top; _bottom = room.bottom; _n = room.n; _m = room.m
 
 
 ## 1 on the wall, more outside.
 func out(p: Vector3) -> float:
+	if _from.x * p.x + _from.y * p.y + _from.z * p.z < _from.w: return 0.0
 	p -= center
 	var around := pow(absf(p.x) / _side, _n) + pow(absf(p.z) / (_front if p.z > 0 else _back), _n)
 	return pow(pow(around, _m / _n) + pow(absf(p.y) / (_bottom if p.y < 0 else _top), _m), 1 / _m)

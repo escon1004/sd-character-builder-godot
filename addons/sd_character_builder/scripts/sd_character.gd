@@ -496,24 +496,27 @@ func _fit_hat(slot: String) -> void:
 	var ear_room: SDHairRoom = null
 	if hat.has("ear_room"):
 		ear_room = SDHairRoom.new(hat.ear_room)      # comes down over the ears, so tied hair is tucked in too
+	var edge: Vector4 = Vector4(hat.hair_above[0], hat.hair_above[1], hat.hair_above[2], hat.hair_above[3]) if hat else Vector4.ZERO
+	var open := false      # a crown or a strap does both: it tucks the loose hair in where it sits, and its room counts only above its edge
 	if hat.get("room", {}).get("side", 0.0) > 0:
-		room = SDHairRoom.new(hat.room)      # a closed helmet cuts all hair to its room, other hats tuck the loose hair in
-	elif hat and _hat == null:
-		_hat = SDHatFit.new(_worn.Hat.full[0], Vector4(hat.hair_above[0], hat.hair_above[1], hat.hair_above[2], hat.hair_above[3]), _vector(hat.pivot), ear_room != null)
+		open = edge.w < 5
+		room = SDHairRoom.new(hat.room, edge if open else Vector4.ZERO)      # a closed helmet cuts all hair to its room, other hats tuck the loose hair in
+	if hat and _hat == null and (room == null or open):
+		_hat = SDHatFit.new(_worn.Hat.full[0], edge, _vector(hat.pivot), ear_room != null and not open, open)
 	for near: String in _worn:
 		if near not in NEAR_HAT or (slot != "Hat" and near != slot):
 			continue
 		var w: Worn = _worn[near]
 		var hidden := hidden_by_hat(near)
-		swing.hold(near, hidden or room != null)
+		swing.hold(near, hidden or (room != null and not open))
 		for i in w.meshes.size():
 			w.meshes[i].visible = not hidden
 			var mesh := w.full[i]
 			if not hidden and near == "EarSide":
 				if ear_room: mesh = ear_room.cut(mesh)
 			elif not hidden and (near in HAIR_SLOTS or near in BEARD_SLOTS):
-				if room: mesh = room.cut(mesh)
-				elif hat and near in HAIR_SLOTS and (ear_room or near in TUCKED): mesh = _hat.tuck(mesh)      # only a closed helmet cuts beards
+				if hat and near in HAIR_SLOTS and (near in TUCKED or ear_room) and (room == null or open and near in TUCKED): mesh = _hat.tuck(mesh)
+				if room and not (open and near in BEARD_SLOTS): mesh = room.cut(mesh)      # only a closed helmet cuts beards
 			w.meshes[i].mesh = mesh
 		if near in HAIR_SLOTS or near in BEARD_SLOTS or near == "EarSide":
 			_apply_shapes(near, false)

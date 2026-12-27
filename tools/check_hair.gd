@@ -140,7 +140,8 @@ func helmet() -> void:
 	c.play_motion("Run")
 	for i in c.catalog.modules("Hat").size():
 		c.equip("Hat", i); walk(0.3)
-		var closed: bool = c.catalog.modules("Hat")[i].get("room", {}).get("side", 0.0) > 0
+		var hat: Dictionary = c.catalog.modules("Hat")[i]
+		var closed: bool = hat.get("room", {}).get("side", 0.0) > 0 and hat.hair_above[3] > 5      # a crown is open at the top
 		_check("hair keeps still only when hidden or in closed helmets: " + c.worn_id("Hat"), c.swing.chains.all(func(k: SDHairSwing.Chain) -> bool: return k.still == (k.slot != "Tail" and (closed or c.hidden_by_hat(k.slot)))) and (closed or bend(c.swing) > 1))
 	c.equip("Hat", -1); walk(0.3)
 	_check("swings again without a helmet", bend(c.swing) > 1)

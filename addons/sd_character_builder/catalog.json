@@ -196,6 +196,54 @@
      "label": "둥근 앞머리",
      "model": "HairFront_21_RoundFringe",
      "thumbnail": "thumbnails/HairFront_21_RoundFringe.png"
+    },
+    {
+     "id": "HairFront_22_LongCurtain",
+     "label": "긴 커튼",
+     "model": "HairFront_22_LongCurtain",
+     "thumbnail": "thumbnails/HairFront_22_LongCurtain.png"
+    },
+    {
+     "id": "HairFront_23_LongSweep",
+     "label": "한쪽으로 길게",
+     "model": "HairFront_23_LongSweep",
+     "thumbnail": "thumbnails/HairFront_23_LongSweep.png"
+    },
+    {
+     "id": "HairFront_24_ThreePart",
+     "label": "세 갈래 앞머리",
+     "model": "HairFront_24_ThreePart",
+     "thumbnail": "thumbnails/HairFront_24_ThreePart.png"
+    },
+    {
+     "id": "HairFront_25_ThreePartWing",
+     "label": "옆 날개 앞머리",
+     "model": "HairFront_25_ThreePartWing",
+     "thumbnail": "thumbnails/HairFront_25_ThreePartWing.png"
+    },
+    {
+     "id": "HairFront_26_BroadFringe",
+     "label": "넓은 앞머리",
+     "model": "HairFront_26_BroadFringe",
+     "thumbnail": "thumbnails/HairFront_26_BroadFringe.png"
+    },
+    {
+     "id": "HairFront_27_JaggedLine",
+     "label": "톱니 올백",
+     "model": "HairFront_27_JaggedLine",
+     "thumbnail": "thumbnails/HairFront_27_JaggedLine.png"
+    },
+    {
+     "id": "HairFront_28_SpikyFringe",
+     "label": "뻗친 앞머리",
+     "model": "HairFront_28_SpikyFringe",
+     "thumbnail": "thumbnails/HairFront_28_SpikyFringe.png"
+    },
+    {
+     "id": "HairFront_29_StarTuft",
+     "label": "별 모양 앞머리",
+     "model": "HairFront_29_StarTuft",
+     "thumbnail": "thumbnails/HairFront_29_StarTuft.png"
     }
    ]
   },
@@ -310,6 +358,54 @@
      "label": "볼륨 단발",
      "model": "HairBack_12_AiryBob",
      "thumbnail": "thumbnails/HairBack_12_AiryBob.png"
+    },
+    {
+     "id": "HairBack_13_TwoLayer",
+     "label": "짧은 두 층",
+     "model": "HairBack_13_TwoLayer",
+     "thumbnail": "thumbnails/HairBack_13_TwoLayer.png"
+    },
+    {
+     "id": "HairBack_14_SharpSides",
+     "label": "뾰족한 양옆",
+     "model": "HairBack_14_SharpSides",
+     "thumbnail": "thumbnails/HairBack_14_SharpSides.png"
+    },
+    {
+     "id": "HairBack_15_FlippedBob",
+     "label": "뻗친 층단발",
+     "model": "HairBack_15_FlippedBob",
+     "thumbnail": "thumbnails/HairBack_15_FlippedBob.png"
+    },
+    {
+     "id": "HairBack_16_FlickBob",
+     "label": "뒤가 뻗친 단발",
+     "model": "HairBack_16_FlickBob",
+     "thumbnail": "thumbnails/HairBack_16_FlickBob.png"
+    },
+    {
+     "id": "HairBack_17_PointedBob",
+     "label": "뾰족 단발",
+     "model": "HairBack_17_PointedBob",
+     "thumbnail": "thumbnails/HairBack_17_PointedBob.png"
+    },
+    {
+     "id": "HairBack_18_SpikyShort",
+     "label": "뾰족 짧은 머리",
+     "model": "HairBack_18_SpikyShort",
+     "thumbnail": "thumbnails/HairBack_18_SpikyShort.png"
+    },
+    {
+     "id": "HairBack_19_SpikyAll",
+     "label": "사방으로 뻗침",
+     "model": "HairBack_19_SpikyAll",
+     "thumbnail": "thumbnails/HairBack_19_SpikyAll.png"
+    },
+    {
+     "id": "HairBack_20_WideFlicks",
+     "label": "가닥 뻗침",
+     "model": "HairBack_20_WideFlicks",
+     "thumbnail": "thumbnails/HairBack_20_WideFlicks.png"
     }
    ]
   },
@@ -15116,33 +15212,27 @@
       "Horn_07_Ram",
       "Horn_08_Goat",
       "Horn_09_Antler",
-      "Horn_10_Cow"
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01"
      ],
      "hair_above": [
       0.0,
-      1.0,
-      0.0,
-      9.0
+      0.9932,
+      -0.116,
+      0.7723
      ],
      "pivot": [
       0.0,
       0.862,
       0.022
      ],
-     "room": {
-      "center": [
-       0.0,
-       0.6,
-       0.022
-      ],
-      "side": 0.208,
-      "front": 0.212,
-      "back": 0.205,
-      "top": 0.217,
-      "bottom": 2.0,
-      "n": 2.0,
-      "m": 12.0
-     },
      "ear_room": {
       "center": [
        0.0,
@@ -15193,33 +15283,27 @@
       "Horn_07_Ram",
       "Horn_08_Goat",
       "Horn_09_Antler",
-      "Horn_10_Cow"
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01"
      ],
      "hair_above": [
       0.0,
-      1.0,
-      0.0,
-      9.0
+      0.9932,
+      -0.116,
+      0.7723
      ],
      "pivot": [
       0.0,
       0.862,
       0.022
      ],
-     "room": {
-      "center": [
-       0.0,
-       0.6,
-       0.022
-      ],
-      "side": 0.208,
-      "front": 0.212,
-      "back": 0.205,
-      "top": 0.217,
-      "bottom": 2.0,
-      "n": 2.0,
-      "m": 12.0
-     },
      "ear_room": {
       "center": [
        0.0,
@@ -15732,33 +15816,27 @@
       "Horn_07_Ram",
       "Horn_08_Goat",
       "Horn_09_Antler",
-      "Horn_10_Cow"
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01"
      ],
      "hair_above": [
       0.0,
       1.0,
       0.0,
-      9.0
+      0.822
      ],
      "pivot": [
       0.0,
       0.862,
       0.022
      ],
-     "room": {
-      "center": [
-       0.0,
-       0.6,
-       0.022
-      ],
-      "side": 0.245,
-      "front": 0.245,
-      "back": 0.235,
-      "top": 0.217,
-      "bottom": 2.0,
-      "n": 2.0,
-      "m": 12.0
-     },
      "ear_room": {
       "center": [
        0.0,
@@ -15893,9 +15971,9 @@
      },
      "hair_above": [
       0.0,
-      1.0,
-      0.0,
-      9.0
+      0.9977,
+      0.0685,
+      0.9278
      ],
      "pivot": [
       0.0,
@@ -15908,13 +15986,13 @@
        0.8,
        0.022
       ],
-      "side": 0.214,
-      "front": 0.222,
-      "back": 0.214,
-      "top": 0.19,
+      "side": 0.9,
+      "front": 0.9,
+      "back": 0.9,
+      "top": 0.9,
       "bottom": 2.5,
-      "n": 2.1,
-      "m": 2.4
+      "n": 2.0,
+      "m": 2.0
      }
     },
     {
@@ -16029,7 +16107,7 @@
      ],
      "room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16043,7 +16121,7 @@
      },
      "ear_room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16079,14 +16157,6 @@
       "HairExtra_03_Forelock",
       "HairExtra_04_CrownTuft",
       "HairExtra_05_SideTuft",
-      "HairHighBunTail_01",
-      "HairHighPonyTail_01",
-      "HairPonyTail_01",
-      "HairSidePonyTail_01",
-      "HairTwinBunTail_01",
-      "HairTwinBunTail_02",
-      "HairTwinBunTail_03",
-      "HairTwinTail_01",
       "Horn_01_DemonSmall",
       "Horn_02_DemonCurved",
       "Horn_03_OniPair",
@@ -16096,7 +16166,15 @@
       "Horn_07_Ram",
       "Horn_08_Goat",
       "Horn_09_Antler",
-      "Horn_10_Cow"
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01"
      ],
      "hair_above": [
       0.0,
@@ -16111,7 +16189,7 @@
      ],
      "ear_room": {
       "center": [
-       0,
+       0.0,
        0.6,
        0.022
       ],
@@ -16176,7 +16254,7 @@
      ],
      "room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16190,7 +16268,7 @@
      },
      "ear_room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16282,7 +16360,7 @@
      ],
      "room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16296,7 +16374,7 @@
      },
      "ear_room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16410,7 +16488,7 @@
      ],
      "room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16424,7 +16502,7 @@
      },
      "ear_room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16465,14 +16543,6 @@
       "HairExtra_03_Forelock",
       "HairExtra_04_CrownTuft",
       "HairExtra_05_SideTuft",
-      "HairHighBunTail_01",
-      "HairHighPonyTail_01",
-      "HairPonyTail_01",
-      "HairSidePonyTail_01",
-      "HairTwinBunTail_01",
-      "HairTwinBunTail_02",
-      "HairTwinBunTail_03",
-      "HairTwinTail_01",
       "Horn_01_DemonSmall",
       "Horn_02_DemonCurved",
       "Horn_03_OniPair",
@@ -16482,7 +16552,15 @@
       "Horn_07_Ram",
       "Horn_08_Goat",
       "Horn_09_Antler",
-      "Horn_10_Cow"
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01"
      ],
      "hair_above": [
       0.0,
@@ -16497,7 +16575,7 @@
      ],
      "ear_room": {
       "center": [
-       0,
+       0.0,
        0.835,
        0.012
       ],
@@ -16519,7 +16597,8 @@
      "color_names": {
       "HatMain": "후드",
       "HatSub": "마스크와 안감",
-      "HatAccent": "빛나는 부분"
+      "HatAccent": "빛나는 부분",
+      "HatVisor": "바이저 유리"
      },
      "hide_modules": [
       "Ears_10_Android",
@@ -16561,7 +16640,7 @@
      ],
      "room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16575,7 +16654,7 @@
      },
      "ear_room": {
       "center": [
-       0,
+       0.0,
        0.8,
        0.022
       ],
@@ -16634,14 +16713,6 @@
       "HairExtra_03_Forelock",
       "HairExtra_04_CrownTuft",
       "HairExtra_05_SideTuft",
-      "HairHighBunTail_01",
-      "HairHighPonyTail_01",
-      "HairPonyTail_01",
-      "HairSidePonyTail_01",
-      "HairTwinBunTail_01",
-      "HairTwinBunTail_02",
-      "HairTwinBunTail_03",
-      "HairTwinTail_01",
       "Horn_01_DemonSmall",
       "Horn_02_DemonCurved",
       "Horn_03_OniPair",
@@ -16651,7 +16722,15 @@
       "Horn_07_Ram",
       "Horn_08_Goat",
       "Horn_09_Antler",
-      "Horn_10_Cow"
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01"
      ],
      "hair_above": [
       0.0,
@@ -16666,7 +16745,7 @@
      ],
      "ear_room": {
       "center": [
-       0,
+       0.0,
        0.6,
        0.022
       ],
@@ -16703,12 +16782,6 @@
       "HairExtra_03_Forelock",
       "HairExtra_04_CrownTuft",
       "HairExtra_05_SideTuft",
-      "HairHighBunTail_01",
-      "HairSidePonyTail_01",
-      "HairTwinBunTail_01",
-      "HairTwinBunTail_02",
-      "HairTwinBunTail_03",
-      "HairTwinTail_01",
       "Horn_01_DemonSmall",
       "Horn_02_DemonCurved",
       "Horn_03_OniPair",
@@ -16718,13 +16791,19 @@
       "Horn_07_Ram",
       "Horn_08_Goat",
       "Horn_09_Antler",
-      "Horn_10_Cow"
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01"
      ],
      "hair_above": [
       0.0,
-      1.0,
-      0.0,
-      9.0
+      0.9863,
+      -0.1652,
+      0.8771
      ],
      "pivot": [
       0.0,
@@ -16733,7 +16812,7 @@
      ],
      "room": {
       "center": [
-       0,
+       0.0,
        0.83,
        0.022
       ],
@@ -16773,14 +16852,6 @@
       "HairExtra_03_Forelock",
       "HairExtra_04_CrownTuft",
       "HairExtra_05_SideTuft",
-      "HairHighBunTail_01",
-      "HairHighPonyTail_01",
-      "HairPonyTail_01",
-      "HairSidePonyTail_01",
-      "HairTwinBunTail_01",
-      "HairTwinBunTail_02",
-      "HairTwinBunTail_03",
-      "HairTwinTail_01",
       "Horn_01_DemonSmall",
       "Horn_02_DemonCurved",
       "Horn_03_OniPair",
@@ -16790,7 +16861,15 @@
       "Horn_07_Ram",
       "Horn_08_Goat",
       "Horn_09_Antler",
-      "Horn_10_Cow"
+      "Horn_10_Cow",
+      "HairHighBunTail_01",
+      "HairHighPonyTail_01",
+      "HairPonyTail_01",
+      "HairSidePonyTail_01",
+      "HairTwinBunTail_01",
+      "HairTwinBunTail_02",
+      "HairTwinBunTail_03",
+      "HairTwinTail_01"
      ],
      "hair_above": [
       0.0,
@@ -16805,7 +16884,7 @@
      ],
      "ear_room": {
       "center": [
-       0,
+       0.0,
        0.83,
        0.03
       ],
