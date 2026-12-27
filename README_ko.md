@@ -30,8 +30,9 @@ https://github.com/user-attachments/assets/4a74d999-c7e1-43a3-81fc-a583f8a69865
 
 | | |
 |---|---|
-| ![](docs/ko_2_hats.webp) | ![](docs/ko_3_eyes.webp) |
-| ![](docs/ko_4_ears.webp) | ![](docs/ko_5_body.webp) |
+| ![](docs/ko_10_outfits.webp) | ![](docs/ko_2_hats.webp) |
+| ![](docs/ko_3_eyes.webp) | ![](docs/ko_4_ears.webp) |
+| ![](docs/ko_5_body.webp) | ![](docs/ko_11_zombie.webp) |
 | ![](docs/ko_9_gear.webp) | ![](docs/ko_7_combat.webp) |
 | ![](docs/ko_6_motions.webp) | ![](docs/ko_8_save.webp) |
 

@@ -30,8 +30,9 @@ https://github.com/user-attachments/assets/4a74d999-c7e1-43a3-81fc-a583f8a69865
 
 | | |
 |---|---|
-| ![](docs/en_2_hats.webp) | ![](docs/en_3_eyes.webp) |
-| ![](docs/en_4_ears.webp) | ![](docs/en_5_body.webp) |
+| ![](docs/en_10_outfits.webp) | ![](docs/en_2_hats.webp) |
+| ![](docs/en_3_eyes.webp) | ![](docs/en_4_ears.webp) |
+| ![](docs/en_5_body.webp) | ![](docs/en_11_zombie.webp) |
 | ![](docs/en_9_gear.webp) | ![](docs/en_7_combat.webp) |
 | ![](docs/en_6_motions.webp) | ![](docs/en_8_save.webp) |
 

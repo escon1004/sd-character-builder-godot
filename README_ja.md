@@ -30,8 +30,9 @@ https://github.com/user-attachments/assets/4a74d999-c7e1-43a3-81fc-a583f8a69865
 
 | | |
 |---|---|
-| ![](docs/ja_2_hats.webp) | ![](docs/ja_3_eyes.webp) |
-| ![](docs/ja_4_ears.webp) | ![](docs/ja_5_body.webp) |
+| ![](docs/ja_10_outfits.webp) | ![](docs/ja_2_hats.webp) |
+| ![](docs/ja_3_eyes.webp) | ![](docs/ja_4_ears.webp) |
+| ![](docs/ja_5_body.webp) | ![](docs/ja_11_zombie.webp) |
 | ![](docs/ja_9_gear.webp) | ![](docs/ja_7_combat.webp) |
 | ![](docs/ja_6_motions.webp) | ![](docs/ja_8_save.webp) |
 
